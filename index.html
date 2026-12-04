@@ -30,18 +30,20 @@
   })();
 </script>
 <script>
-  // The arrival shot (intro.js): on every arrival from outside the site and every refresh, not when
-  // clicking through from another page of the site, never with a #hash, never for visitors who ask for less motion.
+  // The arrival shot (intro.js): once per browser session, only when someone arrives from outside
+  // the site, never with a #hash, never for visitors who ask for less motion.
   // ?intro=1 plays it again; ?introAt=0.5 freezes it there for screenshots.
   (function () {
     var q = new URLSearchParams(location.search), force = q.get('intro') === '1' || q.has('introAt');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!force) {
       if (location.hash || q.has('p') || q.has('at')) return;
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var reload = nav && nav.type === 'reload';
-      if (!reload && document.referrer.indexOf(location.origin + '/') === 0) return;
+      try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (e) { return; }
+      if (document.referrer.indexOf(location.origin + '/') === 0) return;
     }
+    // Always open at the top, even if the browser remembers a scroll position.
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    scrollTo(0, 0);
     document.documentElement.classList.add('intro-on');
     var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
   })();
@@ -183,7 +185,7 @@
       </li>
     </ol>
     <div class="statement">
-      <p class="terms">I keep people in the people business.</p>
+      <p>Not sure whether AI would help? Ask. A few sentences is plenty.</p>
       <a class="btn btn-yellow" href="#contact">Send me a message</a>
     </div>
   </section>
