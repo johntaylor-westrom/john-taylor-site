@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04: slogan, new service examples, message buttons
+
+- The entry animation now plays on every refresh. "I keep people in the people business." is on the
+  home page and in every footer.
+- AI setup and Custom tools have new examples (where AI fits; a small dashboard).
+- Removed the "paid per deliverable ... it is yours" line and the ownership claims in the FAQ and About.
+- More buttons: "Send a message" in the menu, "Send me a message" in the hero and after the steps.
+
 ## 2026-12-04: entry animation
 
 - The home page opens with a short fly-in over a small-town Main Street and the line

@@ -569,3 +569,35 @@ main { flex: 1 0 auto; }
   transition: color .18s var(--ease), text-decoration-color .18s var(--ease);
 }
 .intro-skip:hover { color: var(--paper); text-decoration-color: currentColor; }
+
+/* Slogan, message buttons and the two redrawn service examples (2026-12-04). */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nav { align-items: center; }
+.nav .nav-cta { color: var(--fg); padding: 0 18px; min-height: 40px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); transition: background-color .18s var(--ease), color .18s var(--ease); }
+.nav .nav-cta:hover { background: var(--yellow); color: var(--green); box-shadow: none; text-decoration: none; }
+.statement { margin-top: clamp(40px, 8vh, 112px); padding-top: clamp(24px, 4vh, 40px); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.statement .terms { margin-top: 0; }
+.site-foot { row-gap: 4px; }
+.site-foot .slogan { flex: 1 0 100%; font: 400 1.375rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--fg); padding: 8px 0 6px; }
+
+/* Example: where AI fits, task by task */
+.ex-fit td:last-child { white-space: nowrap; color: var(--fg-2); }
+.ex-fit td.late { color: var(--yellow); }
+
+/* Example: a small dashboard in a browser window, drawn with rules */
+.ex-app { width: 100%; max-width: 30rem; border: 1.5px solid var(--paper); border-radius: 14px; overflow: hidden; }
+.ex-app-bar { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--rule); font-size: .875rem; color: var(--fg-2); }
+.ex-app-bar span { width: 34px; height: 8px; flex: none; background: radial-gradient(circle 4px at 4px 50%, var(--rule) 98%, transparent) 0 0 / 13px 100% repeat-x; }
+.ex-app-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 16px 16px; gap: 12px; }
+.ex-app-stats p { font-size: .875rem; line-height: 1.3; color: var(--fg-2); }
+.ex-app-stats b { display: block; font: 300 clamp(2.25rem, 1.4rem + 2vw, 3.25rem)/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.02em; color: var(--fg); margin-bottom: 6px; }
+.ex-app-stats b.late { color: var(--yellow); }
+.ex-app-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end; height: clamp(84px, 13vh, 120px); padding: 0 16px 14px; border-top: 1px solid var(--rule); }
+.ex-app-week i { position: relative; height: 100%; font-style: normal; font-size: .75rem; color: var(--fg-2); display: flex; align-items: flex-end; justify-content: center; }
+.ex-app-week i::before { content: ''; position: absolute; left: 0; right: 0; bottom: 22px; height: calc((100% - 34px) * var(--h)); box-shadow: inset 0 0 0 1px var(--rule); border-radius: 3px 3px 0 0; }
+.ex-app-week i.now { color: var(--fg); }
+.ex-app-week i.now::before { background: var(--yellow); box-shadow: none; }
+@media (max-width: 640px) { .nav .nav-cta { padding: 0 12px; min-height: 36px; } .statement .btn { width: 100%; } }
+.nav a { white-space: nowrap; }
+.nav .narrow { display: none; }
+@media (max-width: 640px) { .nav .wide { display: none; } .nav .narrow { display: inline; } }

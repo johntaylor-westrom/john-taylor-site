@@ -52,7 +52,7 @@ ${motionScript}${head}
     ${a('how', 'How it works')}
     ${a('pricing', 'Pricing')}
     <a href="${up}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
-    ${a('contact', 'Contact')}
+    <a class="nav-cta" href="${up}#contact"><span class="wide">Send a message</span><span class="narrow">Contact</span></a>
   </nav>` : ''}
 </header>
 
@@ -60,6 +60,7 @@ ${motionScript}${head}
 ${main}</main>
 
 <footer class="site-foot">
+  <p class="slogan">I keep people in the people business.</p>
   <ul>
     <li><a href="${up}policies/#terms">Terms of Service</a></li>
     <li><a href="${up}policies/#privacy">Privacy Policy</a></li>
@@ -90,16 +91,17 @@ const pinScript = `<script>
   })();
 </script>`;
 const introScript = `<script>
-  // The arrival shot (intro.js): once per browser session, only when someone arrives from outside
-  // the site, never with a #hash, never for visitors who ask for less motion.
+  // The arrival shot (intro.js): on every arrival from outside the site and every refresh, not when
+  // clicking through from another page of the site, never with a #hash, never for visitors who ask for less motion.
   // ?intro=1 plays it again; ?introAt=0.5 freezes it there for screenshots.
   (function () {
     var q = new URLSearchParams(location.search), force = q.get('intro') === '1' || q.has('introAt');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!force) {
       if (location.hash || q.has('p') || q.has('at')) return;
-      try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (e) { return; }
-      if (document.referrer.indexOf(location.origin + '/') === 0) return;
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var reload = nav && nav.type === 'reload';
+      if (!reload && document.referrer.indexOf(location.origin + '/') === 0) return;
     }
     document.documentElement.classList.add('intro-on');
     var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
@@ -108,9 +110,9 @@ const introScript = `<script>
 const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the $1,000 setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
-  ['What happens after the 30 days?', 'Everything I set up stays yours and keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.'],
+  ['What happens after the 30 days?', 'Everything I set up keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.'],
   ['What if AI would not actually help my business?', 'Then I will say so on the call, and we stop there. Not every problem is an AI problem.'],
-  ['How do I pay, and who owns the work?', 'By card, on Stripe\u2019s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing. Once a piece is paid for, it is yours.'],
+  ['How do I pay?', 'By card, on Stripe\u2019s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing.'],
 ];
 write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript + '\n' + introScript,
   desc: 'I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.',
@@ -120,7 +122,7 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
     <div class="hero-foot">
       <p>Tell me what slows your week down, and I will say plainly whether AI would help, quote a fixed price, and build it where your people already work.</p>
       <div class="hero-actions">
-        <a class="btn btn-yellow" href="#contact">Email me for a quote</a>
+        <a class="btn btn-yellow" href="#contact">Send me a message</a>
         <a class="quiet" href="#pricing">See prices</a>
       </div>
     </div>
@@ -138,11 +140,17 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
           <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
           <div class="svc-body">
-            <p class="svc-text">I set up the AI tools worth paying for, on your computers and phones, and show you how to use them on work you already do.</p>
-            <figure class="ex-ask">
-              <q>Turn today&rsquo;s site notes into a quote for the Garza kitchen, and keep it friendly.<span class="caret" aria-hidden="true"></span></q>
-              <p>Typed on a phone between jobs. The draft is waiting at the next stop.</p>
-            </figure>
+            <p class="svc-text">I start by looking at how your week runs and working out which AI tools are worth paying for. Then I set them up and show your team how to use them.</p>
+            <table class="ex-table ex-fit">
+              <caption>Where AI fits in a week</caption>
+              <thead class="vh"><tr><th scope="col">Task</th><th scope="col">Verdict</th></tr></thead>
+              <tbody>
+                <tr><td>Writing quotes and estimates</td><td class="late">Good fit</td></tr>
+                <tr><td>Answering the same questions</td><td class="late">Good fit</td></tr>
+                <tr><td>Sorting the inbox</td><td class="late">Good fit</td></tr>
+                <tr><td>Talking with your customers</td><td>Stays with you</td></tr>
+              </tbody>
+            </table>
           </div>
         </article>
 
@@ -150,16 +158,17 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
           <h3 class="svc-name" id="custom-tools-h">Custom tools</h3>
           <div class="svc-body">
             <p class="svc-text">Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
-            <table class="ex-table">
-              <caption>Jobs this week</caption>
-              <thead><tr><th scope="col">Job</th><th scope="col">Who</th><th scope="col">Due</th></tr></thead>
-              <tbody>
-                <tr><td>Garza kitchen quote</td><td>Dana</td><td>Thu</td></tr>
-                <tr><td>Leak at 1402 Oak St.</td><td>Marco</td><td class="late">Today</td></tr>
-                <tr><td>Order tile, Patel bath</td><td>You</td><td>Fri</td></tr>
-                <tr><td>Invoice follow-up</td><td>Dana</td><td>Mon</td></tr>
-              </tbody>
-            </table>
+            <div class="ex-app" role="img" aria-label="A simple dashboard in a browser window: 12 open jobs, 3 due today, 2 waiting on parts, and a bar showing how busy each weekday is.">
+              <p class="ex-app-bar"><span></span>Your business, today</p>
+              <div class="ex-app-stats">
+                <p><b>12</b>Open jobs</p>
+                <p><b class="late">3</b>Due today</p>
+                <p><b>2</b>Waiting on parts</p>
+              </div>
+              <div class="ex-app-week">
+                <i style="--h:.45">Mon</i><i style="--h:.8">Tue</i><i style="--h:1" class="now">Wed</i><i style="--h:.6">Thu</i><i style="--h:.3">Fri</i>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -227,7 +236,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <p>I set it up where your people work, and I show them how to use it.</p>
       </li>
     </ol>
-    <p class="terms">I am paid per deliverable, not by the hour. Once a piece is paid for, it is yours.</p>
+    <div class="statement">
+      <p class="terms">I keep people in the people business.</p>
+      <a class="btn btn-yellow" href="#contact">Send me a message</a>
+    </div>
   </section>
 
   <section class="pricing" id="pricing" aria-labelledby="pricing-h">
@@ -246,7 +258,7 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <div class="price-text">
           <h3>Custom projects and monthly plans</h3>
           <p>A fixed price for each piece, agreed in writing with the scope and timeline before any work begins or payment is collected.</p>
-          <a class="btn btn-line" href="mailto:${EMAIL}?subject=Quote%20request">Email me for a quote</a>
+          <a class="btn btn-line" href="#contact">Ask for a quote</a>
         </div>
       </div>
     </div>
@@ -276,7 +288,7 @@ const values = [
   ['Service', 'The work starts from what you need, not from what I would like to sell.'],
   ['Efficiency', 'A repetitive or unnecessary task should not cost a person their hours. I look for the shortest route to getting that time back.'],
   ['Honesty', 'If AI will not help, I will say so. You get a plain answer and a fixed price before anything starts.'],
-  ['Integrity', 'I do what I wrote down, for the price I wrote down. Once a piece is paid for, it is yours.'],
+  ['Integrity', 'I do what I wrote down, for the price I wrote down.'],
 ];
 write('about/index.html', page({ path: 'about/', title: 'About | John Taylor, AI consulting', current: 'about',
   desc: 'John Taylor uses AI to take back time from repetitive tasks, so people have more time for people.',
