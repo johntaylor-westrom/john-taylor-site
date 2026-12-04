@@ -371,7 +371,7 @@ write('pay/index.html', page({ path: 'pay/', title: 'Pay | John Taylor', current
 write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
   main: `    <section class="page"><div>
       <h1>Payment received. Thank you.</h1>
-      <p>Stripe has emailed your receipt. I will be in touch within one business day about next steps. If anything looks wrong, <a href="mailto:${EMAIL}">email me</a>.</p>
+      <p>Stripe has emailed your receipt. I will be in touch within one business day about next steps. If anything looks wrong, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `<a href="mailto:${EMAIL}">email me</a>`}.</p>
       <p style="margin-top:32px"><a class="btn btn-yellow" href="../">Back to the site</a></p>
     </div></section>` }));
 
