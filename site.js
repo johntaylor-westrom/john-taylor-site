@@ -1,0 +1,57 @@
+// Every page: gliding scroll, same-page links that cross-fade, and display headings that rise once.
+// Loads after vendor/lenis.min.js; home.js uses window.site for the services strip.
+(function () {
+  var root = document.documentElement;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mouse wheels and trackpads glide. Touch screens, keys and find-in-page keep the browser's own scrolling.
+  var lenis = null;
+  if (window.Lenis && !calm && matchMedia('(pointer: fine)').matches) {
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, autoRaf: true });
+    // A scrolling key takes over from a glide still in flight, so the two never fight.
+    addEventListener('keydown', function (e) {
+      if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) lenis.reset();
+    });
+  }
+
+  function glide(top) {
+    if (lenis) lenis.scrollTo(top, { duration: 1.1 }); else scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+  }
+  // A jump lands at once behind a short cross-fade, so nothing on the way plays in fast-forward.
+  function jump(top) {
+    function go() {
+      if (lenis) lenis.scrollTo(top, { immediate: true, force: true }); else scrollTo({ top: top, behavior: 'instant' });
+      dispatchEvent(new Event('jumped'));
+    }
+    if (!document.startViewTransition || calm) return go();
+    root.classList.add('jumping');
+    var vt = document.startViewTransition(go);
+    vt.ready.catch(function () {});
+    vt.finished.catch(function () {}).then(function () { root.classList.remove('jumping'); });
+  }
+  window.site = { lenis: lenis, calm: calm, glide: glide, jump: jump };
+
+  // Links to a place on this same page.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.origin !== location.origin || a.pathname !== location.pathname) return;
+    var el = a.hash && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    jump(Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)));
+    history.pushState(null, '', a.hash);
+    if (a.classList.contains('skip')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
+  });
+
+  // Display headings rise once their whole slot is on screen (the hidden state is in styles.css).
+  // Headings already above the screen, after a jump, are shown at once.
+  if (root.classList.contains('rise-on')) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('risen'); io.unobserve(e.target); }
+      });
+    });
+    document.querySelectorAll('.hero h1, .page h1, .h2, .svc-name').forEach(function (h) { io.observe(h); });
+  }
+})();

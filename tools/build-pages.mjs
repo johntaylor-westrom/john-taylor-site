@@ -13,6 +13,18 @@ const CPN = 'https://www.trec.texas.gov/sites/default/files/pdf-forms/CN%201-5.p
 const trecLinks = `<a href="${IABS}">Texas Real Estate Commission Information About Brokerage Services</a>
         <a href="${CPN}">Texas Real Estate Commission Consumer Protection Notice</a>`;
 
+// Every page, before first paint: display headings start hidden so they can rise (site.js shows them).
+// If site.js never arrives, they are shown after 3 seconds. Visitors who ask for less motion are skipped.
+const motionScript = `<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    root.classList.add('rise-on');
+    setTimeout(function () { if (!window.site) root.classList.remove('rise-on'); }, 3000);
+  })();
+</script>`;
+
 export function page({ path, title, desc, current, main, robots, nav = true, head = '', tail = '' }) {
   const up = path === '' ? '' : '../';
   const a = (hash, label) => `<a href="${up}#${hash}">${label}</a>`;
@@ -25,7 +37,9 @@ export function page({ path, title, desc, current, main, robots, nav = true, hea
 <meta name="description" content="${desc}">${robots ? `\n<meta name="robots" content="${robots}">` : ''}
 <meta name="theme-color" content="#0F4A3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
-${FONTS}${head}
+${FONTS}
+<style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+${motionScript}${head}
 <link rel="stylesheet" href="${up}styles.css">
 </head>
 <body id="top">
@@ -52,7 +66,9 @@ ${main}</main>
     <li><a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a></li>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n    <li>' + trecLinks.replace('</a>\n', '</a></li>\n    <li>') + '</li>' : ''}
   </ul>
   <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas</p>
-</footer>${tail}
+</footer>
+<script src="${up}vendor/lenis.min.js"></script>
+<script src="${up}site.js"></script>${tail}
 </body>
 </html>
 `;
@@ -66,9 +82,8 @@ const pinScript = `<script>
   // Decide before first paint whether the services strip pins and moves sideways.
   (function () {
     var root = document.documentElement;
-    root.classList.add('js');
     var flat = /[?&]flat\\b/.test(location.search);
-    var mq = matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    var mq = matchMedia('(min-width: 1150px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
     function set() { root.classList.toggle('pin', mq.matches && !flat); }
     set();
     mq.addEventListener('change', function () { set(); window.dispatchEvent(new Event('pinchange')); });
@@ -83,7 +98,7 @@ const faqs = [
 ];
 write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript,
   desc: 'I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.',
-  tail: '\n<script src="vendor/lenis.min.js"></script>\n<script src="home.js"></script>',
+  tail: '\n<script src="home.js"></script>',
   main: `  <section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
     <div class="hero-foot">

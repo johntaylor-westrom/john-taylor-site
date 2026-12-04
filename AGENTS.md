@@ -9,8 +9,9 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
   - `node tools/build-pages.mjs` writes `index.html`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
-- `styles.css` is the one stylesheet. `home.js` runs the home page only: the sideways services strip, the
-  gliding scroll (`vendor/lenis.min.js`, kept in the repo, no outside script) and the menu jumps.
+- `styles.css` is the one stylesheet. `site.js` runs on every page: the gliding scroll
+  (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps and the rising headings.
+  `home.js` runs the home page only: the sideways services strip.
 - Preview: `python3 -m http.server 5190` in this folder, then http://localhost:5190.
   `?p=0.5` parks the services strip halfway and `?at=pricing` opens at a section, for screenshots.
 
@@ -23,9 +24,12 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
   Their wording is John's; do not rewrite it without asking.
 - Design (John picked it from three options): one bottle-green field, cream type, one pale yellow used for
   the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
-  One effect only: the services section pins and slides sideways as the page scrolls; phones and
-  reduced-motion visitors get a plain list. Menu links cross-fade straight to their section so the strip
-  never plays in fast-forward. No all-caps small labels, no arrows on buttons, no monospace prices.
+  Motion is one small vocabulary used on every page, nothing else: the services section pins and slides
+  sideways on the home page; big headings rise once; row rules draw in from the left; the yellow band
+  opens from the margins; big numerals and prices drift slightly; pages cross-fade while the name and
+  menu stay put. Phones and reduced-motion visitors get the plain page. Menu links cross-fade straight
+  to their section so the strip never plays in fast-forward. Section spacing follows screen height so a
+  section fits one screen. No all-caps small labels, no arrows on buttons, no monospace prices.
 
 ## Taking payment
 

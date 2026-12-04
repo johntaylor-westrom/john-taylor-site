@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04: fit to the screen, smooth scrolling everywhere
+
+- Sections now fit one screen (spacing follows screen height); text columns line up across pages.
+- Off-white warmed to a light cream.
+- Smooth scrolling on every page (`site.js`), pages cross-fade, and four small scroll effects.
+- Fixed the services strip running into its labels on smaller laptops.
+
 ## 2026-12-04: About page
 
 - Added `/about/` and an About link in the menu: why John does this ("keep people in the people

@@ -9,6 +9,16 @@
 <meta name="theme-color" content="#0F4A3A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    root.classList.add('rise-on');
+    setTimeout(function () { if (!window.site) root.classList.remove('rise-on'); }, 3000);
+  })();
+</script>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body id="top">
@@ -42,5 +52,7 @@
   </ul>
   <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas</p>
 </footer>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../site.js"></script>
 </body>
 </html>
