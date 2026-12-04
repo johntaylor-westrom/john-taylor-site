@@ -7,7 +7,7 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 
 - Plain static files, no framework. Render serves the folder as it is (`render.yaml`); a push to `main` publishes.
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
-  - `node tools/build-pages.mjs` writes `index.html`, `policies/`, `pay/`, `thanks/` and `realestate/`.
+  - `node tools/build-pages.mjs` writes `index.html`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
 - `styles.css` is the one stylesheet. `home.js` runs the home page only: the sideways services strip, the
   gliding scroll (`vendor/lenis.min.js`, kept in the repo, no outside script) and the menu jumps.

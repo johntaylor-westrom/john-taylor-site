@@ -430,3 +430,19 @@ a { color: inherit; }
 .sheet td[contenteditable]:focus { outline: 2px solid var(--yellow); outline-offset: -2px; }
 
 @media print { .site-head nav, .btn, .gate { display: none; } body { background: #fff; color: #000; } .prose p, .prose li, .page p { color: #222; } }
+
+/* About */
+.nav a[aria-current] { color: var(--fg); text-decoration: underline; }
+.about h1 { max-width: 12em; }
+.about-body { margin-top: clamp(48px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); }
+.about-lede { font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem)/1.22 var(--serif); letter-spacing: -.012em; max-width: 20em; text-wrap: pretty; }
+.about-body div p { color: var(--fg-2); max-width: 52ch; text-wrap: pretty; }
+.about-body div p + p { margin-top: 18px; }
+.about-body div p:last-child { color: var(--fg); }
+.values { --fg: var(--green); --fg-2: var(--ink-2); --line: var(--rule-ink); --focus: var(--green); background: var(--yellow); color: var(--fg); padding: var(--section) var(--m); }
+.values dl { margin: clamp(40px, 6vw, 80px) 0 0; border-bottom: 1px solid var(--line); }
+.values dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(32px, 6vw, 96px); align-items: baseline; padding: clamp(22px, 3vw, 36px) 0; border-top: 1px solid var(--line); }
+.values dt { font: 400 clamp(2.75rem, 1.4rem + 5vw, 6rem)/.95 var(--serif); font-optical-sizing: auto; letter-spacing: -.03em; }
+.values dd { margin: 0; color: var(--fg-2); max-width: 44ch; text-wrap: pretty; }
+@media (max-width: 760px) { .about-body, .values dl div { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .nav a { font-size: .875rem; } }

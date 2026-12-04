@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04: About page
+
+- Added `/about/` and an About link in the menu: why John does this ("keep people in the people
+  business") and his four values (service, efficiency, honesty, integrity), from his own words.
+
 ## 2026-12-04: green design, pay page, common questions
 
 - New design John picked from three: green field, cream serif type, yellow pricing band. The services

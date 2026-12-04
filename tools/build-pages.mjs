@@ -37,6 +37,7 @@ ${FONTS}${head}
     ${a('services', 'Services')}
     ${a('how', 'How it works')}
     ${a('pricing', 'Pricing')}
+    <a href="${up}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
     ${a('contact', 'Contact')}
   </nav>` : ''}
 </header>
@@ -239,6 +240,44 @@ ${faqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detai
   </section>
 ` }));
 
+// ---- About: why John does this, in his own words (2026-12-04), and his four values.
+const values = [
+  ['Service', 'The work starts from what you need, not from what I would like to sell.'],
+  ['Efficiency', 'A repetitive or unnecessary task should not cost a person their hours. I look for the shortest route to getting that time back.'],
+  ['Honesty', 'If AI will not help, I will say so. You get a plain answer and a fixed price before anything starts.'],
+  ['Integrity', 'I do what I wrote down, for the price I wrote down. Once a piece is paid for, it is yours.'],
+];
+write('about/index.html', page({ path: 'about/', title: 'About | John Taylor, AI consulting', current: 'about',
+  desc: 'John Taylor uses AI to take back time from repetitive tasks, so people have more time for people.',
+  main: `  <section class="page about">
+    <h1>I want to keep people in the people business.</h1>
+    <div class="about-body">
+      <p class="about-lede">I enjoy working with AI, and I keep learning it. What I love most is finding the places where it can take time back from menial tasks.</p>
+      <div>
+        <p>Most businesses run on relationships: with customers, with staff, with the people at home. Yet a good part of every week goes to work that has nothing to do with any of them. Retyping, copying, chasing, reminding.</p>
+        <p>My aim is to free people from the repetitive and the unnecessary, so they have more time and attention for meaningful relationships, at work and outside it.</p>
+        <p>AI does the repeating. People get to spend more time with people.</p>
+      </div>
+    </div>
+  </section>
+  <section class="values" aria-labelledby="values-h">
+    <h2 class="h2" id="values-h">What I work by</h2>
+    <dl>
+${values.map(([v, t]) => `      <div><dt>${v}</dt><dd>${t}</dd></div>`).join('\n')}
+    </dl>
+  </section>
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 class="h2" id="contact-h">Tell me where your week goes.</h2>
+    <div class="contact-foot">
+      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
+      <div class="contact-meta">
+        <p>A few sentences is plenty. I will tell you whether I can help.</p>
+        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+      </div>
+    </div>
+  </section>
+` }));
+
 // ---- Policies (wording unchanged from the first version of the site)
 write('policies/index.html', page({ path: 'policies/', title: 'Policies | John Taylor', current: '',
   desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for John Taylor, AI consulting.',
@@ -299,4 +338,4 @@ write('realestate/index.html', page({ path: 'realestate/', title: 'John Taylor, 
       </ul>
       <p>All real estate services are provided through Westrom Group Company, a licensed Texas real estate broker.</p>
     </div></section>` }));
-console.log('built home, policies, pay, thanks, realestate');
+console.log('built home, about, policies, pay, thanks, realestate');
