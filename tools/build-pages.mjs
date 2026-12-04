@@ -90,7 +90,7 @@ ${main}</main>
     <li><a href="${up}policies/#privacy">Privacy Policy</a></li>
     <li><a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a></li>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n    <li>' + trecLinks.replace('</a>\n', '</a></li>\n    <li>') + '</li>' : ''}
   </ul>
-  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message and let&rsquo;s chat.</a></p>
 </footer>
 <script src="${up}vendor/lenis.min.js"></script>
 <script src="${up}site.js"></script>${tail}
@@ -166,7 +166,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
           <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
           <div class="svc-body">
-            <p class="svc-text">I start by looking at how your week runs and working out which AI tools are worth paying for. Then I set them up and show your team how to use them.</p>
+            <div class="svc-text">
+              <p>I start by looking at how your week runs and working out which AI tools are worth paying for. Then I set them up and show your team how to use them.</p>
+              <a class="btn btn-ghost" href="#contact">Ask about AI setup</a>
+            </div>
             <table class="ex-table ex-fit">
               <caption>Where AI fits in a week</caption>
               <thead class="vh"><tr><th scope="col">Task</th><th scope="col">Verdict</th></tr></thead>
@@ -183,7 +186,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <article class="svc-panel" id="custom-tools" aria-labelledby="custom-tools-h">
           <h3 class="svc-name" id="custom-tools-h">Custom tools</h3>
           <div class="svc-body">
-            <p class="svc-text">Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
+            <div class="svc-text">
+              <p>Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
+              <a class="btn btn-ghost" href="#contact">Ask about custom tools</a>
+            </div>
             <div class="ex-app" role="img" aria-label="A simple dashboard in a browser window: 12 open jobs, 3 due today, 2 waiting on parts, and a bar showing how busy each weekday is.">
               <p class="ex-app-bar"><span></span>Your business, today</p>
               <div class="ex-app-stats">
@@ -201,7 +207,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <article class="svc-panel" id="automations" aria-labelledby="automations-h">
           <h3 class="svc-name" id="automations-h">Automations</h3>
           <div class="svc-body">
-            <p class="svc-text">A form comes in, the spreadsheet fills itself and the reply goes out. Reminders and follow-ups leave on time without anyone remembering.</p>
+            <div class="svc-text">
+              <p>A form comes in, the spreadsheet fills itself and the reply goes out. Reminders and follow-ups leave on time without anyone remembering.</p>
+              <a class="btn btn-ghost" href="#contact">Ask about automations</a>
+            </div>
             <div>
             <ol class="ex-times">
               <li><time>9:02</time><span>A request arrives through your website</span></li>
@@ -216,7 +225,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <article class="svc-panel" id="websites" aria-labelledby="websites-h">
           <h3 class="svc-name" id="websites-h">Websites</h3>
           <div class="svc-body">
-            <p class="svc-text">A site that loads fast on a phone, says what you do and how to reach you, and does not lock you into an expensive platform.</p>
+            <div class="svc-text">
+              <p>A site that loads fast on a phone, says what you do and how to reach you, and does not lock you into an expensive platform.</p>
+              <a class="btn btn-ghost" href="#contact">Ask about websites</a>
+            </div>
             <div class="ex-phone" role="img" aria-label="A phone showing a simple business website: the business name, what it does, and buttons to call or get directions.">
               <b>Garza Remodeling</b>
               <i>Kitchens and baths in Fort&nbsp;Worth. Free estimates within the week.</i>
@@ -346,9 +358,9 @@ write('policies/index.html', page({ path: 'policies/', title: 'Policies | John T
       <h2 id="terms">Terms of Service</h2>
       <p>Consulting, software, website, automation, and marketing services are provided by John Taylor based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
       <h2 id="privacy">Privacy Policy</h2>
-      <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+      <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `email <a href="mailto:${EMAIL}">${EMAIL}</a>`}.</p>
       <h2 id="refunds">Refund &amp; Cancellation Policy</h2>
-      <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, contact <a href="mailto:${EMAIL}">${EMAIL}</a> so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
+      <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `contact <a href="mailto:${EMAIL}">${EMAIL}</a>`} so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
     </div></section>` }));
 
 // ---- Pay (not in the menu; John sends the link). The button goes to Stripe's own secure page.

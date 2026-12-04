@@ -624,3 +624,9 @@ main { flex: 1 0 auto; }
 .contact-place { margin-top: clamp(28px, 5vh, 48px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--fg-2); }
 @media (max-width: 640px) { .msg { grid-template-columns: 1fr; } .msg button { width: 100%; } }
 .statement > p { color: var(--fg-2); font-size: 1.125rem; }
+
+/* A button on each service panel, and the message link in the footer. */
+.btn-ghost { box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--fg); min-height: 46px; padding: 0 22px; font-size: .9375rem; }
+.btn-ghost:hover { background: var(--yellow); color: var(--green); box-shadow: none; }
+.svc-text .btn { margin-top: clamp(18px, 3vh, 28px); }
+.site-foot p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule); min-height: 0; display: inline; }

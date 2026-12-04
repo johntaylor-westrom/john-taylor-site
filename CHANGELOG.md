@@ -3,7 +3,9 @@
 ## 2026-12-04: message form
 
 - The contact section is now a message form (Formspree forwards to John's inbox). His email address
-  is off the home, About and Pay pages; the Refund policy still names it (his wording).
+  is off every public page; the two policy lines that named it now link to the form (John, 2026-12-04:
+  "take my personal email out").
+- Each service panel has its own "Ask about ..." button; the footer has a message link.
 - Entry animation back to once per visit; the slogan is in the footer only.
 
 ## 2026-12-04: slogan, new service examples, message buttons
