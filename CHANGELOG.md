@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04: private notes page reorganised
+
+- `/intake/` now has three tabs (Interview guide, Video notes, Stripe guide), a section list that stays
+  in view, and a notes box under every interview question (kept in the browser only).
+- "Remember it on this device" on the passphrase box.
+
 ## 2026-12-04: message form
 
 - The contact section is now a message form (Formspree forwards to John's inbox). His email address
