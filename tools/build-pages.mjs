@@ -1,218 +1,302 @@
-// Builds the public pages from one shared header and footer, so they never drift apart.
-// Run: node tools/build-pages.mjs   (writes index.html, services/, policies/)
-import { writeFileSync, readFileSync } from 'node:fs';
+// Builds every public page from one shared header and footer, so they never drift apart.
+// Run: node tools/build-pages.mjs
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const EMAIL = 'john.taylor.iv02@gmail.com';
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">';
+
 // Real estate: set to true only after Jon Westrom (sponsoring broker) has approved the page.
-// While false, the page is built for review but the home page footer carries no real estate links.
+// While false, the page is built for review but no public page carries real estate links.
 const REAL_ESTATE_LIVE = false;
 const IABS = 'https://westromgroup.com/wp-content/uploads/2026/07/information_about_brokerage_services__buyer_tenant____1_26.pdf';
 const CPN = 'https://www.trec.texas.gov/sites/default/files/pdf-forms/CN%201-5.pdf';
 const trecLinks = `<a href="${IABS}">Texas Real Estate Commission Information About Brokerage Services</a>
         <a href="${CPN}">Texas Real Estate Commission Consumer Protection Notice</a>`;
-const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
-export function page({ path, title, desc, current, main, robots, nav = true }) {
+export function page({ path, title, desc, current, main, robots, nav = true, head = '', tail = '' }) {
   const up = path === '' ? '' : '../';
-  const link = (href, label, key) => `<a href="${up}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<!DOCTYPE html>
+  const a = (hash, label) => `<a href="${up}#${hash}">${label}</a>`;
+  return `<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title}</title>
-  <meta name="description" content="${desc}">${robots ? `\n  <meta name="robots" content="${robots}">` : ''}
-  ${FONTS}
-  <link rel="stylesheet" href="${up}styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">${robots ? `\n<meta name="robots" content="${robots}">` : ''}
+<meta name="theme-color" content="#0F4A3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
+${FONTS}${head}
+<link rel="stylesheet" href="${up}styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="name" href="${up || './'}"><i></i>John Taylor <span>AI Consulting</span></a>
-      ${nav ? `<nav aria-label="Primary">
-        ${link('services/', 'Services', 'services')}
-        ${link('#how', 'How it works', 'how')}
-        ${link('#pricing', 'Pricing', 'pricing')}
-        ${link('#contact', 'Contact', 'contact')}
-      </nav>` : ''}
-    </div>
-  </header>
-  <main id="main">
-${main}
-  </main>
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <nav aria-label="Policies">
-        <a href="${up}policies/#terms">Terms of Service</a>
-        <a href="${up}policies/#privacy">Privacy Policy</a>
-        <a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a>
-        <a href="mailto:${EMAIL}">${EMAIL}</a>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n        ' + trecLinks : ''}
-      </nav>
-      <p>&copy; 2026 John Taylor, Dallas–Fort Worth, Texas</p>
-    </div>
-  </footer>
-  <script src="${up}site.js" defer></script>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="name" href="${up || './'}">John Taylor</a>${nav ? `
+  <nav class="nav" aria-label="Main">
+    ${a('services', 'Services')}
+    ${a('how', 'How it works')}
+    ${a('pricing', 'Pricing')}
+    ${a('contact', 'Contact')}
+  </nav>` : ''}
+</header>
+
+<main id="main">
+${main}</main>
+
+<footer class="site-foot">
+  <ul>
+    <li><a href="${up}policies/#terms">Terms of Service</a></li>
+    <li><a href="${up}policies/#privacy">Privacy Policy</a></li>
+    <li><a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a></li>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n    <li>' + trecLinks.replace('</a>\n', '</a></li>\n    <li>') + '</li>' : ''}
+  </ul>
+  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+</footer>${tail}
 </body>
 </html>
 `;
 }
-
-const services = [
-  { id: 'ai-setup', name: 'AI setup', icon: '<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/>',
-    short: 'Select, configure and secure the right AI tools for your daily work, devices and team workflows.',
-    more: ['Choosing which AI tools are worth paying for, and which are not', 'Setting them up on your computers and phones, with sensible privacy settings', 'Showing you and your team how to use them for the work you already do'] },
-  { id: 'custom-projects', name: 'Custom projects', icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-    short: 'Focused one-off builds tailored to a specific bottleneck, data workflow or internal process.',
-    more: ['One problem, one fixed scope, one fee', 'Cleaning up and connecting data that lives in too many places', 'Replacing a slow manual process with something that runs itself'] },
-  { id: 'websites', name: 'Website building', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
-    short: 'Fast, mobile-friendly websites designed for clarity, search visibility and straightforward upkeep.',
-    more: ['A clean site that says what you do and how to reach you', 'Built to load quickly and read well on a phone', 'Set up so you are not locked into an expensive platform'] },
-  { id: 'custom-software', name: 'Custom software', icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-    short: 'Purpose-built web apps, internal dashboards and utilities shaped around how your business operates.',
-    more: ['Dashboards that pull your numbers into one place', 'Small web apps for the job your off-the-shelf software does badly', 'Tools your staff can open in a browser, with nothing to install'] },
-  { id: 'automations', name: 'Automations', icon: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
-    short: 'Connect forms, email, spreadsheets and scheduling tools to cut out repetitive manual entry.',
-    more: ['A form submission that fills the spreadsheet and sends the reply', 'Reminders and follow-ups that go out on time without anyone remembering', 'Reports that build themselves on a schedule'] },
-  { id: 'marketing', name: 'AI-powered marketing', icon: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
-    short: 'Practical systems for local visibility, content drafting, lead follow-up and campaign support.',
-    more: ['Getting found locally: your business listing, reviews and search basics', 'Drafting posts, emails and ads faster, in your own voice', 'Making sure every new lead gets a prompt follow-up'] },
-];
-
-const steps = `<ol class="steps">
-          <li><strong>You email me</strong>the problem you want solved.</li>
-          <li><strong>I send a written scope</strong>with the timeline and fee, before any work begins.</li>
-          <li><strong>I build it</strong>and show you the result.</li>
-          <li><strong>You pay, and it is yours</strong>Custom work belongs to you once it is paid in full.</li>
-        </ol>`;
-const contact = `<section id="contact" class="band" aria-labelledby="contact-heading">
-      <div class="wrap">
-        <h2 id="contact-heading">Contact</h2>
-        <p class="lede">Email me to discuss a project, ask about monthly plans, or request support for an existing service.</p>
-        <a class="email" href="mailto:${EMAIL}">${EMAIL}</a>
-        <p class="who">John Taylor, Dallas–Fort Worth, Texas</p>
-      </div>
-    </section>`;
+const write = (rel, html) => { mkdirSync(new URL(rel.replace(/[^/]*$/, ''), root), { recursive: true }); writeFileSync(new URL(rel, root), html); };
 
 // ---- Home
-writeFileSync(new URL('index.html', root), page({ path: '', title: 'John Taylor | AI Consulting in Dallas–Fort Worth', current: '',
-  desc: 'John Taylor, AI consulting in Dallas–Fort Worth, Texas. AI setup, custom software, websites, automations and marketing for small businesses and individuals.',
-  main: `    <section class="hero" aria-labelledby="hero-heading">
-      <div class="wrap">
-        <h1 id="hero-heading"><span>AI that does</span><span>the busywork</span><span>for you.</span></h1>
-        <p class="hero-sub">AI tools, custom software and automations for small businesses and individuals. Built for real work, without extra complexity.</p>
-        <div class="cta-row">
-          <a class="btn" href="#contact">Contact for a quote</a>
-          <a class="btn btn-quiet" href="services/">See the services</a>
-          <p class="where">Based in Dallas–Fort Worth, Texas</p>
+// Decided before first paint: does the services strip pin and move sideways? (Wide screens only,
+// and never for visitors who ask for less motion.)
+const pinScript = `<script>
+  // Decide before first paint whether the services strip pins and moves sideways.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var flat = /[?&]flat\\b/.test(location.search);
+    var mq = matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    function set() { root.classList.toggle('pin', mq.matches && !flat); }
+    set();
+    mq.addEventListener('change', function () { set(); window.dispatchEvent(new Event('pinchange')); });
+  })();
+</script>`;
+const faqs = [
+  ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
+  ['What does the $1,000 setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
+  ['What happens after the 30 days?', 'Everything I set up stays yours and keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.'],
+  ['What if AI would not actually help my business?', 'Then I will say so on the call, and we stop there. Not every problem is an AI problem.'],
+  ['How do I pay, and who owns the work?', 'By card, on Stripe\u2019s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing. Once a piece is paid for, it is yours.'],
+];
+write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript,
+  desc: 'I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.',
+  tail: '\n<script src="vendor/lenis.min.js"></script>\n<script src="home.js"></script>',
+  main: `  <section class="hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
+    <div class="hero-foot">
+      <p>Tell me what slows your week down, and I will say plainly whether AI would help, quote a fixed price, and build it where your people already work.</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#contact">Email me for a quote</a>
+        <a class="quiet" href="#pricing">See prices</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="services" aria-labelledby="svc-h">
+    <div class="svc-stage">
+      <div class="svc-track">
+        <div class="svc-intro">
+          <h2 class="h2" id="svc-h">Four kinds of work, each priced on its own.</h2>
+          <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
+          <p class="note">The examples beside each one are illustrations, not client work.</p>
+        </div>
+
+        <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
+          <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
+          <div class="svc-body">
+            <p class="svc-text">I set up the AI tools worth paying for, on your computers and phones, and show you how to use them on work you already do.</p>
+            <figure class="ex-ask">
+              <q>Turn today&rsquo;s site notes into a quote for the Garza kitchen, and keep it friendly.<span class="caret" aria-hidden="true"></span></q>
+              <p>Typed on a phone between jobs. The draft is waiting at the next stop.</p>
+            </figure>
+          </div>
+        </article>
+
+        <article class="svc-panel" id="custom-tools" aria-labelledby="custom-tools-h">
+          <h3 class="svc-name" id="custom-tools-h">Custom tools</h3>
+          <div class="svc-body">
+            <p class="svc-text">Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
+            <table class="ex-table">
+              <caption>Jobs this week</caption>
+              <thead><tr><th scope="col">Job</th><th scope="col">Who</th><th scope="col">Due</th></tr></thead>
+              <tbody>
+                <tr><td>Garza kitchen quote</td><td>Dana</td><td>Thu</td></tr>
+                <tr><td>Leak at 1402 Oak St.</td><td>Marco</td><td class="late">Today</td></tr>
+                <tr><td>Order tile, Patel bath</td><td>You</td><td>Fri</td></tr>
+                <tr><td>Invoice follow-up</td><td>Dana</td><td>Mon</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="svc-panel" id="automations" aria-labelledby="automations-h">
+          <h3 class="svc-name" id="automations-h">Automations</h3>
+          <div class="svc-body">
+            <p class="svc-text">A form comes in, the spreadsheet fills itself and the reply goes out. Reminders and follow-ups leave on time without anyone remembering.</p>
+            <div>
+            <ol class="ex-times">
+              <li><time>9:02</time><span>A request arrives through your website</span></li>
+              <li><time>9:02</time><span>It is added to your spreadsheet</span></li>
+              <li><time>9:02</time><span>The customer has your reply</span></li>
+            </ol>
+            <p class="ex-note">Two days later, the follow-up goes out on its own.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc-panel" id="websites" aria-labelledby="websites-h">
+          <h3 class="svc-name" id="websites-h">Websites</h3>
+          <div class="svc-body">
+            <p class="svc-text">A site that loads fast on a phone, says what you do and how to reach you, and does not lock you into an expensive platform.</p>
+            <div class="ex-phone" role="img" aria-label="A phone showing a simple business website: the business name, what it does, and buttons to call or get directions.">
+              <b>Garza Remodeling</b>
+              <i>Kitchens and baths in Fort&nbsp;Worth. Free estimates within the week.</i>
+              <span class="pill">Call 817 555 0142</span>
+              <span class="pill">Directions</span>
+              <small>Open today, 7 to 5</small>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <nav class="svc-index" aria-label="Services">
+        <a href="#ai-setup" aria-current="true">AI setup</a>
+        <a href="#custom-tools">Custom tools</a>
+        <a href="#automations">Automations</a>
+        <a href="#websites">Websites</a>
+      </nav>
+      <div class="svc-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <h2 class="h2" id="how-h">How a job goes</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3>You email me</h3>
+        <p>Tell me what is slowing you down. A few sentences is plenty.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3>We have a short call</h3>
+        <p>We work out whether consulting would even add value for you. If it will not, I will say so.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3>We agree on a plan</h3>
+        <p>I write down what I will build, the timeline and the price of each piece. Nothing starts until you agree.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">4</span>
+        <h3>I build it and set it up</h3>
+        <p>I set it up where your people work, and I show them how to use it.</p>
+      </li>
+    </ol>
+    <p class="terms">I am paid per deliverable, not by the hour. Once a piece is paid for, it is yours.</p>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-h">
+    <h2 class="h2" id="pricing-h">What it costs</h2>
+    <div class="prices">
+      <div class="price">
+        <p class="figure">$1,000</p>
+        <div class="price-text">
+          <h3>AI setup with 30 days of maintenance</h3>
+          <p>I choose and set up the right AI tools for your work, show you and your team how to use them, and stay on call for 30 days to adjust what does not fit.</p>
+          <a class="btn btn-green" href="pay/">Buy AI setup</a>
         </div>
       </div>
-    </section>
-
-    <section id="services" class="band" aria-labelledby="services-heading">
-      <div class="wrap">
-        <h2 id="services-heading">Services</h2>
-        <div class="grid three">
-${services.map(s => `          <a class="panel" href="services/#${s.id}">${icon(s.icon)}<h3>${s.name}</h3><p>${s.short}</p></a>`).join('\n')}
+      <div class="price">
+        <p class="figure">By quote</p>
+        <div class="price-text">
+          <h3>Custom projects and monthly plans</h3>
+          <p>A fixed price for each piece, agreed in writing with the scope and timeline before any work begins or payment is collected.</p>
+          <a class="btn btn-line" href="mailto:${EMAIL}?subject=Quote%20request">Email me for a quote</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="how" class="band" aria-labelledby="how-heading">
-      <div class="wrap">
-        <h2 id="how-heading">How a job goes</h2>
-        ${steps}
-      </div>
-    </section>
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <h2 class="h2" id="faq-h">Common questions</h2>
+    <div class="faq-list">
+${faqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+    </div>
+  </section>
 
-    <section class="band" aria-label="About and pricing">
-      <div class="wrap pair">
-        <div id="about">
-          <h2 class="h2">About</h2>
-          <p>I am based in Dallas–Fort Worth, Texas, and I help small businesses and individuals put AI to work in ways that are practical, reliable and easy to maintain.</p>
-          <p>Every engagement starts with the actual problem you want solved: saving time on routine admin, launching a clean website, automating follow-ups, or building custom software that fits your day-to-day operations.</p>
-        </div>
-        <aside id="pricing" class="panel pricing" aria-labelledby="pricing-heading">
-          <h2 id="pricing-heading" class="h2">Pricing</h2>
-          <p class="lead">Project-based and monthly plans. Contact me for a quote.</p>
-          <p>Every project or monthly support plan includes a clear written scope, timeline and fee before any work begins or payment is collected.</p>
-        </aside>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 class="h2" id="contact-h">Email me what is eating your week.</h2>
+    <div class="contact-foot">
+      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
+      <div class="contact-meta">
+        <p>A few sentences is plenty. I will tell you whether I can help.</p>
+        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
       </div>
-    </section>
-
-    ${contact}` }));
-
-// ---- Services
-writeFileSync(new URL('services/index.html', root), page({ path: 'services/', title: 'Services | John Taylor, AI Consulting', current: 'services',
-  desc: 'What John Taylor builds for small businesses and individuals in Dallas–Fort Worth: AI setup, custom projects, websites, custom software, automations and AI-powered marketing.',
-  main: `    <section class="page-head hero-lite" aria-labelledby="page-heading">
-      <div class="wrap">
-        <h1 id="page-heading">Services</h1>
-        <p>Six kinds of work, all quoted in writing before anything starts. Not sure which one fits? Email me the problem and I will tell you.</p>
-      </div>
-    </section>
-    <section class="band" aria-label="Service list">
-      <div class="wrap grid">
-${services.map(s => `        <article id="${s.id}" class="panel prose">${icon(s.icon)}<h3>${s.name}</h3><p>${s.short}</p><ul>${s.more.map(m => `<li>${m}</li>`).join('')}</ul></article>`).join('\n')}
-      </div>
-    </section>
-    <section id="how" class="band" aria-labelledby="how-heading">
-      <div class="wrap">
-        <h2 id="how-heading">How a job goes</h2>
-        ${steps}
-      </div>
-    </section>
-    <section id="pricing" class="band" aria-labelledby="pricing-heading">
-      <div class="wrap">
-        <h2 id="pricing-heading">Pricing</h2>
-        <p class="lede">Project-based and monthly plans. Contact me for a quote. Every project or monthly support plan includes a clear written scope, timeline and fee before any work begins or payment is collected.</p>
-      </div>
-    </section>
-    ${contact}` }).replace('href="../#how"', 'href="#how"').replace('href="../#pricing"', 'href="#pricing"').replace('href="../#contact"', 'href="#contact"'));
+    </div>
+  </section>
+` }));
 
 // ---- Policies (wording unchanged from the first version of the site)
-writeFileSync(new URL('policies/index.html', root), page({ path: 'policies/', title: 'Policies | John Taylor, AI Consulting', current: '',
-  desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for John Taylor, AI Consulting.',
-  main: `    <section class="page-head" aria-labelledby="page-heading">
-      <div class="wrap">
-        <h1 id="page-heading">Policies</h1>
-        <p>The terms I work under, how I handle your information, and how refunds and cancellations work.</p>
+write('policies/index.html', page({ path: 'policies/', title: 'Policies | John Taylor', current: '',
+  desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for John Taylor, AI consulting.',
+  main: `    <section class="page"><div>
+      <h1>Policies</h1>
+      <p>The terms I work under, how I handle your information, and how refunds and cancellations work.</p>
+    </div></section>
+    <section class="band"><div class="prose">
+      <h2 id="terms">Terms of Service</h2>
+      <p>Consulting, software, website, automation, and marketing services are provided by John Taylor based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
+      <h2 id="privacy">Privacy Policy</h2>
+      <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+      <h2 id="refunds">Refund &amp; Cancellation Policy</h2>
+      <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, contact <a href="mailto:${EMAIL}">${EMAIL}</a> so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
+    </div></section>` }));
+
+// ---- Pay (not in the menu; John sends the link). The button goes to Stripe's own secure page.
+const pay = JSON.parse(readFileSync(new URL('payments.json', root), 'utf8')).standard;
+write('pay/index.html', page({ path: 'pay/', title: 'Pay | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Pay John Taylor for AI setup with 30 days of maintenance.',
+  main: `    <section class="page"><div>
+      <h1>Pay for your AI setup</h1>
+      <p>One payment. It takes about a minute.</p>
+      <div class="pay">
+        <p class="figure">$${pay.dollars.toLocaleString('en-US')}</p>
+        <div>
+        <h2>${pay.name}</h2>
+        <ul><li>The right AI tools chosen and set up for your work</li><li>A walkthrough for you and your team</li><li>30 days of adjustments and support</li></ul>
+        <a class="btn btn-yellow" href="${pay.url}">Pay $${pay.dollars.toLocaleString('en-US')}</a>
+        <small>You pay by card on Stripe's secure page. A receipt is emailed to you.</small>
+        </div>
       </div>
-    </section>
-    <section class="band">
-      <div class="wrap prose">
-        <h2 id="terms">Terms of Service</h2>
-        <p>Consulting, software, website, automation, and marketing services are provided by John Taylor based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
-        <h2 id="privacy">Privacy Policy</h2>
-        <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-        <h2 id="refunds">Refund &amp; Cancellation Policy</h2>
-        <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, contact <a href="mailto:${EMAIL}">${EMAIL}</a> so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
-      </div>
-    </section>` }));
-// ---- Real estate (not in any menu). Texas advertising rules: the broker's name must be at least half
-// the size of the largest contact information, and both TREC links must be easy to see. Do not add
-// titles, rankings, listings or claims here without the broker's approval.
-writeFileSync(new URL('realestate/index.html', root), page({ path: 'realestate/', title: 'John Taylor, Sales Agent | Westrom Group Company', current: 'realestate', nav: false, robots: 'noindex',
+      <p class="aside">Paying for a custom project? Use the link in the email I sent you. Lost it, or have a question first? <a href="mailto:${EMAIL}">Email me</a>.</p>
+    </div></section>` }));
+write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
+  main: `    <section class="page"><div>
+      <h1>Payment received. Thank you.</h1>
+      <p>Stripe has emailed your receipt. I will be in touch within one business day about next steps. If anything looks wrong, <a href="mailto:${EMAIL}">email me</a>.</p>
+      <p style="margin-top:32px"><a class="btn btn-yellow" href="../">Back to the site</a></p>
+    </div></section>` }));
+
+// ---- Real estate (not in any menu, held back). Texas advertising rules: the broker's name must be at
+// least half the size of the largest contact information, and both TREC links must be easy to see.
+write('realestate/index.html', page({ path: 'realestate/', title: 'John Taylor, Sales Agent | Westrom Group Company', current: 'realestate', nav: false, robots: 'noindex',
   desc: 'John Taylor is a licensed Texas real estate sales agent sponsored by Westrom Group Company.',
-  main: `    <section class="page-head" aria-labelledby="page-heading">
-      <div class="wrap">
-        <h1 id="page-heading" class="agent">John Taylor <span>Sales agent</span></h1>
-        <p class="broker">Westrom Group Company</p>
-        <p>I am a licensed Texas real estate sales agent. My sponsoring broker is Westrom Group Company.</p>
-      </div>
-    </section>
-    <section class="band">
-      <div class="wrap prose">
-        <h2>Real estate help in the Fort Worth area</h2>
-        <p>If you are thinking about buying, selling or leasing a home, email me and tell me what you are looking for. I will reply with the next step.</p>
-        <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-        <h2>Required notices</h2>
-        <ul class="notices">
-          <li><a href="${IABS}">Texas Real Estate Commission Information About Brokerage Services</a></li>
-          <li><a href="${CPN}">Texas Real Estate Commission Consumer Protection Notice</a></li>
-        </ul>
-        <p>All real estate services are provided through Westrom Group Company, a licensed Texas real estate broker.</p>
-      </div>
-    </section>` }));
-console.log('built home, services, policies, realestate');
+  main: `    <section class="page"><div>
+      <h1 class="agent">John Taylor <span>Sales agent</span></h1>
+      <p class="broker">Westrom Group Company</p>
+      <p>I am a licensed Texas real estate sales agent. My sponsoring broker is Westrom Group Company.</p>
+    </div></section>
+    <section class="band"><div class="prose">
+      <h2>Real estate help in the Fort Worth area</h2>
+      <p>If you are thinking about buying, selling or leasing a home, email me and tell me what you are looking for. I will reply with the next step.</p>
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <h2>Required notices</h2>
+      <ul class="notices">
+        <li><a href="${IABS}">Texas Real Estate Commission Information About Brokerage Services</a></li>
+        <li><a href="${CPN}">Texas Real Estate Commission Consumer Protection Notice</a></li>
+      </ul>
+      <p>All real estate services are provided through Westrom Group Company, a licensed Texas real estate broker.</p>
+    </div></section>` }));
+console.log('built home, policies, pay, thanks, realestate');

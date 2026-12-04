@@ -1,100 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>John Taylor | AI Consulting in Dallas–Fort Worth</title>
-  <meta name="description" content="John Taylor, AI consulting in Dallas–Fort Worth, Texas. AI setup, custom software, websites, automations and marketing for small businesses and individuals.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Taylor, AI consulting for small businesses</title>
+<meta name="description" content="I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.">
+<meta name="theme-color" content="#0F4A3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<script>
+  // Decide before first paint whether the services strip pins and moves sideways.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    var flat = /[?&]flat\b/.test(location.search);
+    var mq = matchMedia('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)');
+    function set() { root.classList.toggle('pin', mq.matches && !flat); }
+    set();
+    mq.addEventListener('change', function () { set(); window.dispatchEvent(new Event('pinchange')); });
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="name" href="./"><i></i>John Taylor <span>AI Consulting</span></a>
-      <nav aria-label="Primary">
-        <a href="services/">Services</a>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="name" href="./">John Taylor</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
+    <div class="hero-foot">
+      <p>Tell me what slows your week down, and I will say plainly whether AI would help, quote a fixed price, and build it where your people already work.</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#contact">Email me for a quote</a>
+        <a class="quiet" href="#pricing">See prices</a>
+      </div>
     </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="wrap">
-        <h1 id="hero-heading"><span>AI that does</span><span>the busywork</span><span>for you.</span></h1>
-        <p class="hero-sub">AI tools, custom software and automations for small businesses and individuals. Built for real work, without extra complexity.</p>
-        <div class="cta-row">
-          <a class="btn" href="#contact">Contact for a quote</a>
-          <a class="btn btn-quiet" href="services/">See the services</a>
-          <p class="where">Based in Dallas–Fort Worth, Texas</p>
+  </section>
+
+  <section class="svc" id="services" aria-labelledby="svc-h">
+    <div class="svc-stage">
+      <div class="svc-track">
+        <div class="svc-intro">
+          <h2 class="h2" id="svc-h">Four kinds of work, each priced on its own.</h2>
+          <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
+          <p class="note">The examples beside each one are illustrations, not client work.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="services" class="band" aria-labelledby="services-heading">
-      <div class="wrap">
-        <h2 id="services-heading">Services</h2>
-        <div class="grid three">
-          <a class="panel" href="services/#ai-setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg><h3>AI setup</h3><p>Select, configure and secure the right AI tools for your daily work, devices and team workflows.</p></a>
-          <a class="panel" href="services/#custom-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><h3>Custom projects</h3><p>Focused one-off builds tailored to a specific bottleneck, data workflow or internal process.</p></a>
-          <a class="panel" href="services/#websites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3>Website building</h3><p>Fast, mobile-friendly websites designed for clarity, search visibility and straightforward upkeep.</p></a>
-          <a class="panel" href="services/#custom-software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><h3>Custom software</h3><p>Purpose-built web apps, internal dashboards and utilities shaped around how your business operates.</p></a>
-          <a class="panel" href="services/#automations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Automations</h3><p>Connect forms, email, spreadsheets and scheduling tools to cut out repetitive manual entry.</p></a>
-          <a class="panel" href="services/#marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><h3>AI-powered marketing</h3><p>Practical systems for local visibility, content drafting, lead follow-up and campaign support.</p></a>
-        </div>
-      </div>
-    </section>
+        <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
+          <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
+          <div class="svc-body">
+            <p class="svc-text">I set up the AI tools worth paying for, on your computers and phones, and show you how to use them on work you already do.</p>
+            <figure class="ex-ask">
+              <q>Turn today&rsquo;s site notes into a quote for the Garza kitchen, and keep it friendly.<span class="caret" aria-hidden="true"></span></q>
+              <p>Typed on a phone between jobs. The draft is waiting at the next stop.</p>
+            </figure>
+          </div>
+        </article>
 
-    <section id="how" class="band" aria-labelledby="how-heading">
-      <div class="wrap">
-        <h2 id="how-heading">How a job goes</h2>
-        <ol class="steps">
-          <li><strong>You email me</strong>the problem you want solved.</li>
-          <li><strong>I send a written scope</strong>with the timeline and fee, before any work begins.</li>
-          <li><strong>I build it</strong>and show you the result.</li>
-          <li><strong>You pay, and it is yours</strong>Custom work belongs to you once it is paid in full.</li>
-        </ol>
-      </div>
-    </section>
+        <article class="svc-panel" id="custom-tools" aria-labelledby="custom-tools-h">
+          <h3 class="svc-name" id="custom-tools-h">Custom tools</h3>
+          <div class="svc-body">
+            <p class="svc-text">Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
+            <table class="ex-table">
+              <caption>Jobs this week</caption>
+              <thead><tr><th scope="col">Job</th><th scope="col">Who</th><th scope="col">Due</th></tr></thead>
+              <tbody>
+                <tr><td>Garza kitchen quote</td><td>Dana</td><td>Thu</td></tr>
+                <tr><td>Leak at 1402 Oak St.</td><td>Marco</td><td class="late">Today</td></tr>
+                <tr><td>Order tile, Patel bath</td><td>You</td><td>Fri</td></tr>
+                <tr><td>Invoice follow-up</td><td>Dana</td><td>Mon</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
 
-    <section class="band" aria-label="About and pricing">
-      <div class="wrap pair">
-        <div id="about">
-          <h2 class="h2">About</h2>
-          <p>I am based in Dallas–Fort Worth, Texas, and I help small businesses and individuals put AI to work in ways that are practical, reliable and easy to maintain.</p>
-          <p>Every engagement starts with the actual problem you want solved: saving time on routine admin, launching a clean website, automating follow-ups, or building custom software that fits your day-to-day operations.</p>
-        </div>
-        <aside id="pricing" class="panel pricing" aria-labelledby="pricing-heading">
-          <h2 id="pricing-heading" class="h2">Pricing</h2>
-          <p class="lead">Project-based and monthly plans. Contact me for a quote.</p>
-          <p>Every project or monthly support plan includes a clear written scope, timeline and fee before any work begins or payment is collected.</p>
-        </aside>
-      </div>
-    </section>
+        <article class="svc-panel" id="automations" aria-labelledby="automations-h">
+          <h3 class="svc-name" id="automations-h">Automations</h3>
+          <div class="svc-body">
+            <p class="svc-text">A form comes in, the spreadsheet fills itself and the reply goes out. Reminders and follow-ups leave on time without anyone remembering.</p>
+            <div>
+            <ol class="ex-times">
+              <li><time>9:02</time><span>A request arrives through your website</span></li>
+              <li><time>9:02</time><span>It is added to your spreadsheet</span></li>
+              <li><time>9:02</time><span>The customer has your reply</span></li>
+            </ol>
+            <p class="ex-note">Two days later, the follow-up goes out on its own.</p>
+            </div>
+          </div>
+        </article>
 
-    <section id="contact" class="band" aria-labelledby="contact-heading">
-      <div class="wrap">
-        <h2 id="contact-heading">Contact</h2>
-        <p class="lede">Email me to discuss a project, ask about monthly plans, or request support for an existing service.</p>
-        <a class="email" href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>
-        <p class="who">John Taylor, Dallas–Fort Worth, Texas</p>
+        <article class="svc-panel" id="websites" aria-labelledby="websites-h">
+          <h3 class="svc-name" id="websites-h">Websites</h3>
+          <div class="svc-body">
+            <p class="svc-text">A site that loads fast on a phone, says what you do and how to reach you, and does not lock you into an expensive platform.</p>
+            <div class="ex-phone" role="img" aria-label="A phone showing a simple business website: the business name, what it does, and buttons to call or get directions.">
+              <b>Garza Remodeling</b>
+              <i>Kitchens and baths in Fort&nbsp;Worth. Free estimates within the week.</i>
+              <span class="pill">Call 817 555 0142</span>
+              <span class="pill">Directions</span>
+              <small>Open today, 7 to 5</small>
+            </div>
+          </div>
+        </article>
       </div>
-    </section>
-  </main>
-  <footer class="foot">
-    <div class="wrap foot-row">
-      <nav aria-label="Policies">
-        <a href="policies/#terms">Terms of Service</a>
-        <a href="policies/#privacy">Privacy Policy</a>
-        <a href="policies/#refunds">Refund &amp; Cancellation Policy</a>
-        <a href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>
+
+      <nav class="svc-index" aria-label="Services">
+        <a href="#ai-setup" aria-current="true">AI setup</a>
+        <a href="#custom-tools">Custom tools</a>
+        <a href="#automations">Automations</a>
+        <a href="#websites">Websites</a>
       </nav>
-      <p>&copy; 2026 John Taylor, Dallas–Fort Worth, Texas</p>
+      <div class="svc-progress" aria-hidden="true"><span></span></div>
     </div>
-  </footer>
-  <script src="site.js" defer></script>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <h2 class="h2" id="how-h">How a job goes</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3>You email me</h3>
+        <p>Tell me what is slowing you down. A few sentences is plenty.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3>We have a short call</h3>
+        <p>We work out whether consulting would even add value for you. If it will not, I will say so.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3>We agree on a plan</h3>
+        <p>I write down what I will build, the timeline and the price of each piece. Nothing starts until you agree.</p>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">4</span>
+        <h3>I build it and set it up</h3>
+        <p>I set it up where your people work, and I show them how to use it.</p>
+      </li>
+    </ol>
+    <p class="terms">I am paid per deliverable, not by the hour. Once a piece is paid for, it is yours.</p>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-h">
+    <h2 class="h2" id="pricing-h">What it costs</h2>
+    <div class="prices">
+      <div class="price">
+        <p class="figure">$1,000</p>
+        <div class="price-text">
+          <h3>AI setup with 30 days of maintenance</h3>
+          <p>I choose and set up the right AI tools for your work, show you and your team how to use them, and stay on call for 30 days to adjust what does not fit.</p>
+          <a class="btn btn-green" href="pay/">Buy AI setup</a>
+        </div>
+      </div>
+      <div class="price">
+        <p class="figure">By quote</p>
+        <div class="price-text">
+          <h3>Custom projects and monthly plans</h3>
+          <p>A fixed price for each piece, agreed in writing with the scope and timeline before any work begins or payment is collected.</p>
+          <a class="btn btn-line" href="mailto:john.taylor.iv02@gmail.com?subject=Quote%20request">Email me for a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <h2 class="h2" id="faq-h">Common questions</h2>
+    <div class="faq-list">
+      <details><summary>Do I need to know anything about AI?</summary><p>No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.</p></details>
+      <details><summary>What does the $1,000 setup cover?</summary><p>Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.</p></details>
+      <details><summary>What happens after the 30 days?</summary><p>Everything I set up stays yours and keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.</p></details>
+      <details><summary>What if AI would not actually help my business?</summary><p>Then I will say so on the call, and we stop there. Not every problem is an AI problem.</p></details>
+      <details><summary>How do I pay, and who owns the work?</summary><p>By card, on Stripe’s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing. Once a piece is paid for, it is yours.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 class="h2" id="contact-h">Email me what is eating your week.</h2>
+    <div class="contact-foot">
+      <a class="mail" href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>
+      <div class="contact-meta">
+        <p>A few sentences is plenty. I will tell you whether I can help.</p>
+        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <ul>
+    <li><a href="policies/#terms">Terms of Service</a></li>
+    <li><a href="policies/#privacy">Privacy Policy</a></li>
+    <li><a href="policies/#refunds">Refund &amp; Cancellation Policy</a></li>
+  </ul>
+  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+</footer>
+<script src="vendor/lenis.min.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

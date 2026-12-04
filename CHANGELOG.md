@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04: green design, pay page, common questions
+
+- New design John picked from three: green field, cream serif type, yellow pricing band. The services
+  section slides sideways as you scroll; scrolling glides; menu links cross-fade to their section.
+- Home page is now services, how a job goes, pricing, common questions, contact. The Services page is gone.
+- Added `/pay/` (one button to Stripe for the $1,000 AI setup) and `/thanks/`, plus `tools/stripe.mjs`.
+- The private page now also holds the course video notes and the Stripe guide.
+
 ## 2026-12-04: new design, more pages, private intake page
 
 - New dark design (graphite and amber) with a glow that follows the pointer.

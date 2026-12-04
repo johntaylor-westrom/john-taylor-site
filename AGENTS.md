@@ -7,22 +7,39 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 
 - Plain static files, no framework. Render serves the folder as it is (`render.yaml`); a push to `main` publishes.
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
-  - `node tools/build-pages.mjs` writes `index.html`, `services/`, `policies/` and `realestate/`.
+  - `node tools/build-pages.mjs` writes `index.html`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
-- `styles.css` is the one stylesheet. `site.js` only moves the glow under the pointer; every page works without it.
+- `styles.css` is the one stylesheet. `home.js` runs the home page only: the sideways services strip, the
+  gliding scroll (`vendor/lenis.min.js`, kept in the repo, no outside script) and the menu jumps.
 - Preview: `python3 -m http.server 5190` in this folder, then http://localhost:5190.
+  `?p=0.5` parks the services strip halfway and `?at=pricing` opens at a section, for screenshots.
 
 ## Rules
 
 - The home page and menu are AI consulting only. Stripe checks that the site matches what is charged for.
+- No portfolio and no employer: John chose a plain consulting site (2026-12-04). The examples in the
+  services strip are invented and the page says so. Do not add client names, Westrom tools or screenshots.
 - Keep Terms of Service, Privacy Policy and Refund & Cancellation Policy (on `policies/`, linked in every footer).
   Their wording is John's; do not rewrite it without asking.
-- Design: dark graphite, one amber accent, Archivo (condensed, headings) and Geist (body). One effect only:
-  the glow that follows the pointer. No extra animation, no all-caps small labels, no arrows on buttons.
+- Design (John picked it from three options): one bottle-green field, cream type, one pale yellow used for
+  the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
+  One effect only: the services section pins and slides sideways as the page scrolls; phones and
+  reduced-motion visitors get a plain list. Menu links cross-fade straight to their section so the strip
+  never plays in fast-forward. No all-caps small labels, no arrows on buttons, no monospace prices.
+
+## Taking payment
+
+- `pay/` is one screen with one button to a Stripe payment link (address and price in `payments.json`);
+  Stripe sends the buyer back to `thanks/`. Nothing on the site handles card details.
+- `tools/stripe.mjs` (reads `STRIPE_SECRET_KEY` from the gitignored `.env`; the key is LIVE):
+  `check`, `setup`, `link "What it is" 2500` (a one-payment link for a custom piece) and
+  `invoice client@email "Client name" "What it is" 2500` (a draft invoice; nothing is sent).
+  Never charge, send an invoice or change a price without John saying so.
 
 ## The private intake page (`/intake/`)
 
-- John's interview guide for new clients. A static site has no real login, so the text is encrypted on
+- John's private notes: the interview guide for new clients, notes from an AI consulting course video and
+  a guide to what Stripe can do (`private/intake.md`, `video-notes.md`, `stripe-guide.md`). A static site has no real login, so the text is encrypted on
   this computer and only the scrambled copy is published; the page asks for a passphrase to open it.
 - The readable text is `private/intake.md` and the passphrase is `private/passphrase.txt`. `private/` is
   gitignored and exists only on John's computer. Never commit it, never print the passphrase.
