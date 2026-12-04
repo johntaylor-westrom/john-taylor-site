@@ -89,6 +89,22 @@ const pinScript = `<script>
     mq.addEventListener('change', function () { set(); window.dispatchEvent(new Event('pinchange')); });
   })();
 </script>`;
+const introScript = `<script>
+  // The arrival shot (intro.js): once per browser session, only when someone arrives from outside
+  // the site, never with a #hash, never for visitors who ask for less motion.
+  // ?intro=1 plays it again; ?introAt=0.5 freezes it there for screenshots.
+  (function () {
+    var q = new URLSearchParams(location.search), force = q.get('intro') === '1' || q.has('introAt');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!force) {
+      if (location.hash || q.has('p') || q.has('at')) return;
+      try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (e) { return; }
+      if (document.referrer.indexOf(location.origin + '/') === 0) return;
+    }
+    document.documentElement.classList.add('intro-on');
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
+  })();
+</script>`;
 const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the $1,000 setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
@@ -96,7 +112,7 @@ const faqs = [
   ['What if AI would not actually help my business?', 'Then I will say so on the call, and we stop there. Not every problem is an AI problem.'],
   ['How do I pay, and who owns the work?', 'By card, on Stripe\u2019s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing. Once a piece is paid for, it is yours.'],
 ];
-write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript,
+write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript + '\n' + introScript,
   desc: 'I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.',
   tail: '\n<script src="home.js"></script>',
   main: `  <section class="hero" aria-labelledby="hero-h">

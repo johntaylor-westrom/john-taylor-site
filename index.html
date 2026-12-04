@@ -29,6 +29,22 @@
     mq.addEventListener('change', function () { set(); window.dispatchEvent(new Event('pinchange')); });
   })();
 </script>
+<script>
+  // The arrival shot (intro.js): once per browser session, only when someone arrives from outside
+  // the site, never with a #hash, never for visitors who ask for less motion.
+  // ?intro=1 plays it again; ?introAt=0.5 freezes it there for screenshots.
+  (function () {
+    var q = new URLSearchParams(location.search), force = q.get('intro') === '1' || q.has('introAt');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!force) {
+      if (location.hash || q.has('p') || q.has('at')) return;
+      try { if (sessionStorage.getItem('intro')) return; sessionStorage.setItem('intro', '1'); } catch (e) { return; }
+      if (document.referrer.indexOf(location.origin + '/') === 0) return;
+    }
+    document.documentElement.classList.add('intro-on');
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
+  })();
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">

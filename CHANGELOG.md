@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04: entry animation
+
+- The home page opens with a short fly-in over a small-town Main Street and the line
+  "I keep people in the people business.", then hands off to the page. Once per visit, skippable.
+
 ## 2026-12-04: fit to the screen, smooth scrolling everywhere
 
 - Sections now fit one screen (spacing follows screen height); text columns line up across pages.
