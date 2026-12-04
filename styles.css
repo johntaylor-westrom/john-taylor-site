@@ -601,3 +601,25 @@ main { flex: 1 0 auto; }
 .nav a { white-space: nowrap; }
 .nav .narrow { display: none; }
 @media (max-width: 640px) { .nav .wide { display: none; } .nav .narrow { display: inline; } }
+
+/* Message form: fields drawn with one rule each, like the rest of the page. */
+.msg { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--split-gap); max-width: 64rem; }
+.msg-field { display: grid; gap: 6px; }
+.msg-wide, .msg-foot { grid-column: 1 / -1; }
+.msg label { font-size: .9375rem; color: var(--fg-2); }
+.msg input, .msg textarea {
+  width: 100%; font: 400 1.25rem/1.4 var(--sans); color: var(--fg); background: none;
+  border: 0; border-bottom: 1px solid var(--fg-2); border-radius: 0; padding: 8px 0 10px; resize: vertical;
+  transition: border-color .18s var(--ease);
+}
+.msg input:hover, .msg textarea:hover { border-color: var(--fg); }
+.msg input:focus-visible, .msg textarea:focus-visible { outline: none; border-color: var(--yellow); box-shadow: 0 1px 0 var(--yellow); }
+.msg-trap { position: absolute; left: -200vw; }
+.msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.msg button { border: 0; cursor: pointer; }
+.msg button:disabled { opacity: .6; cursor: default; }
+.msg-note { color: var(--fg-2); }
+.msg-note.msg-bad { color: var(--yellow); }
+.msg-done { margin-top: var(--gap-head); font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem)/1.22 var(--serif); color: var(--yellow); }
+.contact-place { margin-top: clamp(28px, 5vh, 48px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--fg-2); }
+@media (max-width: 640px) { .msg { grid-template-columns: 1fr; } .msg button { width: 100%; } }

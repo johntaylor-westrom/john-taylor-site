@@ -52,6 +52,20 @@
     });
   });
 
+  // The message form: sent in the background so the visitor stays on the page.
+  var form = document.querySelector('.msg');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button'), note = form.querySelector('.msg-note'), done = document.querySelector('.msg-done');
+    btn.disabled = true; btn.textContent = 'Sending';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; form.hidden = true; done.hidden = false; done.focus(); })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send message';
+        note.textContent = 'That did not send. Please try again in a moment.'; note.classList.add('msg-bad');
+      });
+  });
+
   // Review helpers: ?p=0.5 parks the strip halfway; ?at=pricing opens at a section.
   var q = new URLSearchParams(location.search);
   if (q.has('p') || q.has('at')) {

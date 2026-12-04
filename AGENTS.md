@@ -35,6 +35,13 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
   to their section so the strip never plays in fast-forward. Section spacing follows screen height so a
   section fits one screen. No all-caps small labels, no arrows on buttons, no monospace prices.
 
+## Message form
+
+The contact section can show a message form instead of John's email address. It posts to Formspree,
+which forwards to his inbox. It is switched on by putting the Formspree form ID in `FORM_ID` at the
+top of `tools/build-pages.mjs` (the ID is safe to be public); while that is empty the pages show the
+email address. `FORM_ID=x node tools/build-pages.mjs` previews the form; rebuild without it before committing.
+
 ## Taking payment
 
 - `pay/` is one screen with one button to a Stripe payment link (address and price in `payments.json`);

@@ -3,6 +3,30 @@
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const EMAIL = 'john.taylor.iv02@gmail.com';
+// The message form posts to Formspree, which forwards to John's inbox. The form ID is safe to be
+// public. While it is empty the pages show the email address instead. FORM_ID=x in the environment
+// previews the form locally.
+const FORM_ID = process.env.FORM_ID || '';
+const contactBody = FORM_ID ? `<form class="msg" action="https://formspree.io/f/${FORM_ID}" method="post">
+      <p class="msg-field"><label for="msg-name">Your name</label><input id="msg-name" name="name" autocomplete="name" required></p>
+      <p class="msg-field"><label for="msg-email">Your email, so I can reply</label><input id="msg-email" name="email" type="email" autocomplete="email" required></p>
+      <p class="msg-field msg-wide"><label for="msg-text">What is slowing you down?</label><textarea id="msg-text" name="message" rows="4" required></textarea></p>
+      <p class="msg-trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <div class="msg-foot">
+        <button class="btn btn-yellow" type="submit">Send message</button>
+        <p class="msg-note" role="status">A few sentences is plenty. I will reply by email.</p>
+      </div>
+    </form>
+    <p class="msg-done" tabindex="-1" hidden>Message sent. Thank you. I will reply by email.</p>
+    <p class="contact-place">John Taylor, Dallas&ndash;Fort Worth, Texas</p>` : `<div class="contact-foot">
+      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
+      <div class="contact-meta">
+        <p>A few sentences is plenty. I will tell you whether I can help.</p>
+        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+      </div>
+    </div>`;
+const aboutContact = FORM_ID ? `<div class="contact-foot"><a class="btn btn-yellow" href="../#contact">Send me a message</a>
+      <div class="contact-meta"><p>A few sentences is plenty. I will tell you whether I can help.</p></div></div>` : contactBody;
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">';
 
 // Real estate: set to true only after Jon Westrom (sponsoring broker) has approved the page.
@@ -217,7 +241,7 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
     <ol class="steps">
       <li class="step">
         <span class="step-n" aria-hidden="true">1</span>
-        <h3>You email me</h3>
+        <h3>${FORM_ID ? 'You send me a message' : 'You email me'}</h3>
         <p>Tell me what is slowing you down. A few sentences is plenty.</p>
       </li>
       <li class="step">
@@ -272,14 +296,8 @@ ${faqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detai
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
-    <h2 class="h2" id="contact-h">Email me what is eating your week.</h2>
-    <div class="contact-foot">
-      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-      <div class="contact-meta">
-        <p>A few sentences is plenty. I will tell you whether I can help.</p>
-        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
-      </div>
-    </div>
+    <h2 class="h2" id="contact-h">${FORM_ID ? 'Tell' : 'Email'} me what is eating your week.</h2>
+    ${contactBody}
   </section>
 ` }));
 
@@ -311,13 +329,7 @@ ${values.map(([v, t]) => `      <div><dt>${v}</dt><dd>${t}</dd></div>`).join('\n
   </section>
   <section class="contact" aria-labelledby="contact-h">
     <h2 class="h2" id="contact-h">Tell me where your week goes.</h2>
-    <div class="contact-foot">
-      <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
-      <div class="contact-meta">
-        <p>A few sentences is plenty. I will tell you whether I can help.</p>
-        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
-      </div>
-    </div>
+    ${aboutContact}
   </section>
 ` }));
 
@@ -352,7 +364,7 @@ write('pay/index.html', page({ path: 'pay/', title: 'Pay | John Taylor', current
         <small>You pay by card on Stripe's secure page. A receipt is emailed to you.</small>
         </div>
       </div>
-      <p class="aside">Paying for a custom project? Use the link in the email I sent you. Lost it, or have a question first? <a href="mailto:${EMAIL}">Email me</a>.</p>
+      <p class="aside">Paying for a custom project? Use the link in the email I sent you. Lost it, or have a question first? ${FORM_ID ? '<a href="../#contact">Send me a message</a>' : `<a href="mailto:${EMAIL}">Email me</a>`}.</p>
     </div></section>` }));
 write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
   main: `    <section class="page"><div>
