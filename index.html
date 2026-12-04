@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Taylor | AI Consulting in Dallas–Fort Worth</title>
+  <meta name="description" content="John Taylor, AI consulting in Dallas–Fort Worth, Texas. AI setup, custom software, websites, automations and marketing for small businesses and individuals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #F5F7F4;
+      --surface: #FFFFFF;
+      --ink: #16202A;
+      --ink-soft: #4A5763;
+      --deep: #0B4F5C;
+      --deep-hover: #083E48;
+      --marigold: #E9B44C;
+      --line: #D9DFDA;
+      --on-deep: #FFFFFF;
+      --on-deep-soft: #CFE3E6;
+      --radius: 6px;
+      --wide: 1080px;
+      --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+      --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--deep); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 160ms ease; }
+    a:hover { color: var(--deep-hover); }
+
+    :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 3px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 12px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--radius);
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+
+    h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; }
+    p { margin: 0 0 16px; color: var(--ink-soft); max-width: 62ch; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Header */
+    .top { padding: 22px 0; }
+    .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+    .name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+    .name span { font-weight: 500; color: var(--ink-soft); }
+    .top nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+    .top nav a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      font-size: 0.9375rem; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+    }
+    .top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Hero */
+    .hero { padding: 40px 0 72px; }
+    .hero-grid { display: grid; gap: 48px; }
+    @media (min-width: 900px) {
+      .hero { padding: 64px 0 96px; }
+      .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 72px; align-items: end; }
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      max-width: 14ch;
+      margin-bottom: 24px;
+    }
+    .hero-sub { font-size: 1.1875rem; max-width: 46ch; margin-bottom: 32px; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 22px;
+      background: var(--deep); color: var(--on-deep);
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      border-radius: var(--radius);
+      transition: background-color 160ms ease;
+    }
+    .btn:hover { background: var(--deep-hover); color: var(--on-deep); }
+    .where { margin: 0; font-size: 0.9375rem; }
+
+    /* How a job goes: a real sequence, so it is numbered */
+    .steps { border-top: 3px solid var(--ink); padding-top: 18px; }
+    .steps h2 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 6px; }
+    .steps ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      display: grid; grid-template-columns: 34px 1fr; gap: 0 12px; align-items: baseline;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+      color: var(--ink-soft); font-size: 1rem; line-height: 1.45;
+    }
+    .steps li:last-child { border-bottom: 0; }
+    .steps li::before {
+      content: counter(step);
+      font-family: var(--display); font-weight: 700; font-size: 0.9375rem; color: var(--ink);
+      width: 28px; height: 28px; border-radius: 50%; background: var(--marigold);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .steps strong { color: var(--ink); font-weight: 600; }
+
+    /* Sections */
+    .band { padding: 72px 0; border-top: 1px solid var(--line); }
+    .band h2 { font-size: clamp(1.625rem, 3.2vw, 2.125rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 28px; }
+
+    /* Services: a plain list, not a card grid */
+    .services { display: grid; gap: 0 56px; margin: 0; }
+    @media (min-width: 760px) { .services { grid-template-columns: 1fr 1fr; } }
+    .service { display: grid; grid-template-columns: 28px 1fr; gap: 4px 14px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .service svg { width: 22px; height: 22px; color: var(--deep); margin-top: 3px; grid-row: span 2; }
+    .service dt { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; color: var(--ink); }
+    .service dd { margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; max-width: 44ch; }
+
+    /* About and pricing */
+    .pair { display: grid; gap: 40px; }
+    @media (min-width: 820px) { .pair { grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: start; } }
+    .pricing { background: var(--deep); border-radius: var(--radius); padding: 32px; }
+    .pricing h2 { color: var(--on-deep); margin-bottom: 14px; }
+    .pricing p { color: var(--on-deep-soft); }
+    .pricing .lead { color: var(--on-deep); font-weight: 600; font-size: 1.125rem; }
+    .pricing a { color: var(--on-deep); font-weight: 600; }
+
+    /* Contact */
+    .contact p { margin-bottom: 20px; }
+    .email {
+      display: inline-flex; align-items: center; min-height: 48px;
+      font-family: var(--display); font-weight: 700; letter-spacing: -0.02em;
+      font-size: clamp(1.25rem, 4.6vw, 2.5rem); line-height: 1.15;
+      overflow-wrap: anywhere;
+      text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: 6px;
+    }
+    .contact .who { margin-top: 20px; font-size: 0.9375rem; }
+
+    /* Policies */
+    .policies { background: var(--surface); border-top: 1px solid var(--line); padding: 64px 0 32px; }
+    .policies > .wrap > h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .policy-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 28px; }
+    .policy-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 600; }
+    .policy-grid { display: grid; gap: 32px; }
+    @media (min-width: 900px) { .policy-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+    .policy h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 8px; }
+    .policy p { font-size: 0.9375rem; line-height: 1.6; }
+    .foot {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    }
+    .foot p { margin: 0; font-size: 0.875rem; }
+
+    @media print {
+      body { background: #fff; }
+      .top nav, .policy-links, .btn { display: none; }
+      .pricing { background: #fff; border: 1px solid #999; }
+      .pricing h2, .pricing p, .pricing .lead, .pricing a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="name" href="#main">John Taylor <span>AI Consulting</span></a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#policies">Policies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="hero-heading">AI tools, software and automations built for real work.</h1>
+          <p class="hero-sub">I set up and build practical systems for small businesses and individuals who want things to work reliably, without extra complexity.</p>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Contact for a quote</a>
+            <p class="where">Based in Dallas–Fort Worth, Texas</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <h2>How a job goes</h2>
+          <ol>
+            <li><span><strong>You email me</strong> the problem you want solved.</span></li>
+            <li><span><strong>I send a written scope,</strong> timeline and fee before any work begins.</span></li>
+            <li><span><strong>I build it</strong> and show you the result.</span></li>
+            <li><span><strong>You pay, and it is yours.</strong> Custom work belongs to you once it is paid in full.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="band" aria-labelledby="services-heading">
+      <div class="wrap">
+        <h2 id="services-heading">Services</h2>
+        <dl class="services">
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
+            <dt>AI setup</dt>
+            <dd>Select, configure and secure the right AI tools for your daily work, devices and team workflows.</dd>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <dt>Custom projects</dt>
+            <dd>Focused one-off builds tailored to a specific bottleneck, data workflow or internal process.</dd>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+            <dt>Website building</dt>
+            <dd>Fast, mobile-friendly websites designed for clarity, search visibility and straightforward upkeep.</dd>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <dt>Custom software</dt>
+            <dd>Purpose-built web apps, internal dashboards and utilities shaped around how your business operates.</dd>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <dt>Automations</dt>
+            <dd>Connect forms, email, spreadsheets and scheduling tools to cut out repetitive manual entry.</dd>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <dt>AI-powered marketing</dt>
+            <dd>Practical systems for local visibility, content drafting, lead follow-up and campaign support.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band" aria-label="About and pricing">
+      <div class="wrap pair">
+        <div id="about">
+          <h2>About</h2>
+          <p>I am based in Dallas–Fort Worth, Texas, and I help small businesses and individuals put AI to work in ways that are practical, reliable and easy to maintain.</p>
+          <p>Every engagement starts with the actual problem you want solved: saving time on routine admin, launching a clean website, automating follow-ups, or building custom software that fits your day-to-day operations.</p>
+        </div>
+
+        <aside id="pricing" class="pricing" aria-labelledby="pricing-heading">
+          <h2 id="pricing-heading">Pricing</h2>
+          <p class="lead">Project-based and monthly plans. Contact me for a quote.</p>
+          <p>Every project or monthly support plan includes a clear written scope, timeline and fee before any work begins or payment is collected.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" class="band contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Email me to discuss a project, ask about monthly plans, or request support for an existing service.</p>
+        <a class="email" href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>
+        <p class="who">John Taylor, Dallas–Fort Worth, Texas</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="policies" class="policies">
+    <div class="wrap">
+      <h2>Policies</h2>
+      <nav class="policy-links" aria-label="Policies">
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#refunds">Refund &amp; Cancellation Policy</a>
+      </nav>
+
+      <div class="policy-grid">
+        <section id="terms" class="policy" aria-labelledby="terms-heading">
+          <h3 id="terms-heading">Terms of Service</h3>
+          <p>Consulting, software, website, automation, and marketing services are provided by John Taylor based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
+        </section>
+
+        <section id="privacy" class="policy" aria-labelledby="privacy-heading">
+          <h3 id="privacy-heading">Privacy Policy</h3>
+          <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, email <a href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>.</p>
+        </section>
+
+        <section id="refunds" class="policy" aria-labelledby="refunds-heading">
+          <h3 id="refunds-heading">Refund &amp; Cancellation Policy</h3>
+          <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, contact <a href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a> so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
+        </section>
+      </div>
+
+      <div class="foot">
+        <p>&copy; 2026 John Taylor</p>
+        <p>Dallas–Fort Worth, Texas</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
