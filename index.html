@@ -165,7 +165,7 @@
     <ol class="steps">
       <li class="step">
         <span class="step-n" aria-hidden="true">1</span>
-        <h3>You email me</h3>
+        <h3>You send me a message</h3>
         <p>Tell me what is slowing you down. A few sentences is plenty.</p>
       </li>
       <li class="step">
@@ -224,14 +224,19 @@
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
-    <h2 class="h2" id="contact-h">Email me what is eating your week.</h2>
-    <div class="contact-foot">
-      <a class="mail" href="mailto:john.taylor.iv02@gmail.com">john.taylor.iv02@gmail.com</a>
-      <div class="contact-meta">
-        <p>A few sentences is plenty. I will tell you whether I can help.</p>
-        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+    <h2 class="h2" id="contact-h">Tell me what is eating your week.</h2>
+    <form class="msg" action="https://formspree.io/f/xkjbwady" method="post">
+      <p class="msg-field"><label for="msg-name">Your name</label><input id="msg-name" name="name" autocomplete="name" required></p>
+      <p class="msg-field"><label for="msg-email">Your email, so I can reply</label><input id="msg-email" name="email" type="email" autocomplete="email" required></p>
+      <p class="msg-field msg-wide"><label for="msg-text">What is slowing you down?</label><textarea id="msg-text" name="message" rows="4" required></textarea></p>
+      <p class="msg-trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <div class="msg-foot">
+        <button class="btn btn-yellow" type="submit">Send message</button>
+        <p class="msg-note" role="status">A few sentences is plenty. I will reply by email.</p>
       </div>
-    </div>
+    </form>
+    <p class="msg-done" tabindex="-1" hidden>Message sent. Thank you. I will reply by email.</p>
+    <p class="contact-place">John Taylor, Dallas&ndash;Fort Worth, Texas</p>
   </section>
 </main>
 

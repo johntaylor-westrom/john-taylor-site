@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04: message form
+
+- The contact section is now a message form (Formspree forwards to John's inbox). His email address
+  is off the home, About and Pay pages; the Refund policy still names it (his wording).
+- Entry animation back to once per visit; the slogan is in the footer only.
+
 ## 2026-12-04: slogan, new service examples, message buttons
 
 - The entry animation now plays on every refresh. "I keep people in the people business." is on the

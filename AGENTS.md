@@ -38,9 +38,9 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 ## Message form
 
 The contact section can show a message form instead of John's email address. It posts to Formspree,
-which forwards to his inbox. It is switched on by putting the Formspree form ID in `FORM_ID` at the
-top of `tools/build-pages.mjs` (the ID is safe to be public); while that is empty the pages show the
-email address. `FORM_ID=x node tools/build-pages.mjs` previews the form; rebuild without it before committing.
+which forwards to his inbox. It is on since 2026-12-04; the Formspree form ID is in `FORM_ID` at the
+top of `tools/build-pages.mjs` (the ID is safe to be public); with it empty the pages show the
+email address instead. `FORM_ID=x node tools/build-pages.mjs` previews the form; rebuild without it before committing.
 
 ## Taking payment
 

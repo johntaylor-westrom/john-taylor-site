@@ -6,7 +6,7 @@ const EMAIL = 'john.taylor.iv02@gmail.com';
 // The message form posts to Formspree, which forwards to John's inbox. The form ID is safe to be
 // public. While it is empty the pages show the email address instead. FORM_ID=x in the environment
 // previews the form locally.
-const FORM_ID = process.env.FORM_ID || '';
+const FORM_ID = process.env.FORM_ID || 'xkjbwady';
 const contactBody = FORM_ID ? `<form class="msg" action="https://formspree.io/f/${FORM_ID}" method="post">
       <p class="msg-field"><label for="msg-name">Your name</label><input id="msg-name" name="name" autocomplete="name" required></p>
       <p class="msg-field"><label for="msg-email">Your email, so I can reply</label><input id="msg-email" name="email" type="email" autocomplete="email" required></p>
