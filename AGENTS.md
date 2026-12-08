@@ -10,7 +10,7 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
   - `node tools/build-pages.mjs` writes `index.html`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
 - `styles.css` is the one stylesheet. `site.js` runs on every page: the gliding scroll
-  (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps and the rising headings.
+  (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps, the "Back to top" button and the rising headings.
   `home.js` runs the home page only: the sideways services strip.
   `intro.js` and `intro-scene.js` are the home page's entry animation (a fly-in over a line-drawn
   Main Street, then "I keep people in the people business."). It plays once per visit (John tried every refresh and

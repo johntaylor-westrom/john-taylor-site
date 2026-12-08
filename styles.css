@@ -246,7 +246,8 @@ a { color: inherit; }
 .pin .svc-index a:hover { color: var(--paper); }
 .pin .svc-index a[aria-current] { color: var(--paper); text-decoration-line: underline; }
 .pin .svc-progress {
-  display: block; position: absolute; left: var(--m); right: var(--m); bottom: 26px;
+  /* Stops short on the right, where the Back to top button sits. */
+  display: block; position: absolute; left: var(--m); right: calc(var(--m) + 140px); bottom: 26px;
   height: 1px; background: var(--line);
 }
 .pin .svc-progress span {
@@ -663,3 +664,20 @@ main { flex: 1 0 auto; }
 .notes [hidden] { display: none !important; }
 .notes-list a { min-width: 0; overflow-wrap: anywhere; }
 .notes > * { min-width: 0; }
+
+/* Back to top: one cream pill in the corner of every page, ringed in green so it reads on the green
+   field, the yellow band and the footer alike. Hidden until half a screen is behind (site.js). */
+.to-top {
+  position: fixed; right: var(--m); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  background: var(--paper); color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green), 0 6px 20px rgb(6 32 25 / .28);
+  font: 500 .9375rem/1 var(--sans); text-decoration: none; white-space: nowrap;
+  transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s, background-color .18s var(--ease);
+}
+.to-top:hover { background: var(--yellow); }
+/* Room under the footer's last line, so the button never sits on a footer link. */
+.site-foot { padding-bottom: 84px; }
+.to-top:focus-visible { outline-offset: 3px; border-radius: 999px; }
+.js .to-top:not(.show) { opacity: 0; visibility: hidden; translate: 0 8px; transition-delay: 0s, 0s, .22s, 0s; }
+@media print { .to-top { display: none; } }

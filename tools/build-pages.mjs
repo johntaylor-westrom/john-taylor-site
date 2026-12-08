@@ -92,6 +92,7 @@ ${main}</main>
   </ul>
   <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message and let&rsquo;s chat.</a></p>
 </footer>
+<a class="to-top" href="#top">Back to top</a>
 <script src="${up}vendor/lenis.min.js"></script>
 <script src="${up}site.js"></script>${tail}
 </body>

@@ -1,4 +1,4 @@
-// Every page: gliding scroll, same-page links that cross-fade, and display headings that rise once.
+// Every page: gliding scroll, same-page links that cross-fade, the back-to-top button, and display headings that rise once.
 // Loads after vendor/lenis.min.js; home.js uses window.site for the services strip.
 (function () {
   var root = document.documentElement;
@@ -40,9 +40,27 @@
     if (!el) return;
     e.preventDefault();
     jump(Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)));
-    history.pushState(null, '', a.hash);
+    var up = a.classList.contains('to-top');
+    history.pushState(null, '', up ? location.pathname + location.search : a.hash);
     if (a.classList.contains('skip')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
+    // The button hides at the top, so keyboard focus moves to the name in the header.
+    if (up) document.querySelector('.name').focus({ preventScroll: true });
   });
+
+  // "Back to top" appears once half a screen is behind. It is an ordinary same-page link, so it
+  // cross-fades to the top like the menu does and none of the scroll effects replay on the way.
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    var shown = false, waiting = false;
+    var check = function () {
+      waiting = false;
+      var now = scrollY > innerHeight * 0.5;
+      if (now !== shown) { shown = now; toTop.classList.toggle('show', now); }
+    };
+    addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(check); } }, { passive: true });
+    addEventListener('jumped', check);
+    check();
+  }
 
   // Display headings rise once their whole slot is on screen (the hidden state is in styles.css).
   // Headings already above the screen, after a jump, are shown at once.

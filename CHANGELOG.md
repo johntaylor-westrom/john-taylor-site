@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07: Back to top button
+
+- Every page has a "Back to top" button in the bottom right corner once you are half a screen down.
+  It cross-fades straight to the top, the way the menu links do, so the services strip and the other
+  scroll effects do not replay on the way up (John: the scroll is "cool but long").
+- The services strip's progress line stops short of the button, and the footer has a little more room
+  under its last line so the button never covers a footer link.
+
 ## 2026-12-04: private notes page reorganised
 
 - `/intake/` now has three tabs (Interview guide, Video notes, Stripe guide), a section list that stays
