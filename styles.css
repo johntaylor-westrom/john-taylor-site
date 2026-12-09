@@ -25,10 +25,9 @@
   /* The sideways strip: every width is in vw so the scroll length can be set in CSS alone. */
   --intro: 34vw;
   --panel: 62vw;
-  --last: 52vw;
   --stage-top: 18vh;
   --end: 4vw;
-  --travel: calc(var(--intro) + 3 * var(--panel) + var(--last) + var(--end) - 100vw);
+  --travel: calc(var(--intro) + 2 * var(--panel) + var(--end) - 100vw);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -173,39 +172,13 @@ a { color: inherit; }
 .ex-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
 .ex-table .late { color: var(--yellow); }
 
-/* Example: three things at the same minute */
-.ex-times { max-width: 30rem; }
-.ex-times li {
-  display: grid; grid-template-columns: 5.2em 1fr; align-items: baseline; gap: 16px;
-  padding: 12px 0; border-top: 1px solid var(--line);
-}
-.ex-times li:last-child { border-bottom: 1px solid var(--line); }
-.ex-times time {
-  font: 300 clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem)/1 var(--serif);
-  font-optical-sizing: auto; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em;
-}
-.ex-times span { font-size: 1rem; color: var(--fg-2); }
-.ex-note { margin-top: 16px; font-size: .9375rem; color: var(--fg-2); }
-
-/* Example: a phone drawn with one rule */
-.ex-phone {
-  width: min(230px, 62vw); aspect-ratio: 9 / 17.5;
-  border: 1.5px solid var(--paper); border-radius: 34px;
-  padding: 34px 20px 22px; display: flex; flex-direction: column; gap: 10px;
-  position: relative;
-}
-.ex-phone::before {
-  content: ''; position: absolute; top: 13px; left: 50%; translate: -50% 0;
-  width: 56px; height: 6px; border-radius: 3px; background: var(--rule);
-}
-.ex-phone b { font: 400 1.6rem/1.05 var(--serif); letter-spacing: -.015em; }
-.ex-phone i { font-style: normal; font-size: .8125rem; line-height: 1.4; color: var(--fg-2); }
-.ex-phone .pill {
-  margin-top: auto; display: block; text-align: center; padding: 11px 0; border-radius: 999px;
-  background: var(--paper); color: var(--green); font-size: .875rem; font-weight: 600;
-}
-.ex-phone .pill + .pill { margin-top: 0; background: none; color: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); font-weight: 500; }
-.ex-phone small { font-size: .75rem; color: var(--fg-2); text-align: center; }
+/* Custom jobs: the common kinds, one per ruled row */
+.ex-jobs { margin: 0; max-width: 30rem; }
+.ex-jobs div { display: grid; grid-template-columns: 7.2em 1fr; align-items: baseline; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.ex-jobs div:last-child { border-bottom: 1px solid var(--line); }
+.ex-jobs dt { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.01em; }
+.ex-jobs dd { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--fg-2); }
+@container (max-width: 380px) { .ex-jobs div { grid-template-columns: 1fr; } }
 
 /* Services, pinned: the strip moves sideways as the page scrolls down */
 .pin .svc { padding: 0; height: calc(100svh + var(--travel)); view-timeline: --svc block; }
@@ -222,7 +195,6 @@ a { color: inherit; }
   display: flex; flex-direction: column;
   padding: var(--stage-top) 4vw 128px;
 }
-.pin .svc-panel:last-child { width: var(--last); }
 /* Panel rules stop above the index so they never cut through its labels */
 .pin .svc-panel::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 104px;
@@ -230,9 +202,6 @@ a { color: inherit; }
 }
 .pin .svc-name { font-size: min(9.2vw, 17vh); white-space: nowrap; }
 .pin .svc-body { margin-top: 7vh; }
-.pin .ex-phone { width: auto; height: min(400px, 44vh); }
-/* The phone is narrow: keep it beside the text even in the narrower last panel, so it never runs into the index. */
-.pin .svc-panel:last-child .svc-body { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 4vw, 56px); }
 .pin .svc-index {
   display: flex; gap: clamp(20px, 2.4vw, 36px);
   position: absolute; left: var(--m); bottom: 30px;
@@ -356,7 +325,6 @@ a { color: inherit; }
   .step-n { font-size: 5rem; padding: 0; grid-row: span 2; }
   .step h3 { padding-top: 14px; }
   .ex-ask q { text-indent: 0; }
-  .ex-phone { width: 200px; aspect-ratio: 9 / 15; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
@@ -584,20 +552,6 @@ main { flex: 1 0 auto; }
 /* Example: where AI fits, task by task */
 .ex-fit td:last-child { white-space: nowrap; color: var(--fg-2); }
 .ex-fit td.late { color: var(--yellow); }
-
-/* Example: a small dashboard in a browser window, drawn with rules */
-.ex-app { width: 100%; max-width: 30rem; border: 1.5px solid var(--paper); border-radius: 14px; overflow: hidden; }
-.ex-app-bar { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--rule); font-size: .875rem; color: var(--fg-2); }
-.ex-app-bar span { width: 34px; height: 8px; flex: none; background: radial-gradient(circle 4px at 4px 50%, var(--rule) 98%, transparent) 0 0 / 13px 100% repeat-x; }
-.ex-app-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 16px 16px; gap: 12px; }
-.ex-app-stats p { font-size: .875rem; line-height: 1.3; color: var(--fg-2); }
-.ex-app-stats b { display: block; font: 300 clamp(2.25rem, 1.4rem + 2vw, 3.25rem)/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -.02em; color: var(--fg); margin-bottom: 6px; }
-.ex-app-stats b.late { color: var(--yellow); }
-.ex-app-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: end; height: clamp(84px, 13vh, 120px); padding: 0 16px 14px; border-top: 1px solid var(--rule); }
-.ex-app-week i { position: relative; height: 100%; font-style: normal; font-size: .75rem; color: var(--fg-2); display: flex; align-items: flex-end; justify-content: center; }
-.ex-app-week i::before { content: ''; position: absolute; left: 0; right: 0; bottom: 22px; height: calc((100% - 34px) * var(--h)); box-shadow: inset 0 0 0 1px var(--rule); border-radius: 3px 3px 0 0; }
-.ex-app-week i.now { color: var(--fg); }
-.ex-app-week i.now::before { background: var(--yellow); box-shadow: none; }
 @media (max-width: 640px) { .nav .nav-cta { padding: 0 12px; min-height: 36px; } .statement .btn { width: 100%; } }
 .nav a { white-space: nowrap; }
 .nav .narrow { display: none; }
