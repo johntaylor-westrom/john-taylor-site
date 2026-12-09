@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09: The logo
+
+- The site has a logo: TAILOR in capitals with a tailor's dart for its A (the wedge sewn into cloth so it fits a
+  body), a yellow dot at its point. It is in the top bar of every page and is the browser-tab and phone icon.
+- The five options John chose from are kept in `research/logos/` (not published on the site).
+
 ## 2026-12-08: Moved to John's personal accounts
 
 - The repo moved from the work GitHub account to `johntayloriv02-coder`, and the site from Render (Westrom Group team)

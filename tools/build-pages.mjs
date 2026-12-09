@@ -3,6 +3,8 @@
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const SITE = 'https://tailoraiconsulting.com';
+// The logo in the top bar, drawn by research/logos/build.mjs (change it there, never here).
+const LOGO = readFileSync(new URL('logo.html', import.meta.url), 'utf8').trim();
 const EMAIL = 'john.taylor.iv02@gmail.com';
 // John's business phone, digits only (for example '8175550142'). While it is empty no page shows a number.
 const PHONE = '';
@@ -78,7 +80,9 @@ ${robots ? '' : `
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">`}
 <meta name="theme-color" content="#0F4A3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="${up}favicon.ico" sizes="32x32">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 ${fonts(up)}
 <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
 ${motionScript}${head}
@@ -88,7 +92,7 @@ ${motionScript}${head}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <a class="name" href="${up || './'}">Tailor AI Consulting</a>${nav ? `
+  <a class="name" href="${up || './'}" aria-label="Tailor AI Consulting, home">${LOGO}</a>${nav ? `
   <nav class="nav" aria-label="Main">
     ${a('services', 'Services')}
     ${a('how', 'How it works')}

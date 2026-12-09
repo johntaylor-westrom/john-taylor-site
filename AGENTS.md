@@ -104,3 +104,21 @@ email address instead. `FORM_ID=x node tools/build-pages.mjs` previews the form;
   with their exact wording, no titles, rankings, listings or claims without the broker's approval.
 
 Each push adds an entry to `CHANGELOG.md`.
+
+## The logo (`research/logos/`)
+
+- **The logo is the dart** (John, 2026-12-09, picked from five options): TAILOR in capitals with a tailor's dart
+  standing where the A goes, a yellow dot at its point. Every page's top bar carries it (the link's spoken name
+  is "Tailor AI Consulting, home"), and the browser tab and phone home screen use its first two letters.
+- Draw or change a logo in `research/logos/build.mjs` and run it with node; never edit its output by hand. Its
+  output is the option files and `options.html` beside it (all five options are kept), plus the chosen logo for
+  the site: `tools/logo.html` (read by `tools/build-pages.mjs`, so run that next) and `favicon.svg`.
+  After the icon changes, take the two picture copies again:
+  `rsvg-convert -w 180 -h 180 -b '#0F4A3A' research/logos/tailor-5-dart-icon.svg -o apple-touch-icon.png`, and
+  `favicon.ico` from 16, 32 and 48 pixel `rsvg-convert` pictures of `favicon.svg` joined with `magick`.
+- The words are the site's two typefaces turned into outlines, so no logo file needs a font. Only when a
+  logo's wording, weight or spacing changes: add it to `WORDS` in `outline.py` and run that (it needs
+  `pip install fonttools brotli uharfbuzz` in a throwaway virtual environment), which rewrites `type.json`.
+- `research/` is in the repo but the publish workflow leaves it off the live site.
+- A logo has to carry both halves of the brief (John, 2026-12-08): the tailor idea and the catchphrase
+  "I keep people in the people business."
