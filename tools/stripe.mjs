@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const key = (readFileSync(new URL('.env', root), 'utf8').match(/^STRIPE_SECRET_KEY=(.+)$/m) || [])[1]?.trim();
 if (!key) { console.error('No STRIPE_SECRET_KEY in .env'); process.exit(1); }
-const SITE = 'https://john-taylor-site.onrender.com';
+const SITE = 'https://tailoraiconsulting.com';
 const STANDARD = { tag: 'ai-setup-30', name: 'AI setup with 30 days of maintenance', cents: 100000,
   description: 'Selecting, configuring and securing the right AI tools for your work, with 30 days of support and adjustments after setup.' };
 

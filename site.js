@@ -1,4 +1,4 @@
-// Every page: gliding scroll, same-page links that cross-fade, the back-to-top button, and display headings that rise once.
+// Every page: gliding scroll, same-page links that cross-fade, the details sheet, the back-to-top button, and display headings that rise once.
 // Loads after vendor/lenis.min.js; home.js uses window.site for the services strip.
 (function () {
   var root = document.documentElement;
@@ -45,6 +45,23 @@
     if (a.classList.contains('skip')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
     // The button hides at the top, so keyboard focus moves to the name in the header.
     if (up) document.querySelector('.name').focus({ preventScroll: true });
+  });
+
+  // Buttons marked data-open show a <dialog> (the AI setup details). The page behind holds still
+  // while it is open; Escape, the Close button, or a click outside the sheet closes it.
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var opener = e.target.closest('[data-open]');
+    var sheet = opener ? document.getElementById(opener.getAttribute('data-open')) : e.target.closest('dialog[open]');
+    if (!sheet || !sheet.showModal) return;
+    if (opener) {
+      sheet.showModal();
+      sheet.scrollTop = 0;
+      if (lenis) lenis.stop(); else root.style.overflow = 'hidden';
+    } else if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
+  });
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('close', function () { if (lenis) lenis.start(); else root.style.overflow = ''; });
   });
 
   // "Back to top" appears once half a screen is behind. It is an ordinary same-page link, so it

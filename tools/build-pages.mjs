@@ -18,11 +18,11 @@ const contactBody = FORM_ID ? `<form class="msg" action="https://formspree.io/f/
       </div>
     </form>
     <p class="msg-done" tabindex="-1" hidden>Message sent. Thank you. I will reply by email.</p>
-    <p class="contact-place">John Taylor, Dallas&ndash;Fort Worth, Texas</p>` : `<div class="contact-foot">
+    <p class="contact-place">John Taylor, Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas</p>` : `<div class="contact-foot">
       <a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>
       <div class="contact-meta">
         <p>A few sentences is plenty. I will tell you whether I can help.</p>
-        <p>John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+        <p>John Taylor, Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas</p>
       </div>
     </div>`;
 const aboutContact = FORM_ID ? `<div class="contact-foot"><a class="btn btn-yellow" href="../#contact">Send me a message</a>
@@ -60,7 +60,7 @@ export function page({ path, title, desc, current, main, robots, nav = true, hea
 <title>${title}</title>
 <meta name="description" content="${desc}">${robots ? `\n<meta name="robots" content="${robots}">` : ''}
 <meta name="theme-color" content="#0F4A3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3ET%3C/text%3E%3C/svg%3E">
 ${FONTS}
 <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
 ${motionScript}${head}
@@ -70,7 +70,7 @@ ${motionScript}${head}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <a class="name" href="${up || './'}">John Taylor</a>${nav ? `
+  <a class="name" href="${up || './'}">Tailor AI Consulting</a>${nav ? `
   <nav class="nav" aria-label="Main">
     ${a('services', 'Services')}
     ${a('how', 'How it works')}
@@ -90,7 +90,7 @@ ${main}</main>
     <li><a href="${up}policies/#privacy">Privacy Policy</a></li>
     <li><a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a></li>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n    <li>' + trecLinks.replace('</a>\n', '</a></li>\n    <li>') + '</li>' : ''}
   </ul>
-  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message and let&rsquo;s chat.</a></p>
+  <p>&copy; 2026 Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message and let&rsquo;s chat.</a></p>
 </footer>
 <a class="to-top" href="#top">Back to top</a>
 <script src="${up}vendor/lenis.min.js"></script>
@@ -134,6 +134,45 @@ const introScript = `<script>
     var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
   })();
 </script>`;
+const pay = JSON.parse(readFileSync(new URL('payments.json', root), 'utf8')).standard;
+// ---- The AI setup details: a sheet that opens over the home page (site.js, buttons marked data-open).
+// It says nothing the pricing row and the common questions do not already promise, only in more detail.
+const setupSteps = [
+  ['I learn how your week runs', 'We talk through how the work gets done today, in your own words. You do not need to know anything about AI.'],
+  ['I choose the tools', 'I work out which AI tools are worth paying for in your business, and tell you what each one costs before you buy anything.'],
+  ['I set them up', 'On your computers and phones, where your people already work.'],
+  ['I show you and your team', 'A walkthrough, so everyone knows how to use what is there.'],
+  ['I adjust for 30 days', 'I stay on call for 30 days after setup and change whatever does not fit.'],
+];
+const setupDetail = `  <dialog class="sheet" id="setup-detail" aria-labelledby="setup-detail-h" data-lenis-prevent>
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="setup-detail-h">AI setup, step by step</h2>
+        <button class="btn btn-line sheet-close" type="button" data-close>Close</button>
+      </div>
+      <p class="sheet-lede">One fixed price to get the right AI tools working in your business, with you and your team knowing how to use them.</p>
+      <ol class="sheet-steps">
+${setupSteps.map(([h, t], i) => `        <li><span aria-hidden="true">${i + 1}</span><div><h3>${h}</h3><p>${t}</p></div></li>`).join('\n')}
+      </ol>
+      <div class="sheet-notes">
+        <div>
+          <h3>What the price does not cover</h3>
+          <p>Subscriptions to the tools themselves. You pay those directly to the companies that make them. Custom tools, automations and websites are separate pieces, each quoted on its own.</p>
+        </div>
+        <div>
+          <h3>After the 30 days</h3>
+          <p>Everything I set up keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.</p>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <p class="sheet-price"><b>$${pay.dollars.toLocaleString('en-US')}</b> One payment, by card.</p>
+        <div class="actions">
+          <a class="btn btn-green" href="pay/">Buy AI setup</a>
+          <a class="btn btn-line" href="#contact" data-close>Ask a question first</a>
+        </div>
+      </div>
+    </div>
+  </dialog>`;
 const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the $1,000 setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
@@ -141,7 +180,7 @@ const faqs = [
   ['What if AI would not actually help my business?', 'Then I will say so on the call, and we stop there. Not every problem is an AI problem.'],
   ['How do I pay?', 'By card, on Stripe\u2019s secure page. For custom work I send a pay link for each piece once we have agreed the scope and price in writing.'],
 ];
-write('index.html', page({ path: '', title: 'John Taylor, AI consulting for small businesses', current: '', head: '\n' + pinScript + '\n' + introScript,
+write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small businesses', current: '', head: '\n' + pinScript + '\n' + introScript,
   desc: 'I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.',
   tail: '\n<script src="home.js"></script>',
   main: `  <section class="hero" aria-labelledby="hero-h">
@@ -165,11 +204,14 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         </div>
 
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
-          <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
+          <h3 class="svc-name" id="ai-setup-h"><button class="svc-open" type="button" data-open="setup-detail" aria-haspopup="dialog">AI setup</button></h3>
           <div class="svc-body">
             <div class="svc-text">
               <p>I start by looking at how your week runs and working out which AI tools are worth paying for. Then I set them up and show your team how to use them.</p>
-              <a class="btn btn-ghost" href="#contact">Ask about AI setup</a>
+              <div class="actions">
+                <button class="btn btn-ghost" type="button" data-open="setup-detail" aria-haspopup="dialog">See what the setup includes</button>
+                <a class="btn btn-ghost" href="#contact">Ask about AI setup</a>
+              </div>
             </div>
             <table class="ex-table ex-fit">
               <caption>Where AI fits in a week</caption>
@@ -289,7 +331,10 @@ write('index.html', page({ path: '', title: 'John Taylor, AI consulting for smal
         <div class="price-text">
           <h3>AI setup with 30 days of maintenance</h3>
           <p>I choose and set up the right AI tools for your work, show you and your team how to use them, and stay on call for 30 days to adjust what does not fit.</p>
-          <a class="btn btn-green" href="pay/">Buy AI setup</a>
+          <div class="actions">
+            <a class="btn btn-green" href="pay/">Buy AI setup</a>
+            <button class="btn btn-line" type="button" data-open="setup-detail" aria-haspopup="dialog">See what the setup includes</button>
+          </div>
         </div>
       </div>
       <div class="price">
@@ -314,6 +359,8 @@ ${faqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></detai
     <h2 class="h2" id="contact-h">${FORM_ID ? 'Tell' : 'Email'} me what is eating your week.</h2>
     ${contactBody}
   </section>
+
+${setupDetail}
 ` }));
 
 // ---- About: why John does this, in his own words (2026-12-04), and his four values.
@@ -323,8 +370,8 @@ const values = [
   ['Honesty', 'If AI will not help, I will say so. You get a plain answer and a fixed price before anything starts.'],
   ['Integrity', 'I do what I wrote down, for the price I wrote down.'],
 ];
-write('about/index.html', page({ path: 'about/', title: 'About | John Taylor, AI consulting', current: 'about',
-  desc: 'John Taylor uses AI to take back time from repetitive tasks, so people have more time for people.',
+write('about/index.html', page({ path: 'about/', title: 'About | Tailor AI Consulting', current: 'about',
+  desc: 'John Taylor of Tailor AI Consulting uses AI to take back time from repetitive tasks, so people have more time for people.',
   main: `  <section class="page about">
     <h1>I want to keep people in the people business.</h1>
     <div class="about-body">
@@ -348,25 +395,24 @@ ${values.map(([v, t]) => `      <div><dt>${v}</dt><dd>${t}</dd></div>`).join('\n
   </section>
 ` }));
 
-// ---- Policies (wording unchanged from the first version of the site)
-write('policies/index.html', page({ path: 'policies/', title: 'Policies | John Taylor', current: '',
-  desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for John Taylor, AI consulting.',
+// ---- Policies (wording unchanged from the first version of the site, except the business name, 2026-12-08)
+write('policies/index.html', page({ path: 'policies/', title: 'Policies | Tailor AI Consulting', current: '',
+  desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for Tailor AI Consulting.',
   main: `    <section class="page"><div>
       <h1>Policies</h1>
       <p>The terms I work under, how I handle your information, and how refunds and cancellations work.</p>
     </div></section>
     <section class="band"><div class="prose">
       <h2 id="terms">Terms of Service</h2>
-      <p>Consulting, software, website, automation, and marketing services are provided by John Taylor based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
+      <p>Consulting, software, website, automation, and marketing services are provided by Tailor AI Consulting (John Taylor) based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
       <h2 id="privacy">Privacy Policy</h2>
-      <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact John Taylor by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `email <a href="mailto:${EMAIL}">${EMAIL}</a>`}.</p>
+      <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. If you contact Tailor AI Consulting by email, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `email <a href="mailto:${EMAIL}">${EMAIL}</a>`}.</p>
       <h2 id="refunds">Refund &amp; Cancellation Policy</h2>
       <p>Refunds are handled case by case. If a project is canceled before work is completed or there is an issue with a deliverable, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `contact <a href="mailto:${EMAIL}">${EMAIL}</a>`} so we can review what has been completed and resolve it fairly. Monthly plans can be canceled anytime before the next billing date by sending an email request, and you will not be billed for future months.</p>
     </div></section>` }));
 
 // ---- Pay (not in the menu; John sends the link). The button goes to Stripe's own secure page.
-const pay = JSON.parse(readFileSync(new URL('payments.json', root), 'utf8')).standard;
-write('pay/index.html', page({ path: 'pay/', title: 'Pay | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Pay John Taylor for AI setup with 30 days of maintenance.',
+write('pay/index.html', page({ path: 'pay/', title: 'Pay | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'Pay Tailor AI Consulting for AI setup with 30 days of maintenance.',
   main: `    <section class="page"><div>
       <h1>Pay for your AI setup</h1>
       <p>One payment. It takes about a minute.</p>
@@ -381,7 +427,7 @@ write('pay/index.html', page({ path: 'pay/', title: 'Pay | John Taylor', current
       </div>
       <p class="aside">Paying for a custom project? Use the link in the email I sent you. Lost it, or have a question first? ${FORM_ID ? '<a href="../#contact">Send me a message</a>' : `<a href="mailto:${EMAIL}">Email me</a>`}.</p>
     </div></section>` }));
-write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | John Taylor', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
+write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
   main: `    <section class="page"><div>
       <h1>Payment received. Thank you.</h1>
       <p>Stripe has emailed your receipt. I will be in touch within one business day about next steps. If anything looks wrong, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `<a href="mailto:${EMAIL}">email me</a>`}.</p>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Taylor, AI consulting for small businesses</title>
+<title>Tailor AI Consulting | AI for small businesses</title>
 <meta name="description" content="I find the work your business still does by hand, and build AI to do it. AI setup, custom tools, automations and websites, priced per piece. Dallas–Fort Worth.">
 <meta name="theme-color" content="#0F4A3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A3A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23EEDD8E'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
 <script>
@@ -54,7 +54,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
-  <a class="name" href="./">John Taylor</a>
+  <a class="name" href="./">Tailor AI Consulting</a>
   <nav class="nav" aria-label="Main">
     <a href="#services">Services</a>
     <a href="#how">How it works</a>
@@ -86,11 +86,14 @@
         </div>
 
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
-          <h3 class="svc-name" id="ai-setup-h">AI setup</h3>
+          <h3 class="svc-name" id="ai-setup-h"><button class="svc-open" type="button" data-open="setup-detail" aria-haspopup="dialog">AI setup</button></h3>
           <div class="svc-body">
             <div class="svc-text">
               <p>I start by looking at how your week runs and working out which AI tools are worth paying for. Then I set them up and show your team how to use them.</p>
-              <a class="btn btn-ghost" href="#contact">Ask about AI setup</a>
+              <div class="actions">
+                <button class="btn btn-ghost" type="button" data-open="setup-detail" aria-haspopup="dialog">See what the setup includes</button>
+                <a class="btn btn-ghost" href="#contact">Ask about AI setup</a>
+              </div>
             </div>
             <table class="ex-table ex-fit">
               <caption>Where AI fits in a week</caption>
@@ -210,7 +213,10 @@
         <div class="price-text">
           <h3>AI setup with 30 days of maintenance</h3>
           <p>I choose and set up the right AI tools for your work, show you and your team how to use them, and stay on call for 30 days to adjust what does not fit.</p>
-          <a class="btn btn-green" href="pay/">Buy AI setup</a>
+          <div class="actions">
+            <a class="btn btn-green" href="pay/">Buy AI setup</a>
+            <button class="btn btn-line" type="button" data-open="setup-detail" aria-haspopup="dialog">See what the setup includes</button>
+          </div>
         </div>
       </div>
       <div class="price">
@@ -248,8 +254,42 @@
       </div>
     </form>
     <p class="msg-done" tabindex="-1" hidden>Message sent. Thank you. I will reply by email.</p>
-    <p class="contact-place">John Taylor, Dallas&ndash;Fort Worth, Texas</p>
+    <p class="contact-place">John Taylor, Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas</p>
   </section>
+
+  <dialog class="sheet" id="setup-detail" aria-labelledby="setup-detail-h" data-lenis-prevent>
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="setup-detail-h">AI setup, step by step</h2>
+        <button class="btn btn-line sheet-close" type="button" data-close>Close</button>
+      </div>
+      <p class="sheet-lede">One fixed price to get the right AI tools working in your business, with you and your team knowing how to use them.</p>
+      <ol class="sheet-steps">
+        <li><span aria-hidden="true">1</span><div><h3>I learn how your week runs</h3><p>We talk through how the work gets done today, in your own words. You do not need to know anything about AI.</p></div></li>
+        <li><span aria-hidden="true">2</span><div><h3>I choose the tools</h3><p>I work out which AI tools are worth paying for in your business, and tell you what each one costs before you buy anything.</p></div></li>
+        <li><span aria-hidden="true">3</span><div><h3>I set them up</h3><p>On your computers and phones, where your people already work.</p></div></li>
+        <li><span aria-hidden="true">4</span><div><h3>I show you and your team</h3><p>A walkthrough, so everyone knows how to use what is there.</p></div></li>
+        <li><span aria-hidden="true">5</span><div><h3>I adjust for 30 days</h3><p>I stay on call for 30 days after setup and change whatever does not fit.</p></div></li>
+      </ol>
+      <div class="sheet-notes">
+        <div>
+          <h3>What the price does not cover</h3>
+          <p>Subscriptions to the tools themselves. You pay those directly to the companies that make them. Custom tools, automations and websites are separate pieces, each quoted on its own.</p>
+        </div>
+        <div>
+          <h3>After the 30 days</h3>
+          <p>Everything I set up keeps working. If you would like me to stay on, I can quote a monthly plan. There is no contract to get out of.</p>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <p class="sheet-price"><b>$1,000</b> One payment, by card.</p>
+        <div class="actions">
+          <a class="btn btn-green" href="pay/">Buy AI setup</a>
+          <a class="btn btn-line" href="#contact" data-close>Ask a question first</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <footer class="site-foot">
@@ -259,7 +299,7 @@
     <li><a href="policies/#privacy">Privacy Policy</a></li>
     <li><a href="policies/#refunds">Refund &amp; Cancellation Policy</a></li>
   </ul>
-  <p>&copy; 2026 John Taylor, Dallas&ndash;Fort Worth, Texas. <a href="#contact">Send me a message and let&rsquo;s chat.</a></p>
+  <p>&copy; 2026 Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas. <a href="#contact">Send me a message and let&rsquo;s chat.</a></p>
 </footer>
 <a class="to-top" href="#top">Back to top</a>
 <script src="vendor/lenis.min.js"></script>

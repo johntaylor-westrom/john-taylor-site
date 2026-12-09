@@ -1,7 +1,9 @@
 # john-taylor-site
 
-John Taylor's AI consulting website. It exists so Stripe (and clients) have a public site to check.
-Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit a secret or anything private.
+The website of Tailor AI Consulting, John Taylor's AI consulting business ("tailor", not Taylor; the
+business name since 2026-12-08, DBA filing in progress). It exists so Stripe (and clients) have a public site to check.
+Live at https://tailoraiconsulting.com (also https://john-taylor-site.onrender.com, the Render address). The domain
+is registered and its DNS kept at Cloudflare; the Render service is named "johntaylor-AI Consulting". The repo is PUBLIC: never commit a secret or anything private.
 
 ## How it is built
 
@@ -12,6 +14,9 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 - `styles.css` is the one stylesheet. `site.js` runs on every page: the gliding scroll
   (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps, the "Back to top" button and the rising headings.
   `home.js` runs the home page only: the sideways services strip.
+  The AI setup details open as a sheet over the home page (a `<dialog>` built from `setupSteps` in
+  `tools/build-pages.mjs`; any button marked `data-open` opens it, `site.js` does the rest). It must only
+  say what the pricing row and the common questions already promise.
   `intro.js` and `intro-scene.js` are the home page's entry animation (a fly-in over a line-drawn
   Main Street, then "I keep people in the people business."). It plays once per visit (John tried every refresh and
   preferred this), only for people arriving from outside the site, never for reduced-motion visitors; `vendor/three.module.min.js`
@@ -21,6 +26,8 @@ Live at https://john-taylor-site.onrender.com. The repo is PUBLIC: never commit 
 
 ## Rules
 
+- The name on the site is Tailor AI Consulting. John's own name stays in three places: the contact line, the
+  Terms ("Tailor AI Consulting (John Taylor)", until the DBA is filed) and the real estate page (his licence name).
 - The home page and menu are AI consulting only. Stripe checks that the site matches what is charged for.
 - No portfolio and no employer: John chose a plain consulting site (2026-12-04). The examples in the
   services strip are invented and the page says so. Do not add client names, Westrom tools or screenshots.
