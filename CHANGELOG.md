@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-08: Message first, no prices, and the review fixes
+
+After a click-through review by four reviewers (phone visitor, desktop buyer, designer, competitor research).
+
+- No prices and no Buy button on the site. "Send me a message" is the way in; the pricing section now says how
+  pricing works: one fixed price per job, in writing, and a full refund if not satisfied. The pay page stays for
+  clients John sends there, but nothing links to it.
+- Refund policy: a full refund if the client is not satisfied (John's rule). The Privacy Policy now says the
+  message form is delivered by Formspree.
+- John's name opens the About page, and his email address is under the form, on About and in the footer.
+- Examples a tradesman would recognise: estimates from job notes, texting back a missed call, chasing unpaid invoices.
+- Buttons: one wording, "Send me a message"; "Ask about AI setup" and "Ask about a custom job" are the yellow
+  buttons in their panels and start the message for the visitor. The big "AI setup" name is no longer a hidden button.
+- Search: a sitemap, a robots file, a proper not-found page, sharing tags, business details for search engines,
+  and "Dallas-Fort Worth" in the home page title.
+- "Back to top" is a quiet green pill and is gone on phones, where it covered text.
+- Keyboard: tabbing into the sideways strip brings the panel into view; form boxes show a clear outline when selected.
+- Layout: the four steps no longer squeeze between 900 and 1150 wide; panel content rests on the bottom line on
+  tall screens; the pop-up keeps its button in view on short screens.
+- The form says a reply comes within one business day, and a failed send shows the email address.
+- Fonts are served by the site itself instead of Google (one fewer outside service, faster first paint).
+- The entry animation runs half as fast again: about four seconds instead of six.
+- `tools/stripe.mjs` gained `invoices` and `send`.
+
 ## 2026-12-08: The Send message button is visible again
 
 - The yellow "Send message" button on the contact form had lost its fill earlier the same day (a style added for
