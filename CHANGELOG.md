@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08: The Send message button is visible again
+
+- The yellow "Send message" button on the contact form had lost its fill earlier the same day (a style added for
+  the new pop-up buttons cleared it), leaving green text on green. Its fill is back. Found by a click-through review.
+
 ## 2026-12-08: The services strip is two panels
 
 - The sideways strip now holds two panels instead of four: AI setup and Custom jobs. Custom jobs lists custom tools,

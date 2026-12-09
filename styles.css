@@ -642,8 +642,9 @@ main { flex: 1 0 auto; }
 .svc-text .actions .btn { margin-top: 0; }
 .price-text .actions { margin-top: 24px; }
 .price-text .actions .btn { margin-top: 0; }
-button.btn { border: 0; background-color: transparent; cursor: pointer; }
-button.btn-green { background-color: var(--green); }
+button.btn { border: 0; cursor: pointer; }
+/* Only the outline styles are see-through; a filled button keeps its fill. */
+button.btn-ghost, button.btn-line { background-color: transparent; }
 html:not(.js) [data-open].btn { display: none; }
 
 /* The service name opens the details too. */
