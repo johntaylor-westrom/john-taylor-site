@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08: The services strip is two panels
+
+- The sideways strip now holds two panels instead of four: AI setup and Custom jobs. Custom jobs lists custom tools,
+  automations and websites as the common kinds, with one line each, and invites anything else.
+- The drawn dashboard, timeline and phone examples are gone with their panels. The heading reads "Two kinds of work".
+
 ## 2026-12-08: Tailor AI Consulting, its own address, and the AI setup details
 
 - The site is now Tailor AI Consulting, at https://tailoraiconsulting.com (the old Render address still works).

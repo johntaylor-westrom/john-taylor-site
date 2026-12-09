@@ -198,9 +198,9 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small
     <div class="svc-stage">
       <div class="svc-track">
         <div class="svc-intro">
-          <h2 class="h2" id="svc-h">Four kinds of work, each priced on its own.</h2>
+          <h2 class="h2" id="svc-h">Two kinds of work, each priced on its own.</h2>
           <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
-          <p class="note">The examples beside each one are illustrations, not client work.</p>
+          <p class="note">The example week beside AI setup is an illustration, not client work.</p>
         </div>
 
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
@@ -226,68 +226,25 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small
           </div>
         </article>
 
-        <article class="svc-panel" id="custom-tools" aria-labelledby="custom-tools-h">
-          <h3 class="svc-name" id="custom-tools-h">Custom tools</h3>
+        <article class="svc-panel" id="custom-jobs" aria-labelledby="custom-jobs-h">
+          <h3 class="svc-name" id="custom-jobs-h">Custom jobs</h3>
           <div class="svc-body">
             <div class="svc-text">
-              <p>Small software for the job your off-the-shelf program does badly: a dashboard, a planner, a tracker your staff opens in a browser.</p>
-              <a class="btn btn-ghost" href="#contact">Ask about custom tools</a>
+              <p>Work built around how your business runs. These three come up most; if yours is something else, ask.</p>
+              <a class="btn btn-ghost" href="#contact">Ask about a custom job</a>
             </div>
-            <div class="ex-app" role="img" aria-label="A simple dashboard in a browser window: 12 open jobs, 3 due today, 2 waiting on parts, and a bar showing how busy each weekday is.">
-              <p class="ex-app-bar"><span></span>Your business, today</p>
-              <div class="ex-app-stats">
-                <p><b>12</b>Open jobs</p>
-                <p><b class="late">3</b>Due today</p>
-                <p><b>2</b>Waiting on parts</p>
-              </div>
-              <div class="ex-app-week">
-                <i style="--h:.45">Mon</i><i style="--h:.8">Tue</i><i style="--h:1" class="now">Wed</i><i style="--h:.6">Thu</i><i style="--h:.3">Fri</i>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="svc-panel" id="automations" aria-labelledby="automations-h">
-          <h3 class="svc-name" id="automations-h">Automations</h3>
-          <div class="svc-body">
-            <div class="svc-text">
-              <p>A form comes in, the spreadsheet fills itself and the reply goes out. Reminders and follow-ups leave on time without anyone remembering.</p>
-              <a class="btn btn-ghost" href="#contact">Ask about automations</a>
-            </div>
-            <div>
-            <ol class="ex-times">
-              <li><time>9:02</time><span>A request arrives through your website</span></li>
-              <li><time>9:02</time><span>It is added to your spreadsheet</span></li>
-              <li><time>9:02</time><span>The customer has your reply</span></li>
-            </ol>
-            <p class="ex-note">Two days later, the follow-up goes out on its own.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="svc-panel" id="websites" aria-labelledby="websites-h">
-          <h3 class="svc-name" id="websites-h">Websites</h3>
-          <div class="svc-body">
-            <div class="svc-text">
-              <p>A site that loads fast on a phone, says what you do and how to reach you, and does not lock you into an expensive platform.</p>
-              <a class="btn btn-ghost" href="#contact">Ask about websites</a>
-            </div>
-            <div class="ex-phone" role="img" aria-label="A phone showing a simple business website: the business name, what it does, and buttons to call or get directions.">
-              <b>Garza Remodeling</b>
-              <i>Kitchens and baths in Fort&nbsp;Worth. Free estimates within the week.</i>
-              <span class="pill">Call 817 555 0142</span>
-              <span class="pill">Directions</span>
-              <small>Open today, 7 to 5</small>
-            </div>
+            <dl class="ex-jobs">
+              <div><dt>Custom tools</dt><dd>A dashboard, planner or tracker your staff opens in a browser.</dd></div>
+              <div><dt>Automations</dt><dd>A form comes in, the spreadsheet fills itself and the reply goes out.</dd></div>
+              <div><dt>Websites</dt><dd>Fast on a phone, clear about what you do, no expensive platform.</dd></div>
+            </dl>
           </div>
         </article>
       </div>
 
       <nav class="svc-index" aria-label="Services">
         <a href="#ai-setup" aria-current="true">AI setup</a>
-        <a href="#custom-tools">Custom tools</a>
-        <a href="#automations">Automations</a>
-        <a href="#websites">Websites</a>
+        <a href="#custom-jobs">Custom jobs</a>
       </nav>
       <div class="svc-progress" aria-hidden="true"><span></span></div>
     </div>
