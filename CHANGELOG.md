@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08: Moved to John's personal accounts
+
+- The repo moved from the work GitHub account to `johntayloriv02-coder`, and the site from Render (Westrom Group team)
+  to the Cloudflare Pages project `tailoraiconsulting`; `tailoraiconsulting.com` and `www` now point there.
+- A GitHub workflow publishes on every push to `main`; `_headers` keeps the long cache on the font files.
+
 ## 2026-12-08: Message first, no prices, and the review fixes
 
 After a click-through review by four reviewers (phone visitor, desktop buyer, designer, competitor research).
