@@ -698,3 +698,19 @@ html:not(.js) [data-open].btn { display: none; }
 /* Pinned panels: the name sits at the top and the body rests on the index line, as the hero does,
    so a tall screen has no empty lower half. */
 .pin .svc-body { margin-top: auto; padding-top: 4vh; }
+
+/* The digital business card (/card/) */
+.card-body { margin-top: var(--gap-head); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.card-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.card .btn-line { color: var(--fg); cursor: pointer; background: none; border: 0; }
+.card .btn-line:hover { background: rgb(246 238 219 / .08); }
+.card-rows { margin: 36px 0 0; border-bottom: 1px solid var(--line); }
+.card-rows div { display: grid; grid-template-columns: 8.5em 1fr; align-items: baseline; gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+.card-rows dt { font-size: .9375rem; color: var(--fg-2); }
+.card-rows dd { margin: 0; font: 400 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.25 var(--serif); overflow-wrap: anywhere; }
+.card-rows a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.card-rows a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.card-qr { margin: 0; }
+.card-qr svg { shape-rendering: crispEdges; display: block; width: 100%; height: auto; border-radius: 10px; }
+.card-qr figcaption { margin-top: 12px; font-size: .9375rem; color: var(--fg-2); }
+@media (max-width: 760px) { .card-body { grid-template-columns: 1fr; } .card-acts .btn { flex: 1 1 100%; } .card-qr { max-width: 260px; } .card-rows div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; } }

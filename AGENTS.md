@@ -105,6 +105,19 @@ email address instead. `FORM_ID=x node tools/build-pages.mjs` previews the form;
 
 Each push adds an entry to `CHANGELOG.md`.
 
+## The digital business card (`/card/`)
+
+- John's card is a page on this site, https://tailoraiconsulting.com/card/ (John, 2026-12-09: he dropped Blinq
+  because he wants a card an agent builds and updates; no card service offers that at a one-person price).
+  `tools/build-pages.mjs` writes the page and its contact file `card/john-taylor.vcf`. To change a detail,
+  change it there, rebuild, push. No page links to the card and search engines are told to skip it.
+- The QR code (`card/qr.svg`) only holds the page's address, so it stays the same when details change; printed
+  copies keep working. Never move the page.
+- `CARD_PHONE` is the number on the card and in the contact file only. `PHONE` (the rest of the site) is still
+  empty; fill it only when John says the number should be on the whole site.
+- The card uses the logo, no photo of John (his choice). The contact file carries the square logo as its picture
+  (`card/contact-photo.jpg`). Not done: Apple Wallet (needs a $99 a year developer account) and Google Wallet.
+
 ## The logo (`research/logos/`)
 
 - **The logo is the dart** (John, 2026-12-09, picked from five options): TAILOR in capitals with a tailor's dart

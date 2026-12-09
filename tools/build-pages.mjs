@@ -10,6 +10,9 @@ const EMAIL = 'john.taylor.iv02@gmail.com';
 const PHONE = '';
 // A photo of John for the About page, as a path from the site root (for example 'john.jpg'). Empty hides it.
 const PHOTO = '';
+// The number on John's digital business card (/card/) and in its contact file only. He gave it for the card
+// (2026-12-09); the rest of the site still shows no number until PHONE above is filled in.
+const CARD_PHONE = '8174708258';
 const phoneText = PHONE ? `${PHONE.slice(0, 3)} ${PHONE.slice(3, 6)} ${PHONE.slice(6)}` : '';
 // The plain ways to reach John, shown under the form and on About.
 const reach = (up) => `<p class="contact-place">John Taylor, Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas<br><a href="mailto:${EMAIL}">${EMAIL}</a>${PHONE ? ` &nbsp; <a href="tel:+1${PHONE}">${phoneText}</a>` : ''}</p>`;
@@ -440,6 +443,46 @@ write('realestate/index.html', page({ path: 'realestate/', title: 'John Taylor, 
     </div></section>` }));
 // ---- Not found (Render serves 404.html for any address that does not exist). Paths start at the root,
 // because this page can appear at any depth.
+// John's digital business card: one page he shows or sends, a contact file it hands over, and a QR code that
+// opens it. The QR code only holds the page's address, so it never changes when the details do
+// (card/qr.svg, made once: qrencode -t SVG -l M -m 2 --foreground=0B3A2D --background=F6EEDB).
+const cardPhone = `${CARD_PHONE.slice(0, 3)} ${CARD_PHONE.slice(3, 6)} ${CARD_PHONE.slice(6)}`;
+const fold = (line) => line.match(/.{1,74}/g).join('\r\n ');
+writeFileSync(new URL('card/john-taylor.vcf', root), [
+  'BEGIN:VCARD', 'VERSION:3.0', 'N:Taylor;John;;;', 'FN:John Taylor', 'ORG:Tailor AI Consulting',
+  `TEL;TYPE=CELL,VOICE:+1${CARD_PHONE}`, `EMAIL;TYPE=INTERNET,WORK:${EMAIL}`, `URL:${SITE}`,
+  'ADR;TYPE=WORK:;;;Dallas-Fort Worth;TX;;USA', 'NOTE:AI consulting for small businesses. I keep people in the people business.',
+  fold(`PHOTO;ENCODING=b;TYPE=JPEG:${readFileSync(new URL('card/contact-photo.jpg', root)).toString('base64')}`),
+  'END:VCARD', ''].join('\r\n'));
+const qr = readFileSync(new URL('card/qr.svg', root), 'utf8').replace(/^[\s\S]*?<svg /, '<svg role="img" aria-label="QR code that opens this card" ').replace(/ width="[^"]*" height="[^"]*"/, '');
+write('card/index.html', page({ path: 'card/', title: 'John Taylor | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'John Taylor, Tailor AI Consulting: phone, email and website.',
+  main: `    <section class="page card"><div>
+      <h1>John Taylor</h1>
+      <p>Tailor AI Consulting. AI for small businesses in Dallas&ndash;Fort Worth.</p>
+      <div class="card-body">
+        <div>
+          <div class="card-acts">
+            <a class="btn btn-yellow" href="john-taylor.vcf">Save my contact</a>
+            <button class="btn btn-line" type="button" data-share hidden>Share this card</button>
+          </div>
+          <dl class="card-rows">
+            <div><dt>Call or text</dt><dd><a href="tel:+1${CARD_PHONE}">${cardPhone}</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
+            <div><dt>Website</dt><dd><a href="../">tailoraiconsulting.com</a></dd></div>
+          </dl>
+        </div>
+        <figure class="card-qr">${qr}<figcaption>Point a phone camera at this to open the card.</figcaption></figure>
+      </div>
+    </div></section>`,
+  tail: `<script>
+  (function () {
+    var b = document.querySelector('[data-share]');
+    if (!b || !navigator.share) return;
+    b.hidden = false;
+    b.addEventListener('click', function () { navigator.share({ title: 'John Taylor, Tailor AI Consulting', url: '${SITE}/card/' }).catch(function () {}); });
+  })();
+  </script>` }));
+
 write('404.html', page({ path: '404.html', up: '/', title: 'Page not found | Tailor AI Consulting', current: '', robots: 'noindex', desc: 'That page does not exist.',
   main: `    <section class="page"><div>
       <h1>That page is not here.</h1>
@@ -449,4 +492,4 @@ write('404.html', page({ path: '404.html', up: '/', title: 'Page not found | Tai
 // ---- For search engines: what to read, and the three public pages.
 writeFileSync(new URL('robots.txt', root), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', 'policies/'].map(p => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('built home, about, policies, pay, thanks, realestate, 404, robots.txt, sitemap.xml');
+console.log('built home, about, policies, pay, thanks, realestate, card, 404, robots.txt, sitemap.xml');
