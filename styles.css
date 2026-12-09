@@ -1,3 +1,6 @@
+/* The two typefaces, kept in vendor/fonts and served by the site itself. */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(vendor/fonts/newsreader-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/hanken-grotesk-latin.woff2) format('woff2'); }
 /* Tailor AI Consulting site. One green field, cream type, one yellow. Built by tools/build-pages.mjs. */
 :root {
   --green: #0F4A3A;
@@ -450,7 +453,7 @@ main { flex: 1 0 auto; }
 .pay { margin-top: var(--gap-head); grid-template-columns: var(--split); column-gap: var(--split-gap); }
 .pin .svc-body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(24px, 3vw, 56px); align-items: start; margin-top: 5vh; }
 @media (max-width: 760px) { .about-body, .values dl div, .price, .pay { grid-template-columns: 1fr; } }
-@media (min-width: 900px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1150px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .step h3 { text-wrap: balance; }
 
 
@@ -542,7 +545,7 @@ main { flex: 1 0 auto; }
 /* Slogan, message buttons and the two redrawn service examples (2026-12-04). */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nav { align-items: center; }
-.nav .nav-cta { color: var(--fg); padding: 0 18px; min-height: 40px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); transition: background-color .18s var(--ease), color .18s var(--ease); }
+.nav .nav-cta { color: var(--fg); padding: 0 18px; min-height: 40px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(246 238 219 / .45); transition: background-color .18s var(--ease), color .18s var(--ease); }
 .nav .nav-cta:hover { background: var(--yellow); color: var(--green); box-shadow: none; text-decoration: none; }
 .statement { margin-top: clamp(40px, 8vh, 112px); padding-top: clamp(24px, 4vh, 40px); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .statement .terms { margin-top: 0; }
@@ -552,7 +555,7 @@ main { flex: 1 0 auto; }
 /* Example: where AI fits, task by task */
 .ex-fit td:last-child { white-space: nowrap; color: var(--fg-2); }
 .ex-fit td.late { color: var(--yellow); }
-@media (max-width: 640px) { .nav .nav-cta { padding: 0 12px; min-height: 36px; } .statement .btn { width: 100%; } }
+@media (max-width: 640px) { .nav .nav-cta { padding: 0 14px; min-height: 44px; } .statement .btn { width: 100%; } }
 .nav a { white-space: nowrap; }
 .nav .narrow { display: none; }
 @media (max-width: 640px) { .nav .wide { display: none; } .nav .narrow { display: inline; } }
@@ -568,7 +571,7 @@ main { flex: 1 0 auto; }
   transition: border-color .18s var(--ease);
 }
 .msg input:hover, .msg textarea:hover { border-color: var(--fg); }
-.msg input:focus-visible, .msg textarea:focus-visible { outline: none; border-color: var(--yellow); box-shadow: 0 1px 0 var(--yellow); }
+.msg input:focus-visible, .msg textarea:focus-visible { outline: 2px solid var(--yellow); outline-offset: 6px; border-color: var(--yellow); }
 .msg-trap { position: absolute; left: -200vw; }
 .msg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 .msg button { border: 0; cursor: pointer; }
@@ -581,7 +584,7 @@ main { flex: 1 0 auto; }
 .statement > p { color: var(--fg-2); font-size: 1.125rem; }
 
 /* A button on each service panel, and the message link in the footer. */
-.btn-ghost { box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--fg); min-height: 46px; padding: 0 22px; font-size: .9375rem; }
+.btn-ghost { box-shadow: inset 0 0 0 1.5px rgb(246 238 219 / .45); color: var(--fg); min-height: 46px; padding: 0 22px; font-size: .9375rem; }
 .btn-ghost:hover { background: var(--yellow); color: var(--green); box-shadow: none; }
 .svc-text .btn { margin-top: clamp(18px, 3vh, 28px); }
 .site-foot p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule); min-height: 0; display: inline; }
@@ -619,22 +622,22 @@ main { flex: 1 0 auto; }
 .notes-list a { min-width: 0; overflow-wrap: anywhere; }
 .notes > * { min-width: 0; }
 
-/* Back to top: one cream pill in the corner of every page, ringed in green so it reads on the green
-   field, the yellow band and the footer alike. Hidden until half a screen is behind (site.js). */
+/* Back to top: one quiet green pill with a cream ring in the corner of every page, so it reads on the green
+   field, the yellow band and the footer alike without outshouting the yellow buttons. Not on phones, where it covered the text. Hidden until half a screen is behind (site.js). */
 .to-top {
   position: fixed; right: var(--m); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
-  background: var(--paper); color: var(--green);
-  box-shadow: inset 0 0 0 1.5px var(--green), 0 6px 20px rgb(6 32 25 / .28);
+  background: var(--green); color: var(--paper);
+  box-shadow: inset 0 0 0 1px rgb(246 238 219 / .45);
   font: 500 .9375rem/1 var(--sans); text-decoration: none; white-space: nowrap;
   transition: opacity .22s var(--ease), translate .22s var(--ease), visibility 0s, background-color .18s var(--ease);
 }
-.to-top:hover { background: var(--yellow); }
+.to-top:hover { background: var(--yellow); color: var(--green); }
 /* Room under the footer's last line, so the button never sits on a footer link. */
 .site-foot { padding-bottom: 84px; }
 .to-top:focus-visible { outline-offset: 3px; border-radius: 999px; }
 .js .to-top:not(.show) { opacity: 0; visibility: hidden; translate: 0 8px; transition-delay: 0s, 0s, .22s, 0s; }
-@media print { .to-top { display: none; } }
+@media print, (max-width: 640px) { .to-top { display: none; } }
 
 /* Two buttons side by side (they stack when there is no room). */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -646,11 +649,6 @@ button.btn { border: 0; cursor: pointer; }
 /* Only the outline styles are see-through; a filled button keeps its fill. */
 button.btn-ghost, button.btn-line { background-color: transparent; }
 html:not(.js) [data-open].btn { display: none; }
-
-/* The service name opens the details too. */
-.svc-open { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit;
-  text-decoration: underline transparent 2px; text-underline-offset: .12em; transition: text-decoration-color .18s var(--ease); }
-.svc-open:hover { text-decoration-color: var(--yellow); }
 
 /* The AI setup details: a paper sheet over the green field. Opened by buttons marked data-open (site.js). */
 .sheet {
@@ -671,10 +669,9 @@ html:not(.js) [data-open].btn { display: none; }
 .sheet h3 { font: 600 1.0625rem/1.3 var(--sans); }
 .sheet-steps p, .sheet-notes p { margin-top: 4px; color: var(--fg-2); font-size: 1rem; line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
 .sheet-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 48px); margin-top: clamp(24px, 4vw, 36px); }
-.sheet-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
+.sheet-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
   margin: clamp(28px, 4vw, 44px) calc(-1 * clamp(24px, 4vw, 48px)) calc(-1 * clamp(24px, 4vw, 48px)); padding: clamp(20px, 3vw, 28px) clamp(24px, 4vw, 48px); background: var(--yellow); }
-.sheet-price { color: var(--fg-2); display: flex; align-items: baseline; gap: 14px; }
-.sheet-price b { font: 400 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--serif); letter-spacing: -.03em; color: var(--fg); font-variant-numeric: lining-nums; }
+.sheet-price { max-width: 34ch; text-wrap: pretty; }
 @media (max-width: 640px) {
   .sheet { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
   .sheet-in { min-height: 100%; display: flex; flex-direction: column; }
@@ -690,3 +687,13 @@ html:not(.js) [data-open].btn { display: none; }
 @keyframes sheet-in { from { opacity: 0; translate: 0 20px; } }
 @keyframes sheet-dim { from { opacity: 0; } }
 @media print { .sheet { display: none; } }
+
+/* Under the form and on About: the plain ways to reach John. */
+.contact-place a { color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--rule); }
+.contact-place a:hover { text-decoration-color: currentColor; }
+.contact-foot + .contact-place { margin-top: clamp(28px, 5vh, 48px); }
+.about-photo { display: block; width: clamp(140px, 16vw, 220px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: 24px; }
+
+/* Pinned panels: the name sits at the top and the body rests on the index line, as the hero does,
+   so a tall screen has no empty lower half. */
+.pin .svc-body { margin-top: auto; padding-top: 4vh; }

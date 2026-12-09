@@ -20,6 +20,9 @@ const params = new URLSearchParams(location.search);
 const freezeAt = params.has('introAt') ? Math.min(1, Math.max(0, parseFloat(params.get('introAt')) || 0)) : null;
 const LINE = 'I keep people in the people business.';
 
+// The whole shot runs half as fast again as the beats below were written for (John, 2026-12-08: he likes
+// it but it ran long): about 4 seconds with the 3D, under 3 with type alone.
+const SPEED = 1.5;
 // Beats, in seconds. The 3D shot gets the drone glide; type-only gets a shorter, quieter run.
 const BEATS = {
   scene: { words: 2.2, stagger: 0.07, wordDur: 1.15, rule: 3.1, ruleDur: 1.0, out: 4.55, outDur: 0.6, fade: 5.05, end: 5.85 },
@@ -121,7 +124,7 @@ async function start() {
   raf = requestAnimationFrame(tick);
 
   function tick(now) {
-    const t = (now - t0) / 1000;
+    const t = (now - t0) / 1000 * SPEED;
     paint(t);
     if (t >= beats.end) finish(false);
     else raf = requestAnimationFrame(tick);

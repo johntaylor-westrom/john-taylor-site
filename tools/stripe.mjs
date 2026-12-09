@@ -3,7 +3,9 @@
 //   node tools/stripe.mjs setup                       create the standard product and its pay link (safe to re-run)
 //   node tools/stripe.mjs link "What it is" 2500      a pay link for one custom job ($2,500)
 //   node tools/stripe.mjs invoice client@email "Client name" "What it is" 2500
-//                                                     a DRAFT invoice; nothing is sent until John sends it in Stripe
+//                                                     a DRAFT invoice; nothing is sent until John sends it
+//   node tools/stripe.mjs invoices                    the last 10 invoices and where each one stands
+//   node tools/stripe.mjs send in_123...              email a draft invoice to the client (only when John says so)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const key = (readFileSync(new URL('.env', root), 'utf8').match(/^STRIPE_SECRET_KEY=(.+)$/m) || [])[1]?.trim();
@@ -49,5 +51,14 @@ if (cmd === 'check') {
   const cust = (await api('GET', `customers?email=${encodeURIComponent(email)}&limit=1`)).data[0] || await api('POST', 'customers', { email, name });
   const inv = await api('POST', 'invoices', { customer: cust.id, collection_method: 'send_invoice', days_until_due: 14, auto_advance: false });
   await api('POST', 'invoiceitems', { customer: cust.id, invoice: inv.id, amount: dollars(amount), currency: 'usd', description: what });
-  console.log(`Draft invoice made for ${name} ($${dollars(amount) / 100}). Nothing was sent.\nReview and send it here: https://dashboard.stripe.com/${live ? '' : 'test/'}invoices/${inv.id}`);
-} else console.log('Commands: check | setup | link "What it is" 2500 | invoice client@email "Client name" "What it is" 2500');
+  console.log(`Draft invoice made for ${name} ($${dollars(amount) / 100}). Nothing was sent.\nReview it here: https://dashboard.stripe.com/${live ? '' : 'test/'}invoices/${inv.id}\nTo email it to the client: node tools/stripe.mjs send ${inv.id}`);
+} else if (cmd === 'invoices') {
+  const list = (await api('GET', 'invoices?limit=10&expand[]=data.customer')).data;
+  if (!list.length) console.log('No invoices yet.');
+  for (const i of list) console.log(`${i.id}  ${i.status.padEnd(9)} $${((i.status === 'draft' ? i.amount_due : i.total) / 100).toFixed(2).padStart(9)}  ${i.customer?.name || i.customer_email || ''}  ${i.lines?.data?.[0]?.description || ''}`);
+} else if (cmd === 'send') {
+  // Emails the invoice to the client with a pay-by-card link. Only run when John has said to send it.
+  const [id] = a; if (!/^in_/.test(id || '')) throw new Error('Usage: send in_123... (the id printed by "invoice" or "invoices")');
+  const inv = await api('POST', `invoices/${id}/send`);
+  console.log(`Sent to ${inv.customer_email} ($${inv.amount_due / 100}, due in 14 days). They pay here: ${inv.hosted_invoice_url}`);
+} else console.log('Commands: check | setup | link "What it is" 2500 | invoice client@email "Client name" "What it is" 2500 | invoices | send in_123');

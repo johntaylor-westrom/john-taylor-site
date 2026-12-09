@@ -16,7 +16,10 @@ is registered and its DNS kept at Cloudflare; the Render service is named "johnt
   `home.js` runs the home page only: the sideways services strip.
   The AI setup details open as a sheet over the home page (a `<dialog>` built from `setupSteps` in
   `tools/build-pages.mjs`; any button marked `data-open` opens it, `site.js` does the rest). It must only
-  say what the pricing row and the common questions already promise.
+  say what the pricing section and the common questions already promise.
+  A button marked `data-ask="AI setup"` starts the visitor's message with "I am asking about AI setup." (`home.js`).
+  The build also writes `404.html`, `robots.txt` and `sitemap.xml`, and each public page's search and sharing tags.
+  The two typefaces are files in `vendor/fonts/` (no outside font service; the Privacy Policy relies on that).
   `intro.js` and `intro-scene.js` are the home page's entry animation (a fly-in over a line-drawn
   Main Street, then "I keep people in the people business."). It plays once per visit (John tried every refresh and
   preferred this), only for people arriving from outside the site, never for reduced-motion visitors; `vendor/three.module.min.js`
@@ -28,6 +31,17 @@ is registered and its DNS kept at Cloudflare; the Render service is named "johnt
 
 - The name on the site is Tailor AI Consulting. John's own name stays in three places: the contact line, the
   Terms ("Tailor AI Consulting (John Taylor)", until the DBA is filed) and the real estate page (his licence name).
+- **No prices on the site, and no button that takes money from a stranger** (John, 2026-12-08). The way in is
+  "Send me a message": message, short call, written quote, then an invoice or pay link from `tools/stripe.mjs`.
+  The pricing section says how pricing works (fixed price by quote, full refund if not satisfied) with no figures.
+  Do not put a price or a Buy button back unless John asks.
+- Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
+  section, the pop-up and the common questions all say so; keep them in step.
+- One label for the plain contact buttons: "Send me a message". Buttons about one thing say "Ask about ..." and carry `data-ask`.
+- John's phone number and photo are not on the site yet: `PHONE` and `PHOTO` at the top of `tools/build-pages.mjs`
+  are empty, and filling them in shows them (contact line, About, the business details search engines read).
+- The entry animation runs at 1.5 times its written speed (`SPEED` in `intro.js`); John likes it but it ran long.
+  Keep the line "I keep people in the people business." (John, 2026-12-08).
 - The home page and menu are AI consulting only. Stripe checks that the site matches what is charged for.
 - No portfolio and no employer: John chose a plain consulting site (2026-12-04). The examples in the
   services strip are invented and the page says so. Do not add client names, Westrom tools or screenshots.
@@ -51,11 +65,15 @@ email address instead. `FORM_ID=x node tools/build-pages.mjs` previews the form;
 
 ## Taking payment
 
-- `pay/` is one screen with one button to a Stripe payment link (address and price in `payments.json`);
-  Stripe sends the buyer back to `thanks/`. Nothing on the site handles card details.
+- `pay/` is one screen with one button to a Stripe payment link for the standard $1,000 AI setup (address and
+  price in `payments.json`); Stripe sends the buyer back to `thanks/`. Since 2026-12-08 no page links to it and
+  search engines are told to skip it: John sends the address to a client who has already agreed. Nothing on the
+  site handles card details.
 - `tools/stripe.mjs` (reads `STRIPE_SECRET_KEY` from the gitignored `.env`; the key is LIVE):
   `check`, `setup`, `link "What it is" 2500` (a one-payment link for a custom piece) and
-  `invoice client@email "Client name" "What it is" 2500` (a draft invoice; nothing is sent).
+  `invoice client@email "Client name" "What it is" 2500` (a draft invoice; nothing is sent), `invoices` (the
+  last ten and where each stands) and `send in_...` (emails a draft to the client, due in 14 days).
+  The usual order: `invoice`, John looks at the draft, John says send, `send`.
   Never charge, send an invoice or change a price without John saying so.
 
 ## The private intake page (`/intake/`)

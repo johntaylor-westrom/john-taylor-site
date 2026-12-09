@@ -41,15 +41,29 @@
   addEventListener('pinchange', remeasure);
   new ResizeObserver(remeasure).observe(document.body);
 
-  // The index under the strip glides the page to the matching panel.
+  // The index under the strip glides the page to the matching panel. Tabbing into a panel that is
+  // off to the side does the same, so keyboard focus is never out of sight.
+  function show(i) {
+    if (!geo) measure();
+    var p = Math.min(1, Math.max(0, (geo.lefts[i] - geo.margin) / (geo.travel || 1)));
+    site.glide(geo.top + p * geo.travel);
+  }
   links.forEach(function (a, i) {
-    a.addEventListener('click', function (e) {
-      if (!pinned()) return;
-      e.preventDefault();
-      if (!geo) measure();
-      var p = Math.min(1, Math.max(0, (geo.lefts[i] - geo.margin) / (geo.travel || 1)));
-      site.glide(geo.top + p * geo.travel);
+    a.addEventListener('click', function (e) { if (!pinned()) return; e.preventDefault(); show(i); });
+  });
+  panels.forEach(function (panel, i) {
+    panel.addEventListener('focusin', function (e) {
+      if (!pinned() || !e.target.matches(':focus-visible')) return;
+      var r = e.target.getBoundingClientRect();
+      if (r.left < 0 || r.right > innerWidth) show(i);
     });
+  });
+
+  // A button that asks about one thing ("Ask about AI setup") starts the message for the visitor.
+  document.addEventListener('click', function (e) {
+    var ask = e.target.closest && e.target.closest('[data-ask]');
+    var box = document.getElementById('msg-text');
+    if (ask && box && !box.value.trim()) box.value = 'I am asking about ' + ask.getAttribute('data-ask') + '. ';
   });
 
   // The message form: sent in the background so the visitor stays on the page.
@@ -62,7 +76,7 @@
       .then(function (r) { if (!r.ok) throw 0; form.hidden = true; done.hidden = false; done.focus(); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Send message';
-        note.textContent = 'That did not send. Please try again in a moment.'; note.classList.add('msg-bad');
+        note.textContent = 'That did not send. Try again in a moment, or email ' + note.getAttribute('data-email') + '.'; note.classList.add('msg-bad');
       });
   });
 

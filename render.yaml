@@ -5,3 +5,7 @@ services:
     plan: free
     staticPublishPath: .
     autoDeploy: true
+    headers:
+      - path: /vendor/fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
