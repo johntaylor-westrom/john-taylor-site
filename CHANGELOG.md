@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08: Tailor AI Consulting, its own address, and the AI setup details
+
+- The site is now Tailor AI Consulting, at https://tailoraiconsulting.com (the old Render address still works).
+  The name in the header, the page titles, the footer and the browser tab icon changed. John's own name stays on the
+  contact line and in the Terms, which now read "Tailor AI Consulting (John Taylor)".
+- AI setup now opens a details sheet: the five steps, what the $1,000 does not cover, and what happens after the
+  30 days. It opens from the big "AI setup" name, from a button under it, and from a button beside "Buy AI setup".
+  It closes with the Close button, the Escape key or a click outside it. Wording is taken from the pricing row and
+  the common questions; nothing new is promised.
+- New pay links made by `tools/stripe.mjs` send buyers back to the new address. The existing $1,000 link is unchanged.
+
 ## 2026-12-07: Back to top button
 
 - Every page has a "Back to top" button in the bottom right corner once you are half a screen down.

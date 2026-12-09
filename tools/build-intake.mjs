@@ -114,5 +114,5 @@ const main = `    <section class="page" aria-labelledby="page-heading">
       if (saved) open(saved).catch(() => {});
     })();
     </script>`;
-writeFileSync(new URL('intake/index.html', root), page({ path: 'intake/', title: 'Private | John Taylor', desc: 'Private page.', robots: 'noindex, nofollow', nav: false, main }));
+writeFileSync(new URL('intake/index.html', root), page({ path: 'intake/', title: 'Private | Tailor AI Consulting', desc: 'Private page.', robots: 'noindex, nofollow', nav: false, main }));
 console.log('built intake:', html.length, 'characters of text, encrypted');
