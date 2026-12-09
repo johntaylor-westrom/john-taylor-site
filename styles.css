@@ -69,6 +69,7 @@ a { color: inherit; }
   font: 450 1.375rem/1 var(--serif); letter-spacing: -.01em; text-decoration: none;
   display: inline-flex; align-items: center; min-height: 44px;
 }
+.name .logo { display: block; height: 32px; width: auto; }
 .nav { display: flex; gap: clamp(20px, 2.6vw, 40px); }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px;

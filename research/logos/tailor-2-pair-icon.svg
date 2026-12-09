@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img"><title>Tailor AI Consulting: the pair, square</title><rect width="64" height="64" rx="14" fill="#0F4A3A"/><g transform="translate(14.4 10) scale(0.44)"><g transform="translate(19 0)"><path d="M-6.4 93V19M6.4 93V19" fill="none" stroke="#F6EEDB" stroke-width="11" stroke-dasharray="2.1 0.62"/><path d="M-12.9 96H12.9" stroke="#F6EEDB" stroke-width="6" fill="none"/>
+<circle cx="0" cy="19" r="19.5" fill="#0F4A3A"/>
+<circle cx="0" cy="19" r="12.5" fill="none" stroke="#F6EEDB" stroke-width="11" stroke-dasharray="2.1 0.62"/>
+<path d="M0 19V39" stroke="#0F4A3A" stroke-width="1.8"/></g>
+<g transform="translate(61 16)"><path d="M-6.4 77V19M6.4 77V19" fill="none" stroke="#EEDD8E" stroke-width="11" stroke-dasharray="2.1 0.62"/><path d="M-12.9 80H12.9" stroke="#EEDD8E" stroke-width="6" fill="none"/>
+<circle cx="0" cy="19" r="19.5" fill="#0F4A3A"/>
+<circle cx="0" cy="19" r="12.5" fill="none" stroke="#EEDD8E" stroke-width="11" stroke-dasharray="2.1 0.62"/>
+<path d="M0 19V39" stroke="#0F4A3A" stroke-width="1.8"/></g></g></svg>
