@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09: John's digital business card
+
+- New page `/card/`: John's name, phone, email and website, a "Save my contact" button that hands over a contact
+  file, a share button on phones, and a QR code that opens the page. Nothing links to it; John shows or sends it.
+
 ## 2026-12-09: The logo
 
 - The site has a logo: TAILOR in capitals with a tailor's dart for its A (the wedge sewn into cloth so it fits a
