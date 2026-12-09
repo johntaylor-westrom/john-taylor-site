@@ -2,12 +2,21 @@
 
 The website of Tailor AI Consulting, John Taylor's AI consulting business ("tailor", not Taylor; the
 business name since 2026-12-08, DBA filing in progress). It exists so Stripe (and clients) have a public site to check.
-Live at https://tailoraiconsulting.com (also https://john-taylor-site.onrender.com, the Render address). The domain
-is registered and its DNS kept at Cloudflare; the Render service is named "johntaylor-AI Consulting". The repo is PUBLIC: never commit a secret or anything private.
+Live at https://tailoraiconsulting.com (also https://tailoraiconsulting.pages.dev). Everything is on John's personal
+accounts, kept apart from Westrom work (moved 2026-12-08): the repo is GitHub `johntayloriv02-coder/john-taylor-site`,
+the site is the Cloudflare Pages project `tailoraiconsulting`, and the domain is registered and its DNS kept in the same
+Cloudflare account (`tailoraiconsulting.com` and `www` are CNAMEs to `tailoraiconsulting.pages.dev`, proxied). The old
+Render copy (https://john-taylor-site.onrender.com, service "johntaylor-AI Consulting", Westrom Group team) and
+`render.yaml` stay until John deletes them. The repo is PUBLIC: never commit a secret or anything private.
 
 ## How it is built
 
-- Plain static files, no framework. Render serves the folder as it is (`render.yaml`); a push to `main` publishes.
+- Plain static files, no framework. A push to `main` publishes: `.github/workflows/publish.yml` uploads every tracked
+  file to Cloudflare Pages with wrangler (repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). Nothing is
+  built there, so commit the rebuilt pages. Response headers live in `_headers`. Pages drops `.html` and adds the
+  trailing slash itself (`/about` answers with a redirect to `/about/`).
+- Git here pushes as the personal account: `.git/config` sets a repo-local credential helper that hands git
+  `gh auth token --user johntayloriv02-coder`. Never `gh auth switch`; the work account stays the default.
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
   - `node tools/build-pages.mjs` writes `index.html`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
