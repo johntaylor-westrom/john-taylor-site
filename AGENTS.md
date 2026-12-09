@@ -6,8 +6,7 @@ Live at https://tailoraiconsulting.com (also https://tailoraiconsulting.pages.de
 accounts, kept apart from Westrom work (moved 2026-12-08): the repo is GitHub `johntayloriv02-coder/john-taylor-site`,
 the site is the Cloudflare Pages project `tailoraiconsulting`, and the domain is registered and its DNS kept in the same
 Cloudflare account (`tailoraiconsulting.com` and `www` are CNAMEs to `tailoraiconsulting.pages.dev`, proxied). The old
-Render copy (https://john-taylor-site.onrender.com, service "johntaylor-AI Consulting", Westrom Group team) and
-`render.yaml` stay until John deletes them. The repo is PUBLIC: never commit a secret or anything private.
+Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render.yaml` were deleted 2026-12-08. The repo is PUBLIC: never commit a secret or anything private.
 
 ## How it is built
 
