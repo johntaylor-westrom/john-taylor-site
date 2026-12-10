@@ -33,21 +33,32 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   preferred this), only for people arriving from outside the site, never for reduced-motion visitors; `vendor/three.module.min.js`
   loads only when it plays. `?intro=1` replays it; `?introAt=0.5` freezes it for screenshots.
 - Preview: `python3 -m http.server 5190` in this folder, then http://localhost:5190.
+  `?flat` lays the services strip out flat, for one long screenshot.
   `?p=0.5` parks the services strip halfway and `?at=pricing` opens at a section, for screenshots.
 
 ## Rules
 
 - The name on the site is Tailor AI Consulting. John's own name stays in three places: the contact line, the
   Terms ("Tailor AI Consulting (John Taylor)", until the DBA is filed) and the real estate page (his licence name).
-- **No prices on the site, and no button that takes money from a stranger** (John, 2026-12-08). The way in is
-  "Send me a message": message, short call, written quote, then an invoice or pay link from `tools/stripe.mjs`.
-  The pricing section says how pricing works (fixed price by quote, full refund if not satisfied) with no figures.
-  Do not put a price or a Buy button back unless John asks.
+- **Price ranges are on the home page; still no button that takes money from a stranger** (John, 2026-12-10, building
+  in Jon Westrom's feedback; this replaces the 2026-12-08 "no prices" rule). The pricing section shows a free one-hour
+  consultation, then three ranges: a one-time job, monthly help, and everything looked after, topping out at $1,000 a
+  month, so nobody fears a large upfront fee. The figures live in `PRICES` at the top of `tools/build-pages.mjs`; the
+  common questions, the setup pop-up and the page description read from it. The exact price is still agreed in
+  writing after the consultation, then an invoice or pay link from `tools/stripe.mjs`. No Buy button.
+- **The home page sells the pain first** (Jon's feedback, 2026-12-10): "Where the week goes" sits right under the
+  headline, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
+  `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
+  invented and the section says so. Keep the words few.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
-- One label for the plain contact buttons: "Send me a message". Buttons about one thing say "Ask about ..." and carry `data-ask`.
+- Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the
+  message started); the plain contact links in the menu and footer say "Send me a message". Buttons about one
+  thing say "Ask about ...". All of the message-starting ones carry `data-ask`.
 - John's phone number and photo are not on the site yet: `PHONE` and `PHOTO` at the top of `tools/build-pages.mjs`
-  are empty, and filling them in shows them (contact line, About, the business details search engines read).
+  are empty, and filling them in shows them (contact line, the home page's "You deal with me" section, About, the
+  business details search engines read). The photo is a path from the site root, taller than wide (4 by 5);
+  `PHOTO=/some/file.jpg node tools/build-pages.mjs` previews one, and rebuild without it before committing.
 - The entry animation runs at 1.5 times its written speed (`SPEED` in `intro.js`); John likes it but it ran long.
   Keep the line "I keep people in the people business." (John, 2026-12-08).
 - The home page and menu are AI consulting only. Stripe checks that the site matches what is charged for.
