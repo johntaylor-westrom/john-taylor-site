@@ -10,13 +10,27 @@ const EMAIL = 'john.taylor.iv02@gmail.com';
 const PHONE = '';
 // A photo of John for the About page, as a path from the site root (for example 'john.jpg'). Empty hides it.
 const PHOTO = process.env.PHOTO || '';
-// The price ranges on the home page, in whole dollars (John, 2026-12-10, from Jon Westrom's feedback: a free
-// first hour, then ranges, so nobody fears a large upfront fee). Change a figure here and every mention follows.
-const PRICES = { once: [300, 900], monthly: [300, 600], full: [700, 1000] };
+// The prices (John, 2026-12-10, from Jon Westrom's feedback: a free first hour, a one-time AI setup priced by how
+// simple or complex it is, then monthly plans for recurring work, so nobody fears a large upfront fee). Whole
+// dollars. Change a figure here and the pricing page, the home page, the common questions and the pop-up follow.
+const PRICES = { setup: [300, 900] };
+// The monthly plans, smallest first: [name, dollars a month, who it suits, what is in it].
+const PLANS = [
+  ['Keep it running', 300, 'For when the setup is doing its job and you want it to stay that way.',
+    ['I watch everything I set up and fix what breaks', 'Small changes as your prices, hours or staff change', 'Your questions answered within one business day', 'A short note each month: what ran and what I fixed']],
+  ['Keep improving', 600, 'For when you want a little more of the week back every month.',
+    ['Everything in Keep it running', 'One new time saver built each month', 'A 30-minute call each month to choose the next one', 'Your team shown how to use each new piece']],
+  ['Everything looked after', 1000, 'For when you would rather hand the whole lot to one person.',
+    ['Everything in Keep improving', 'Two new time savers each month instead of one', 'Your website kept up to date', 'First in line when something needs fixing']],
+];
+const planLow = PLANS[0][1], planTop = PLANS[PLANS.length - 1][1];
+const planList = PLANS.map((p) => '$' + p[1].toLocaleString('en-US')).join(', ').replace(/, ([^,]*)$/, ' or $1');
 const usd = (n) => '$' + n.toLocaleString('en-US');
 const range = ([a, b]) => `${usd(a)}&ndash;${usd(b)}`;
 const span = ([a, b]) => `${usd(a)} to ${usd(b)}`;
 const BOOK = 'Book a free consultation';
+// A link to the message form that starts the visitor's message (home.js reads ?ask=).
+const askLink = (up, what) => `${up}?ask=${encodeURIComponent(what)}#contact`;
 const bookAsk = 'data-ask="the free one-hour consultation"';
 // The number on John's digital business card (/card/) and in its contact file only. He gave it for the card
 // (2026-12-09); the rest of the site still shows no number until PHONE above is filled in.
@@ -107,7 +121,7 @@ ${motionScript}${head}
   <nav class="nav" aria-label="Main">
     ${a('services', 'Services')}
     ${a('how', 'How it works')}
-    ${a('pricing', 'Pricing')}
+    <a href="${up}pricing/"${current === 'pricing' ? ' aria-current="page"' : ''}>Pricing</a>
     <a href="${up}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
     <a class="nav-cta" href="${up}#contact"><span class="wide">Send me a message</span><span class="narrow">Contact</span></a>
   </nav>` : ''}
@@ -167,7 +181,6 @@ const introScript = `<script>
     var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
   })();
 </script>`;
-const pay = JSON.parse(readFileSync(new URL('payments.json', root), 'utf8')).standard;
 // ---- The AI setup details: a sheet that opens over the home page (site.js, buttons marked data-open).
 // It says nothing the pricing section and the common questions do not already promise, only in more detail.
 const setupSteps = [
@@ -194,11 +207,11 @@ ${setupSteps.map(([h, t], i) => `        <li><span aria-hidden="true">${i + 1}</
         </div>
         <div>
           <h3>After the 30 days</h3>
-          <p>Everything I set up keeps working. If you would like me to stay on, monthly help runs from ${usd(PRICES.monthly[0])} to ${usd(PRICES.full[1])} a month. There is no contract to get out of.</p>
+          <p>Everything I set up keeps working. If you would like me to stay on, a monthly plan runs from ${usd(planLow)} to ${usd(planTop)} a month. There is no contract to get out of.</p>
         </div>
       </div>
       <div class="sheet-foot">
-        <p class="sheet-price">Usually \${span(PRICES.once)}, one time. I write the exact price down after the free consultation. If you are not satisfied, you get a full refund.</p>
+        <p class="sheet-price">Usually ${span(PRICES.setup)}, one time, depending on how simple or complex your setup is. I write the exact price down after the free consultation. If you are not satisfied, you get a full refund.</p>
         <a class="btn btn-green" href="#contact" data-close data-ask="AI setup">Ask about AI setup</a>
       </div>
     </div>
@@ -213,11 +226,11 @@ const schema = `<script type="application/ld+json">${JSON.stringify({ '@context'
 const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the AI setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
-  ['What happens after the 30 days?', `Everything I set up keeps working. If you would like me to stay on, monthly help runs from ${usd(PRICES.monthly[0])} to ${usd(PRICES.full[1])} a month. There is no contract to get out of.`],
+  ['What happens after the 30 days?', `Everything I set up keeps working. If you would like me to stay on, a monthly plan runs from ${usd(planLow)} to ${usd(planTop)} a month. There is no contract to get out of.`],
   ['What if AI would not actually help my business?', 'Then I will say so in the free consultation, and we stop there. Not every problem is an AI problem.'],
   ['Is the consultation really free?', 'Yes. One hour, by phone or video, with nothing to sign and no card asked for. You keep the list of what I would fix whether or not you hire me.'],
-  ['What does it cost?', `The first hour is free. A one-time job is usually ${span(PRICES.once)}. Monthly help is ${span(PRICES.monthly)} a month, or ${span(PRICES.full)} a month if I look after everything. After the consultation I write down the exact price, and you see it before anything starts or anything is charged.`],
-  ['Is there a large fee up front?', `No. A one-time job is a few hundred dollars, and ${usd(PRICES.full[1])} a month is the most I charge for monthly help. You can stop a monthly plan before any billing date.`],
+  ['What does it cost?', `The first hour is free. The AI setup is a one-time ${span(PRICES.setup)}, depending on how simple or complex yours is. If you want me to stay on, a monthly plan is ${planList} a month. After the consultation I write down the exact price, and you see it before anything starts or anything is charged.`],
+  ['Is there a large fee up front?', `No. The setup is a few hundred dollars, paid once, and ${usd(planTop)} a month is the most a monthly plan costs. You can stop a monthly plan before any billing date.`],
   ['What if I am not satisfied?', 'Tell me, and I refund what you paid in full.'],
   ['How do I pay?', 'By card, on Stripe\u2019s secure page. Once we have agreed the scope and price in writing, I email you an invoice or a pay link.'],
 ];
@@ -283,16 +296,14 @@ const painRows = pains.map((p) => `      <article class="pain">
           </div></div>
         </figure>
       </article>`).join('\n');
-// ---- What it costs: the free hour, then three ranges. Each row: [figure, what the figure counts, name, what you get].
-const priceRows = [
-  ['Free', 'the first hour', 'A one-hour consultation', 'We talk through how your week runs, by phone or video. You leave with a short written list of what I would fix first and what each piece would cost. It is yours to keep whether or not you hire me.'],
-  [range(PRICES.once), 'one time', 'One job, done once', 'One thing set up and working: the right AI tools on your computers and phones with your team shown how to use them, a text back for missed calls, or reminders for unpaid invoices. Paid once.'],
-  [range(PRICES.monthly), 'a month', 'Monthly help', 'I keep what I set up running, change it as your business changes, and add one new time saver every month. Stop before any billing date.'],
-  [range(PRICES.full), 'a month', 'Everything looked after', 'All of the above, plus your website and the custom tools and automations your business runs on, with me on call when something needs fixing. This is the most I charge for monthly help.'],
-];
+// ---- What it costs. The home page carries three figures and a link; the pricing page carries the detail.
+const refundPromise = (up) => `<div class="promise">
+      <p>If you are not satisfied with the work, tell me and I refund what you paid in full.</p>
+      <a class="btn btn-line" href="${up}policies/#refunds">Read the refund policy</a>
+    </div>`;
 
 write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small businesses in Dallas\u2013Fort Worth', current: '', head: '\n' + pinScript + '\n' + introScript + '\n' + schema,
-  desc: `I find the work your business still does by hand, and build AI to do it. The first hour is free. One-time jobs from ${usd(PRICES.once[0])}, monthly help from ${usd(PRICES.monthly[0])} to ${usd(PRICES.full[1])} a month. Dallas–Fort Worth.`,
+  desc: `I find the work your business still does by hand, and build AI to do it. The first hour is free. AI setup from ${usd(PRICES.setup[0])}, monthly plans from ${usd(planLow)} to ${usd(planTop)} a month. Dallas–Fort Worth.`,
   tail: '\n<script src="home.js"></script>',
   main: `  <section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
@@ -300,7 +311,7 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small
       <p>Missed calls, late-night paperwork, invoices nobody chases. Tell me what slows your week down. The first hour is free, and jobs start at a few hundred dollars.</p>
       <div class="hero-actions">
         <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
-        <a class="quiet" href="#pricing">See what it costs</a>
+        <a class="quiet" href="pricing/">See what it costs</a>
       </div>
     </div>
   </section>
@@ -408,21 +419,16 @@ ${painRows}
   <section class="pricing" id="pricing" aria-labelledby="pricing-h">
     <div class="pricing-head">
       <h2 class="h2" id="pricing-h">What it costs</h2>
-      <p>The first hour is free. After that you choose how much help you want. There is no large fee up front, and I write the exact price down before anything starts.</p>
+      <p>The first hour is free. There is no large fee up front, and I write the exact price down before anything starts.</p>
     </div>
-    <div class="prices">
-${priceRows.map(([fig, per, name, text], i) => `      <div class="price">
-        <p class="figure${i ? ' figure-range' : ''}">${fig}<span>${per}</span></p>
-        <div class="price-text">
-          <h3>${name}</h3>
-          <p>${text}</p>${i ? '' : `
-          <a class="btn btn-green" href="#contact" ${bookAsk}>${BOOK}</a>`}
-        </div>
-      </div>`).join('\n')}
+    <div class="costs">
+      <p class="figure figure-range">Free<span>the first hour, by phone or video</span></p>
+      <p class="figure figure-range">${range(PRICES.setup)}<span>one time, for your AI setup</span></p>
+      <p class="figure figure-range">${usd(planLow)}&ndash;${usd(planTop)}<span>a month, if you want me to stay on</span></p>
     </div>
-    <div class="promise">
-      <p>If you are not satisfied with the work, tell me and I refund what you paid in full.</p>
-      <a class="btn btn-line" href="policies/#refunds">Read the refund policy</a>
+    <div class="costs-foot">
+      <a class="btn btn-green" href="#contact" ${bookAsk}>${BOOK}</a>
+      <a class="btn btn-line" href="pricing/">See what each price covers</a>
     </div>
   </section>
 
@@ -490,6 +496,78 @@ ${values.map(([v, t]) => `      <div><dt>${v}</dt><dd>${t}</dd></div>`).join('\n
   </section>
 ` }));
 
+// ---- Pricing: its own page (John, 2026-12-10). The free hour, the one-time AI setup and what moves its price,
+// the monthly plans side by side, custom jobs, the refund, and the questions about money.
+const costFaqs = faqs.filter(([q]) => /free|cost|fee|satisfied|pay\?|30 days/.test(q));
+write('pricing/index.html', page({ path: 'pricing/', title: 'Pricing | Tailor AI Consulting', current: 'pricing',
+  desc: `The first hour is free. AI setup is a one-time ${span(PRICES.setup)}. Monthly plans are ${planList} a month, with no contract and a full refund if you are not satisfied.`,
+  main: `  <section class="page">
+    <h1>A free hour first. Then only what you choose.</h1>
+    <p class="lede">You pay once for the setup. After that a monthly plan is there if you want me to stay on, and you can stop it before any billing date. There is no large fee up front and no contract.</p>
+  </section>
+  <section class="pricing" aria-labelledby="start-h">
+    <h2 class="h2" id="start-h">Where everyone starts</h2>
+    <div class="prices">
+      <div class="price">
+        <p class="figure">Free<span>the first hour</span></p>
+        <div class="price-text">
+          <h3>A one-hour consultation</h3>
+          <p>We talk through how your week runs, by phone or video. You leave with a short written list of what I would fix first and what each piece would cost. It is yours to keep whether or not you hire me.</p>
+          <a class="btn btn-green" href="${askLink('../', 'the free one-hour consultation')}">${BOOK}</a>
+        </div>
+      </div>
+      <div class="price">
+        <p class="figure figure-range">${range(PRICES.setup)}<span>one time</span></p>
+        <div class="price-text">
+          <h3>AI setup</h3>
+          <p>I work out which AI tools are worth paying for in your business, set them up on your computers and phones, show you and your team how to use them, and adjust whatever does not fit for 30 days. You get one exact price, in writing, before I start.</p>
+          <dl class="sway">
+            <div><dt>Nearer ${usd(PRICES.setup[0])}</dt><dd>One or two people, one or two tools, and nothing that has to be built.</dd></div>
+            <div><dt>Nearer ${usd(PRICES.setup[1])}</dt><dd>A team to show, several tools, and a piece made to fit how you work, such as a text back for missed calls.</dd></div>
+          </dl>
+          <p class="fine">Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I tell you what those cost before you buy anything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tiers" aria-labelledby="tiers-h">
+    <div class="week-head">
+      <h2 class="h2" id="tiers-h">Monthly plans</h2>
+      <p>For after the setup, if you want me to stay on. Everything I set up keeps working without one. Move up, move down or stop before any billing date.</p>
+    </div>
+    <div class="tier-row">
+${PLANS.map(([name, price, who, items]) => `      <article class="tier">
+        <h3>${name}</h3>
+        <p class="tier-price">${usd(price)}<span>a month</span></p>
+        <p class="tier-who">${who}</p>
+        <ul>
+${items.map((t) => `          <li>${t}</li>`).join('\n')}
+        </ul>
+        <a class="btn btn-ghost" href="${askLink('../', `the ${name} plan`)}">Ask about this plan</a>
+      </article>`).join('\n')}
+    </div>
+    <div class="statement">
+      <p>Custom tools, automations and websites that fall outside a plan are quoted one at a time, in writing, before I start.</p>
+      <a class="btn btn-yellow" href="${askLink('../', 'a custom job')}">Ask about a custom job</a>
+    </div>
+  </section>
+  <section class="pricing" aria-label="Refunds">
+    ${refundPromise('../')}
+  </section>
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 class="h2" id="faq-h">Questions about money</h2>
+    <div class="faq-list">
+${costFaqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+    </div>
+  </section>
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 class="h2" id="contact-h">Start with the free hour.</h2>
+    <div class="contact-foot"><a class="btn btn-yellow" href="${askLink('../', 'the free one-hour consultation')}">${BOOK}</a>
+      <div class="contact-meta"><p>A few sentences is plenty. I reply within one business day.</p></div></div>
+    ${reach()}
+  </section>
+` }));
+
 // ---- Policies. John's wording. Changed 2026-12-08 on his word: the business name, the refund rule (a full
 // refund if not satisfied), and one sentence saying who delivers the message form.
 write('policies/index.html', page({ path: 'policies/', title: 'Policies | Tailor AI Consulting', current: '',
@@ -507,22 +585,14 @@ write('policies/index.html', page({ path: 'policies/', title: 'Policies | Tailor
       <p>If you are not satisfied with the work, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `contact <a href="mailto:${EMAIL}">${EMAIL}</a>`} and I will refund what you paid in full. Monthly plans can be canceled anytime before the next billing date by sending a message or an email, and you will not be billed for future months.</p>
     </div></section>` }));
 
-// ---- Pay (not in the menu and not linked from any page since 2026-12-08; John sends the link after a client
-// has agreed to the standard AI setup). The button goes to Stripe's own secure page.
-write('pay/index.html', page({ path: 'pay/', title: 'Pay | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'Pay Tailor AI Consulting for AI setup with 30 days of maintenance.',
+// ---- Pay (not in the menu, not linked from any page). It once held one button for a fixed $1,000 AI setup; since
+// 2026-12-10 the setup is priced per client, so the page only says how paying works. Each client pays from the
+// invoice or pay link John emails them (tools/stripe.mjs).
+write('pay/index.html', page({ path: 'pay/', title: 'Pay | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'How to pay Tailor AI Consulting.',
   main: `    <section class="page"><div>
-      <h1>Pay for your AI setup</h1>
-      <p>One payment. It takes about a minute.</p>
-      <div class="pay">
-        <p class="figure">$${pay.dollars.toLocaleString('en-US')}</p>
-        <div>
-        <h2>${pay.name}</h2>
-        <ul><li>The right AI tools chosen and set up for your work</li><li>A walkthrough for you and your team</li><li>30 days of adjustments and support</li></ul>
-        <a class="btn btn-yellow" href="${pay.url}">Pay $${pay.dollars.toLocaleString('en-US')}</a>
-        <small>You pay by card on Stripe's secure page. A receipt is emailed to you. If you are not satisfied, you get a <a href="../policies/#refunds">full refund</a>.</small>
-        </div>
-      </div>
-      <p class="aside">Paying for a custom project? Use the link in the email I sent you. Lost it, or have a question first? ${FORM_ID ? '<a href="../#contact">Send me a message</a>' : `<a href="mailto:${EMAIL}">Email me</a>`}.</p>
+      <h1>Paying for your work</h1>
+      <p>Once we have agreed the scope and the price in writing, I email you an invoice or a pay link for exactly that amount. Open it and pay by card on Stripe&rsquo;s secure page. It takes about a minute, and a receipt is emailed to you.</p>
+      <p class="aside">If you are not satisfied, you get a <a href="../policies/#refunds">full refund</a>. Lost the email, or have a question first? ${FORM_ID ? '<a href="../#contact">Send me a message</a>' : `<a href="mailto:${EMAIL}">Email me</a>`}.</p>
     </div></section>` }));
 write('thanks/index.html', page({ path: 'thanks/', title: 'Thank you | Tailor AI Consulting', current: '', robots: 'noindex', nav: false, desc: 'Payment received.',
   main: `    <section class="page"><div>
@@ -599,7 +669,7 @@ write('404.html', page({ path: '404.html', up: '/', title: 'Page not found | Tai
       <p>The address may be mistyped, or the page may have moved.</p>
       <p style="margin-top:32px"><a class="btn btn-yellow" href="/">Go to the home page</a></p>
     </div></section>` }));
-// ---- For search engines: what to read, and the three public pages.
+// ---- For search engines: what to read, and the four public pages.
 writeFileSync(new URL('robots.txt', root), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'about/', 'policies/'].map(p => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('built home, about, policies, pay, thanks, realestate, card, 404, robots.txt, sitemap.xml');
+writeFileSync(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pricing/', 'about/', 'policies/'].map(p => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+console.log('built home, pricing, about, policies, pay, thanks, realestate, card, 404, robots.txt, sitemap.xml');

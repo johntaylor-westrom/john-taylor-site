@@ -17,7 +17,7 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Git here pushes as the personal account: `.git/config` sets a repo-local credential helper that hands git
   `gh auth token --user johntayloriv02-coder`. Never `gh auth switch`; the work account stays the default.
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
-  - `node tools/build-pages.mjs` writes `index.html`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
+  - `node tools/build-pages.mjs` writes `index.html`, `pricing/`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
 - `styles.css` is the one stylesheet. `site.js` runs on every page: the gliding scroll
   (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps, the "Back to top" button and the rising headings.
@@ -26,6 +26,7 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   `tools/build-pages.mjs`; any button marked `data-open` opens it, `site.js` does the rest). It must only
   say what the pricing section and the common questions already promise.
   A button marked `data-ask="AI setup"` starts the visitor's message with "I am asking about AI setup." (`home.js`).
+  From another page the same thing is a link to `/?ask=AI%20setup#contact` (`askLink` in the build script).
   The build also writes `404.html`, `robots.txt` and `sitemap.xml`, and each public page's search and sharing tags.
   The two typefaces are files in `vendor/fonts/` (no outside font service; the Privacy Policy relies on that).
   `intro.js` and `intro-scene.js` are the home page's entry animation (a fly-in over a line-drawn
@@ -40,12 +41,15 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 
 - The name on the site is Tailor AI Consulting. John's own name stays in three places: the contact line, the
   Terms ("Tailor AI Consulting (John Taylor)", until the DBA is filed) and the real estate page (his licence name).
-- **Price ranges are on the home page; still no button that takes money from a stranger** (John, 2026-12-10, building
-  in Jon Westrom's feedback; this replaces the 2026-12-08 "no prices" rule). The pricing section shows a free one-hour
-  consultation, then three ranges: a one-time job, monthly help, and everything looked after, topping out at $1,000 a
-  month, so nobody fears a large upfront fee. The figures live in `PRICES` at the top of `tools/build-pages.mjs`; the
-  common questions, the setup pop-up and the page description read from it. The exact price is still agreed in
-  writing after the consultation, then an invoice or pay link from `tools/stripe.mjs`. No Buy button.
+- **Prices are on the site; still no button that takes money from a stranger** (John, 2026-12-10, building in Jon
+  Westrom's feedback; this replaces the 2026-12-08 "no prices" rule). Pricing has its own page, `/pricing/`, in the
+  menu: a free one-hour consultation, the AI setup at a one-time $300 to $900 depending on how simple or complex it
+  is, and three monthly plans for recurring work, topping out at $1,000 a month. The home page shows three
+  figures and a link, and its main buttons all say "Book a free consultation". The figures live in `PRICES` and
+  `PLANS` at the top of `tools/build-pages.mjs`; the common questions, the setup pop-up and the page descriptions
+  read from them. The monthly plans are the "care tiers" model, one of three John was shown on 2026-12-10; ask
+  him before changing the model. The exact price is still agreed in writing after the consultation, then an
+  invoice or pay link from `tools/stripe.mjs`. No Buy button.
 - **The home page sells the pain first** (Jon's feedback, 2026-12-10): "Where the week goes" sits right under the
   headline, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
   `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
@@ -84,10 +88,10 @@ email address instead. `FORM_ID=x node tools/build-pages.mjs` previews the form;
 
 ## Taking payment
 
-- `pay/` is one screen with one button to a Stripe payment link for the standard $1,000 AI setup (address and
-  price in `payments.json`); Stripe sends the buyer back to `thanks/`. Since 2026-12-08 no page links to it and
-  search engines are told to skip it: John sends the address to a client who has already agreed. Nothing on the
-  site handles card details.
+- `pay/` only says how paying works: John emails an invoice or pay link for the agreed amount. Until 2026-12-10 it
+  held one button for a fixed $1,000 AI setup; the setup is now priced per client, so the button is gone. The old
+  $1,000 payment link still exists in Stripe and in `payments.json` (`tools/stripe.mjs` reads that file); nothing
+  on the site points at it. No page links to `pay/` and search engines are told to skip it.
 - `tools/stripe.mjs` (reads `STRIPE_SECRET_KEY` from the gitignored `.env`; the key is LIVE):
   `check`, `setup`, `link "What it is" 2500` (a one-payment link for a custom piece) and
   `invoice client@email "Client name" "What it is" 2500` (a draft invoice; nothing is sent), `invoices` (the
