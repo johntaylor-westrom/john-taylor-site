@@ -1,6 +1,6 @@
 // Builds every public page from one shared header and footer, so they never drift apart.
 // Run: node tools/build-pages.mjs
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const SITE = 'https://tailoraiconsulting.com';
 // The logo in the top bar, drawn by research/logos/build.mjs (change it there, never here).
@@ -8,8 +8,11 @@ const LOGO = readFileSync(new URL('logo.html', import.meta.url), 'utf8').trim();
 const EMAIL = 'john.taylor.iv02@gmail.com';
 // John's business phone, digits only (for example '8175550142'). While it is empty no page shows a number.
 const PHONE = '';
-// A photo of John for the About page, as a path from the site root (for example 'john.jpg'). Empty hides it.
-const PHOTO = process.env.PHOTO || '';
+// A photo of John, as a path from the site root, taller than wide (4 by 5). Drop it at img/john.jpg and rebuild:
+// it then shows on About and in the home page's "You deal with me" section. Until then About shows a marked
+// placeholder and the home page shows none.
+const PHOTO_PATH = 'img/john.jpg';
+const PHOTO = process.env.PHOTO || (existsSync(new URL('../' + PHOTO_PATH, import.meta.url)) ? PHOTO_PATH : '');
 // The prices (John, 2026-12-10, from Jon Westrom's feedback: a free first hour, a one-time AI setup priced by how
 // simple or complex it is, then monthly plans for recurring work, so nobody fears a large upfront fee). Whole
 // dollars. Change a figure here and the pricing page, the home page, the common questions and the pop-up follow.
@@ -45,11 +48,12 @@ const FORM_ID = process.env.FORM_ID || 'xkjbwady';
 const contactBody = FORM_ID ? `<form class="msg" action="https://formspree.io/f/${FORM_ID}" method="post">
       <p class="msg-field"><label for="msg-name">Your name</label><input id="msg-name" name="name" autocomplete="name" required></p>
       <p class="msg-field"><label for="msg-email">Your email, so I can reply</label><input id="msg-email" name="email" type="email" autocomplete="email" required></p>
+      <p class="msg-field msg-wide"><label for="msg-when">When suits you for the free hour? <span>Optional, for example weekday mornings, by phone</span></label><input id="msg-when" name="when"></p>
       <p class="msg-field msg-wide"><label for="msg-text">What is slowing you down?</label><textarea id="msg-text" name="message" rows="4" required></textarea></p>
       <p class="msg-trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <div class="msg-foot">
         <button class="btn btn-yellow" type="submit">Send message</button>
-        <p class="msg-note" role="status" data-email="${EMAIL}">All three boxes are needed, and a few sentences is plenty. I reply within one business day, and the first hour is free.</p>
+        <p class="msg-note" role="status" data-email="${EMAIL}">Name, email and a line or two about your week is all I need. I reply within one business day with a time for the call.</p>
       </div>
     </form>
     <p class="msg-done" tabindex="-1" hidden>Message sent. Thank you. I will reply by email within one business day.</p>
@@ -60,8 +64,8 @@ const contactBody = FORM_ID ? `<form class="msg" action="https://formspree.io/f/
         <p>John Taylor, Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas</p>
       </div>
     </div>`;
-const aboutContact = FORM_ID ? `<div class="contact-foot"><a class="btn btn-yellow" href="../#contact">Send me a message</a>
-      <div class="contact-meta"><p>A few sentences is plenty. I reply within one business day.</p></div></div>
+const aboutContact = FORM_ID ? `<div class="contact-foot"><a class="btn btn-yellow" href="${askLink('../', 'the free one-hour consultation')}">${BOOK}</a>
+      <div class="contact-meta"><p>One hour by phone or video, free, with nothing to sign. I reply within one business day.</p></div></div>
     ${reach()}` : contactBody;
 // Both typefaces are kept in vendor/fonts and served by the site itself (the @font-face rules are in styles.css).
 const fonts = (up) => `<link rel="preload" href="${up}vendor/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${up}vendor/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>`;
@@ -86,6 +90,8 @@ const motionScript = `<script>
   })();
 </script>`;
 
+// The picture shown when a page is shared (og.png, 1200 by 630, drawn by tools/build-og.mjs).
+const OG_ALT = 'Tailor AI Consulting: I find the work your business still does by hand, and build AI to do it.';
 export function page({ path, title, desc, current, main, robots, nav = true, head = '', tail = '', up = path === '' ? '' : '../' }) {
   const url = SITE + '/' + path;
   const a = (hash, label) => `<a href="${up}#${hash}">${label}</a>`;
@@ -102,8 +108,16 @@ ${robots ? '' : `
 <meta property="og:site_name" content="Tailor AI Consulting">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">`}
+<meta property="og:url" content="${url}">`}
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${OG_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${SITE}/og.png">
+<meta name="twitter:image:alt" content="${OG_ALT}">
 <meta name="theme-color" content="#0F4A3A">
 <link rel="icon" href="${up}favicon.ico" sizes="32x32">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
@@ -123,7 +137,7 @@ ${motionScript}${head}
     ${a('how', 'How it works')}
     <a href="${up}pricing/"${current === 'pricing' ? ' aria-current="page"' : ''}>Pricing</a>
     <a href="${up}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a>
-    <a class="nav-cta" href="${up}#contact"><span class="wide">Send me a message</span><span class="narrow">Contact</span></a>
+    <a class="nav-cta" href="${up ? askLink(up, 'the free one-hour consultation') : '#contact'}" ${bookAsk}>Free consult</a>
   </nav>` : ''}
 </header>
 
@@ -319,7 +333,7 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small
   <section class="week" id="week" aria-labelledby="week-h">
     <div class="week-head">
       <h2 class="h2" id="week-h">Where the week goes</h2>
-      <p>Four things I hear from nearly every owner, and what each looks like once it is fixed. The pictures are illustrations, not client work.</p>
+      <p>Four things I hear from nearly every owner, and what each looks like once it is fixed. An example week: the names and numbers are made up.</p>
     </div>
     <div class="week-rows">
 ${painRows}
@@ -336,7 +350,6 @@ ${painRows}
         <div class="svc-intro">
           <h2 class="h2" id="svc-h">Two kinds of work, each priced on its own.</h2>
           <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
-          <p class="note">The example week is an illustration, not client work.</p>
         </div>
 
         <article class="svc-panel" id="ai-setup" aria-labelledby="ai-setup-h">
@@ -350,7 +363,7 @@ ${painRows}
               </div>
             </div>
             <table class="ex-table ex-fit">
-              <caption>Where AI fits in a week</caption>
+              <caption>Where AI fits in an example week</caption>
               <thead class="vh"><tr><th scope="col">Task</th><th scope="col">Verdict</th></tr></thead>
               <tbody>
                 <tr><td>Writing estimates from job notes</td><td class="late">Good fit</td></tr>
@@ -391,8 +404,8 @@ ${painRows}
     <ol class="steps">
       <li class="step">
         <span class="step-n" aria-hidden="true">1</span>
-        <h3>${FORM_ID ? 'You send me a message' : 'You email me'}</h3>
-        <p>Tell me what is slowing you down. A few sentences is plenty.</p>
+        <h3>You book the free hour</h3>
+        <p>${FORM_ID ? 'Use the form below' : 'Email me'} and tell me what is slowing you down. A few sentences is plenty.</p>
       </li>
       <li class="step">
         <span class="step-n" aria-hidden="true">2</span>
@@ -476,8 +489,12 @@ write('about/index.html', page({ path: 'about/', title: 'About | Tailor AI Consu
   main: `  <section class="page about">
     <h1>I want to keep people in the people business.</h1>
     <div class="about-body">
-      <p class="about-lede">${PHOTO ? `<img class="about-photo" src="../${PHOTO}" alt="John Taylor" width="480" height="480">` : ''}I&rsquo;m John Taylor, and Tailor AI Consulting is my business. I enjoy working with AI, and I keep learning it. What I love most is finding the places where it can take time back from menial tasks.</p>
       <div>
+        ${PHOTO ? `<img class="about-photo" src="../${PHOTO}" alt="John Taylor, founder of Tailor AI Consulting" width="640" height="800">` : `<div class="about-photo photo-todo" role="img" aria-label="Placeholder for a photo of John Taylor">Photo of John goes here<br>(${PHOTO_PATH})</div>`}
+        <p class="about-lede">I&rsquo;m John Taylor, and Tailor AI Consulting is my business. I build AI tools that do real work every week, and I set them up so they keep running.</p>
+      </div>
+      <div>
+        <p>I live and work in Tarrant County. Most of my week is spent out in the field around Fort Worth, in homes and on job sites with owners, crews and the office staff who keep it all moving. That is where I saw how much of a small business&rsquo;s week goes to phone tag, paperwork and chasing. I have since built AI tools that plan my field days, draft the paperwork and keep track of the jobs, and now I do the same for other businesses.</p>
         <p>Most businesses run on relationships: with customers, with staff, with the people at home. Yet a good part of every week goes to work that has nothing to do with any of them. Retyping, copying, chasing, reminding.</p>
         <p>My aim is to free people from the repetitive and the unnecessary, so they have more time and attention for meaningful relationships, at work and outside it.</p>
         <p>AI does the repeating. People get to spend more time with people.</p>
@@ -563,13 +580,14 @@ ${costFaqs.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></d
   <section class="contact" aria-labelledby="contact-h">
     <h2 class="h2" id="contact-h">Start with the free hour.</h2>
     <div class="contact-foot"><a class="btn btn-yellow" href="${askLink('../', 'the free one-hour consultation')}">${BOOK}</a>
-      <div class="contact-meta"><p>A few sentences is plenty. I reply within one business day.</p></div></div>
+      <div class="contact-meta"><p>I reply within one business day to set a time for the call.</p></div></div>
     ${reach()}
   </section>
 ` }));
 
 // ---- Policies. John's wording. Changed 2026-12-08 on his word: the business name, the refund rule (a full
-// refund if not satisfied), and one sentence saying who delivers the message form.
+// refund if not satisfied), and one sentence saying who delivers the message form. 2026-12-10: the Terms' list of
+// services matches the services the site offers (it named marketing, which is not offered).
 write('policies/index.html', page({ path: 'policies/', title: 'Policies | Tailor AI Consulting', current: '',
   desc: 'Terms of Service, Privacy Policy and Refund and Cancellation Policy for Tailor AI Consulting.',
   main: `    <section class="page"><div>
@@ -578,7 +596,7 @@ write('policies/index.html', page({ path: 'policies/', title: 'Policies | Tailor
     </div></section>
     <section class="band"><div class="prose">
       <h2 id="terms">Terms of Service</h2>
-      <p>Consulting, software, website, automation, and marketing services are provided by Tailor AI Consulting (John Taylor) based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
+      <p>AI setup, custom tool, automation, website, and ongoing support services are provided by Tailor AI Consulting (John Taylor) based on a written scope and quote agreed to by you before work begins. Once payment is received in full, you own the custom deliverables created specifically for your project, excluding any pre-existing tools or third-party platforms. Services are provided on a best-effort basis, and you are responsible for maintaining any third-party accounts, subscriptions, or content you supply.</p>
       <h2 id="privacy">Privacy Policy</h2>
       <p>This website does not use tracking cookies, advertising pixels, or third-party analytics. Messages sent through the form on this site are delivered to me by Formspree. If you contact Tailor AI Consulting by email or through the form, your name, email address, and project details are used only to respond to your inquiry, deliver requested services, and handle invoicing. Your information is never sold or shared with third parties except as needed to process payments or comply with the law. To request updates or deletion of your contact information, ${FORM_ID ? '<a href="../#contact">send me a message</a>' : `email <a href="mailto:${EMAIL}">${EMAIL}</a>`}.</p>
       <h2 id="refunds">Refund &amp; Cancellation Policy</h2>

@@ -321,8 +321,6 @@ a { color: inherit; }
   .contact-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .site-head { flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; padding-bottom: 4px; }
-  .nav { justify-content: space-between; gap: 8px; }
   .hero { min-height: auto; padding-top: 56px; }
   .steps { grid-template-columns: 1fr; row-gap: 48px; }
   .step { display: grid; grid-template-columns: 4.25rem 1fr; column-gap: 16px; }
@@ -559,7 +557,12 @@ main { flex: 1 0 auto; }
 @media (max-width: 640px) { .nav .nav-cta { padding: 0 14px; min-height: 44px; } .statement .btn { width: 100%; } }
 .nav a { white-space: nowrap; }
 .nav .narrow { display: none; }
-@media (max-width: 640px) { .nav .wide { display: none; } .nav .narrow { display: inline; } }
+/* Narrow screens: the logo sits above the menu, and the menu shrinks to fit 320 pixels with no sideways scroll. */
+@media (max-width: 900px) {
+  .site-head { flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; padding-bottom: 4px; }
+  .nav { justify-content: space-between; gap: 8px; }
+}
+@media (max-width: 400px) { .nav { gap: 2px; } .nav a { font-size: .78rem; } .nav .nav-cta { padding: 0 9px; } }
 
 /* Message form: fields drawn with one rule each, like the rest of the page. */
 .msg { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--split-gap); max-width: 64rem; }
@@ -693,7 +696,9 @@ html:not(.js) [data-open].btn { display: none; }
 .contact-place a { color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--rule); }
 .contact-place a:hover { text-decoration-color: currentColor; }
 .contact-foot + .contact-place { margin-top: clamp(28px, 5vh, 48px); }
-.about-photo { display: block; width: clamp(140px, 16vw, 220px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: 24px; }
+.about-photo { display: block; width: clamp(160px, 18vw, 260px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 28px; }
+/* Shown until img/john.jpg exists. */
+.photo-todo { display: grid; place-items: center; padding: 16px; text-align: center; font-size: .875rem; line-height: 1.5; color: var(--fg-2); border: 1px dashed var(--line); }
 
 /* Pinned panels: the name sits at the top and the body rests on the index line, as the hero does,
    so a tall screen has no empty lower half. */
@@ -873,3 +878,8 @@ html:not(.js) [data-open].btn { display: none; }
   .sway div { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) { .costs-foot .btn, .tier .btn { width: 100%; } }
+
+/* The message form's optional booking line: the hint sits under the label. */
+.msg-field label span { display: block; font-size: .8125rem; color: var(--fg-2); }
+/* The pinned services strip fades out at both edges, so a panel sliding in reads as on its way, not cut off. */
+.pin .svc-stage { -webkit-mask-image: linear-gradient(to right, transparent, #000 3vw, #000 calc(100% - 12vw), transparent); mask-image: linear-gradient(to right, transparent, #000 3vw, #000 calc(100% - 12vw), transparent); }
