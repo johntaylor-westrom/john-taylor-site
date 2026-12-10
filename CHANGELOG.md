@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-10: Jon Westrom's feedback
+
+After a study of five small-business AI consulting sites and of what owners say slows them down.
+
+- New section under the headline, "Where the week goes": four pains in an owner's words (missed calls, estimates at
+  night, chasing invoices, not knowing where to start), each with a picture of today and a picture of it fixed.
+- Pricing has its own page, in the menu: a free one-hour consultation, the AI setup at a one-time $300 to $900
+  with what moves the price, and three monthly plans (Keep it running $300, Keep improving $600, Everything looked
+  after $1,000). The home page shows three figures and a link to it. The common questions and the AI setup pop-up
+  say the same, and one new question answers "Is there a large fee up front?".
+- The pay page no longer has a $1,000 button; it says a client pays from the invoice or pay link John emails.
+- New section "You deal with me, start to finish": who John is, three promises, and room for his photo.
+- The main buttons say "Book a free consultation" and start the message for the visitor.
+
 ## 2026-12-09: John's digital business card
 
 - New page `/card/`: John's name, phone, email and website, a "Save my contact" button that hands over a contact

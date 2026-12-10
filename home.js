@@ -80,6 +80,10 @@
       });
   });
 
+  // A button on another page that asks about one thing arrives as ?ask=...#contact and starts the message too.
+  var asked = new URLSearchParams(location.search).get('ask'), msgBox = document.getElementById('msg-text');
+  if (asked && msgBox && !msgBox.value.trim()) msgBox.value = 'I am asking about ' + asked + '. ';
+
   // Review helpers: ?p=0.5 parks the strip halfway; ?at=pricing opens at a section.
   var q = new URLSearchParams(location.search);
   if (q.has('p') || q.has('at')) {
