@@ -57,12 +57,21 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
 - Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the
-  message started); the plain contact links in the menu and footer say "Send me a message". Buttons about one
-  thing say "Ask about ...". All of the message-starting ones carry `data-ask`.
-- John's phone number and photo are not on the site yet: `PHONE` and `PHOTO` at the top of `tools/build-pages.mjs`
-  are empty, and filling them in shows them (contact line, the home page's "You deal with me" section, About, the
-  business details search engines read). The photo is a path from the site root, taller than wide (4 by 5);
-  `PHOTO=/some/file.jpg node tools/build-pages.mjs` previews one, and rebuild without it before committing.
+  message started); the menu's button says "Free consult" at every width (one label, short enough for a 320-pixel
+  phone); the plain contact links in the footer and the policies say "Send me a message". Buttons about one
+  thing say "Ask about ...". All of the message-starting ones carry `data-ask`. Do not repeat a sentence across
+  one page (a 2026-12-10 review counted "Send me a message" five times on the home page).
+- The message form has an optional "When suits you for the free hour?" box: that is the booking route. No
+  calendar service, no new accounts (2026-12-10). `/intake/` is John's private notes, never a client form.
+- Every page carries share tags (`og:image`, `twitter:card` summary_large_image) pointing at `og.png`, 1200 by 630,
+  drawn by `node tools/build-og.mjs` (needs chromium) from the logo and the headline. Run it again when either changes.
+- The header must not scroll sideways at 320, 360, 390, 768, 1024 or 1280 pixels wide. Below 900 the logo sits
+  above the menu.
+- John's phone number is not on the site yet: `PHONE` at the top of `tools/build-pages.mjs` is empty, and filling it
+  in shows it (contact line, About, the business details search engines read).
+- John's photo: put it at `img/john.jpg` (taller than wide, 4 by 5) and rebuild; it then shows on About and in the
+  home page's "You deal with me" section. Until it exists About shows a dashed box marked "Photo of John goes here"
+  (`PHOTO_PATH` in `tools/build-pages.mjs`). `PHOTO=/some/file.jpg node tools/build-pages.mjs` previews another one.
 - The entry animation runs at 1.5 times its written speed (`SPEED` in `intro.js`); John likes it but it ran long.
   Keep the line "I keep people in the people business." (John, 2026-12-08).
 - The home page and menu are AI consulting only. Stripe checks that the site matches what is charged for.
@@ -74,7 +83,8 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
   Motion is one small vocabulary used on every page, nothing else: the services section pins and slides
   sideways on the home page; big headings rise once; row rules draw in from the left; the yellow band
-  opens from the margins; big numerals and prices drift slightly; pages cross-fade while the name and
+  opens from the margins; big numerals and prices drift slightly; the pinned services strip fades out at both
+  edges so a panel sliding in never looks cut off; pages cross-fade while the name and
   menu stay put. Phones and reduced-motion visitors get the plain page. Menu links cross-fade straight
   to their section so the strip never plays in fast-forward. Section spacing follows screen height so a
   section fits one screen. No all-caps small labels, no arrows on buttons, no monospace prices.

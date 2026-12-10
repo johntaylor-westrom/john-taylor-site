@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-10: Fixes from a review of the live site
+
+- The menu button says "Free consult" at every width and starts the message; the header no longer scrolls sideways
+  at 320 or 768 pixels wide (checked at 320, 360, 390, 768, 1024 and 1280).
+- The message form asks, optionally, when suits the visitor for the free hour. How it works step 1 is "You book the
+  free hour".
+- About: room for John's photo (a marked placeholder until `img/john.jpg` exists), a few lines on living and working
+  in Tarrant County, and a lede that no longer reads like a beginner's.
+- Repeated lines cut (the form note, About's and Pricing's contact lines); "illustration, not client work" became
+  "An example week: the names and numbers are made up".
+- Every page has a share picture (`og.png`, 1200 by 630) and large-card share tags.
+- The pinned services strip fades out at its edges, so the next panel no longer looks cut off.
+- The Terms list the services the site offers (AI setup, custom tools, automations, websites, ongoing support);
+  they named marketing, which is not offered.
+
 ## 2026-12-10: Jon Westrom's feedback
 
 After a study of five small-business AI consulting sites and of what owners say slows them down.
