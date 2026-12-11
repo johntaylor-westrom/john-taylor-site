@@ -1,7 +1,7 @@
 // The arrival shot on the home page: a drone glides in over a small town at dusk, the line
 // "I keep people in the people business." rises in the sky, the horizon is drawn as a hairline,
-// and the town sinks into the green. The hairline lands on the hero's own rule, so the page
-// simply appears around it.
+// and the town sinks into the green. The hairline lands on the rule that closes the hero, so the
+// page simply appears around it.
 //
 // The inline script in <head> decides before first paint whether this plays (once per browser
 // session, never with a #hash, never for visitors who ask for less motion) and only then loads
@@ -10,8 +10,8 @@
 // with type alone.
 //
 // The handoff uses the page's own motion: site.js and styles.css make every display heading rise
-// out of its baseline (.rise-on / .risen). The hero headline is held down while the shot plays
-// and rises as it fades, so the statement gives way to the headline in the same place.
+// out of its baseline (.rise-on / .risen). The hero's label (the logo with the same line, small) is
+// held down while the shot plays and rises as it fades, so the statement gives way to it in the same place.
 //
 // ?intro=1 plays it again. ?introAt=0.5 freezes it at that point of the timeline (screenshots).
 
@@ -63,8 +63,7 @@ async function start() {
   if (freezeAt === null && performance.now() > 2500) { root.classList.remove('intro-on'); return; }
   const hero = document.querySelector('.hero');
   const h1 = hero && hero.querySelector('h1');
-  const foot = hero && hero.querySelector('.hero-foot');
-  if (!h1 || !foot) { root.classList.remove('intro-on'); return; }
+  if (!h1) { root.classList.remove('intro-on'); return; }
   if (scrollY) scrollTo(0, 0);
 
   // The overlay. It is decoration: hidden from screen readers, and every key, click, wheel or
@@ -89,7 +88,7 @@ async function start() {
   skipEvents.forEach((type) => addEventListener(type, skip, { capture: true, passive: true }));
   addEventListener('resize', layout);
 
-  // Fonts decide where the hero's headline and rule sit; wait for them, briefly.
+  // Fonts decide where the hero's label and closing rule sit; wait for them, briefly.
   await Promise.race([document.fonts.ready, wait(1200)]);
   if (ending) return;
 
@@ -130,15 +129,12 @@ async function start() {
     else raf = requestAnimationFrame(tick);
   }
 
-  // Line up with the page: the statement sits where the headline sits, the horizon on the rule.
-  // The headline is measured by its layout box, since its rise moves it while held down.
+  // Line up with the page: the statement sits where the label sits, the horizon on the rule that
+  // closes the hero. The label is measured by its layout box, since its rise moves it while held down.
   function layout() {
-    // Same type as the hero headline, read from it (its size follows the screen width).
-    const hs = getComputedStyle(h1);
-    Object.assign(line.style, { fontSize: hs.fontSize, lineHeight: hs.lineHeight, letterSpacing: hs.letterSpacing });
     let bottom = h1.offsetHeight - scrollY;
     for (let n = h1; n; n = n.offsetParent) bottom += n.offsetTop;
-    ruleY = foot.getBoundingClientRect().top;
+    ruleY = hero.getBoundingClientRect().bottom;
     line.style.bottom = Math.max(0, innerHeight - bottom) + 'px';
     rule.style.top = ruleY + 'px';
     if (scene) scene.resize(el.clientWidth, el.clientHeight, ruleY);
@@ -165,7 +161,7 @@ async function start() {
     if (scene) scene.frame(t);
   }
 
-  // Once the shot is fading, the headline rises (its own .9s rise) into the space the statement left.
+  // Once the shot is fading, the label rises (its own .9s rise) into the space the statement left.
   function release() {
     if (held) h1.classList.add('risen');
     held = false;

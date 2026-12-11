@@ -337,14 +337,12 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small busine
   desc: `I find the work your business still does by hand, and build AI to do it. First hour free. AI setup from ${usd(PRICES.setup[0])}, monthly plans from ${usd(planLow)}. Dallas–Fort Worth.`,
   tail: `\n<script src="${ver('home.js')}"></script>`,
   main: `  <section class="hero" aria-labelledby="hero-h">
-    <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
-    <div class="hero-foot">
+    <div class="hero-top">
+      <h1 id="hero-h"><span class="sr-only">Tailor AI Consulting. </span>${LOGO}<span class="hero-slogan">I keep people in the people business.</span></h1>
       <p>Missed calls, late-night paperwork, invoices nobody chases. Tell me what slows your week down. The first hour is free, and jobs start at a few hundred dollars.</p>
-      <div class="hero-actions">
-        <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
-        <a class="quiet" href="pricing/">See what it costs</a>
-      </div>
     </div>
+    <a class="btn btn-yellow hero-cta" href="#contact" ${bookAsk}>${BOOK}</a>
+    <a class="quiet hero-under" href="pricing/">See what it costs</a>
   </section>
 
   <section class="week" id="week" aria-labelledby="week-h">

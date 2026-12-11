@@ -59,8 +59,16 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   read from them. The monthly plans are the "care tiers" model, one of three John was shown on 2026-12-10; ask
   him before changing the model. The exact price is still agreed in writing after the consultation, then an
   invoice or pay link from `tools/stripe.mjs`. No Buy button.
+- **The top of the home page is John's layout** (2026-12-11): the stacked logo with "I keep people in the people
+  business." small under it, inside a yellow outlined label with a row of stitching (it is the page's `h1`); the
+  "Missed calls" sentence centred under that; then the "Book a free consultation" button in the middle of the
+  screen, side to side and top to bottom, so a visitor arriving from a link finds it under the pointer
+  (`.hero-top` in `styles.css` is as tall as half the screen less the header and half the button; on a short laptop
+  screen the button lands a little below the middle). The old headline, "I find the work your business still does
+  by hand, and build AI to do it.", is no longer on the page; it lives on in the page description and the share
+  picture. The home page's top bar has no logo, because the label is the logo.
 - **The home page sells the pain first** (Jon's feedback, 2026-12-10): "Where the week goes" sits right under the
-  headline, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
+  top section, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
   `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
   invented and the section says so. Keep the words few.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
@@ -167,7 +175,7 @@ Each push adds an entry to `CHANGELOG.md`.
 - **The logo is the dart** (John, 2026-12-09, picked from five options): TAILOR in capitals with a tailor's dart
   standing where the A goes, a yellow dot at its point. **It is stacked** (John, 2026-12-11, picked from four
   Higgsfield sketches and then redrawn in the script): AI CONSULTING sits under the name in spaced capitals, and the
-  dart is the typeface's own A with its crossbar out and a broken fold line down the middle. Every page's top bar carries it (the link's spoken name
+  dart is the typeface's own A with its crossbar out and a broken fold line down the middle. Every page's top bar carries it, except the home page, whose top section shows it large (the link's spoken name
   is "Tailor AI Consulting, home"), and the browser tab and phone home screen use its first two letters.
 - Draw or change a logo in `research/logos/build.mjs` and run it with node; never edit its output by hand. Its
   output is the option files and `options.html` beside it (all five options are kept), plus the chosen logo for

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-11: A centred top section with the logo in a label
+
+John's layout for the top of the home page: the big headline is gone. In its place the stacked logo, with "I keep
+people in the people business." small under it, sits in a yellow outlined label; the "Missed calls" sentence is
+centred under it; and the "Book a free consultation" button sits in the middle of the screen, so a visitor arriving
+from a link finds it under the pointer. "See what it costs" moved under the button. The home page's top bar no longer
+repeats the logo. The entry animation now centres its line where the label appears and draws its horizon on the rule
+that closes the section. The old headline stays in the page description and the share picture.
+
 ## 2026-12-11: Intro paragraphs in the heading typeface
 
 John found the small paragraphs plain. The paragraph under each page's headline and the one beside each section

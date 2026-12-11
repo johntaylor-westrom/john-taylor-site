@@ -44,7 +44,8 @@
     history.pushState(null, '', up ? location.pathname + location.search : a.hash);
     // Keyboard focus goes where the page went, so the next Tab carries on from there. The button
     // that leads to the top hides once it is there, so its focus moves to the name in the header.
-    if (up) document.querySelector('.name').focus({ preventScroll: true });
+    // The home page's top bar has no logo (its hero carries it), so focus lands on the first link that shows.
+    if (up) Array.from(document.querySelectorAll('.site-head a')).find(function (a) { return getComputedStyle(a).visibility === 'visible' && a.offsetParent; }).focus({ preventScroll: true });
     else { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true }); }
   });
 

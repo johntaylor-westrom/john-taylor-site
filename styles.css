@@ -107,28 +107,45 @@ a { color: inherit; }
 }
 .quiet:hover { text-decoration-color: currentColor; }
 
-/* Hero */
+/* Hero (John's layout, 2026-12-11): the stacked logo and the catchphrase inside a label, the opening sentence under
+   it, then the main button in the middle of the screen, side to side and top to bottom (.hero-top is as tall as half
+   the screen less the header and half the button), so a visitor arriving from a link finds it under the pointer.
+   The section ends soon after, so the next one shows and the page reads as going on. */
 .hero {
-  /* Capped, so on a tall screen the next section shows under it and the page reads as going on. */
-  min-height: min(calc(100svh - 80px), 760px);
-  display: grid; grid-template-rows: 1fr auto;
-  padding: clamp(40px, 8vh, 96px) var(--m) clamp(36px, 7vh, 72px);
+  --head-h: 84px; --cta-h: 56px; --gap: clamp(16px, 3vh, 34px);
+  display: grid; justify-items: center; text-align: center;
+  padding: 0 var(--m) clamp(36px, 7vh, 80px);
 }
+.hero-top {
+  min-height: calc(50svh - var(--head-h) - var(--cta-h) / 2);
+  display: grid; align-content: end; justify-items: center; gap: var(--gap);
+  padding: clamp(10px, 2.4vh, 28px) 0 var(--gap);
+}
+/* The label: a yellow line with a row of stitching inside it. */
 .hero h1 {
-  align-self: end;
-  font: 400 clamp(2.6rem, 1.15rem + 5.7vw, 7.25rem)/1.02 var(--serif);
-  font-optical-sizing: auto;
-  letter-spacing: -.028em;
-  max-width: 15.5em;
-  text-wrap: balance;
+  position: relative;
+  display: grid; justify-items: center; gap: clamp(10px, 1.8vh, 18px);
+  padding: clamp(22px, 4vh, 44px) clamp(18px, 4.4vw, 64px) clamp(18px, 3.2vh, 34px);
+  border: 1px solid var(--yellow); border-radius: 4px;
+  font: 400 1rem/1.2 var(--serif);
 }
-.hero-foot {
-  margin-top: clamp(40px, 7vh, 80px);
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start;
+.hero h1::before {
+  content: ''; position: absolute; inset: 6px; pointer-events: none;
+  border: 1px dashed rgb(238 221 142 / .5); border-radius: 2px;
 }
-.hero-actions { display: flex; align-items: center; gap: 28px; }
+.hero h1 .logo { display: block; width: clamp(210px, min(60vw, 46vh), 600px); height: auto; }
+.hero-slogan { text-wrap: balance; font-size: clamp(.9375rem, .78rem + .75vw, 1.4375rem); font-optical-sizing: auto; letter-spacing: -.005em; color: var(--fg-body); }
+.hero .hero-top p { max-width: 36em; text-wrap: balance; }
+.hero-cta { min-height: var(--cta-h); padding: 0 34px; font-size: 1.0625rem; }
+.hero-under { margin-top: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The label is the logo, so the home page's top bar goes without its own (it keeps the space, so the menu stays put). */
+body:has(.hero) .site-head .name { visibility: hidden; }
+/* Below 900 the logo sits above the menu and nobody arrives with a pointer: the label simply leads the page. */
+@media (max-width: 900px) {
+  body:has(.hero) .site-head .name { display: none; }
+  .hero-top { min-height: 0; padding-top: clamp(24px, 5vh, 48px); }
+}
 
 /* Section heading shared by the stacked sections */
 .h2 {
@@ -324,16 +341,13 @@ a { color: inherit; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 64px; }
 }
 @media (max-width: 760px) {
-  .hero-foot { grid-template-columns: 1fr; }
-  .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
-  .hero-actions .quiet { justify-content: center; }
+  .hero-cta { justify-self: stretch; }
   .price { grid-template-columns: 1fr; }
   .price-text .btn { width: 100%; }
   .contact-foot, .contact-foot:has(> .btn) { grid-template-columns: 1fr; }
   .contact-foot > .btn { justify-self: stretch; }
 }
 @media (max-width: 640px) {
-  .hero { min-height: auto; padding-top: 56px; }
   .steps { grid-template-columns: 1fr; row-gap: 48px; }
   .step { display: grid; grid-template-columns: 4.25rem 1fr; column-gap: 16px; }
   .step-n { font-size: 5rem; padding: 0; grid-row: span 2; }
@@ -534,18 +548,18 @@ main { flex: 1 0 auto; }
 .intro-leaving { pointer-events: none; }
 .intro-skipped { transition: opacity .4s var(--ease); }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Set exactly like the hero headline, and placed on it, so one hands over to the other. */
+/* Centred where the hero's label will be, its foot on the label's foot, so one hands over to the other.
+   Sized by the screen's height as well as its width: the label sits in the top third. */
 .intro-line {
-  position: absolute; left: var(--m); right: var(--m);
-  font: 400 clamp(2.6rem, 1.15rem + 5.7vw, 7.25rem)/1.02 var(--serif);
-  font-optical-sizing: auto; letter-spacing: -.028em;
-  max-width: 15.5em; text-wrap: balance;
+  position: absolute; left: var(--m); right: var(--m); text-align: center;
+  font: 400 clamp(2.25rem, min(1rem + 5vw, 9.5vh), 6.5rem)/1.04 var(--serif);
+  font-optical-sizing: auto; letter-spacing: -.028em; text-wrap: balance;
 }
 .intro-line .w { display: inline-block; clip-path: inset(-.3em -.25em -.3em -.25em); }
 .intro-line .w > span { display: inline-block; transform: translate3d(0, 1.5em, 0); }
-/* The horizon, drawn on the hero's own rule. */
+/* The horizon, drawn on the rule that closes the hero (the next section's top border, edge to edge). */
 .intro-rule {
-  position: absolute; left: var(--m); right: var(--m); height: 1px;
+  position: absolute; left: 0; right: 0; height: 1px;
   background: var(--paper); opacity: .7; transform-origin: 0 50%; transform: scaleX(0);
 }
 .intro-skip {
@@ -916,7 +930,7 @@ html:not(.js) [data-open].btn { display: none; }
 /* Intro paragraphs (2026-12-11, John picked it from three mock-ups): the paragraph under a page's headline and the
    one beside each section heading are set in the heading typeface, larger and in full colour, so they read as part
    of the headline and not as fine print. The short detail lines stay in the sans, in --fg-body. */
-.hero-foot p, .week-head p, .pricing-head p, .svc-intro p, .page h1 + p, .page .lede {
+.hero-top p, .week-head p, .pricing-head p, .svc-intro p, .page h1 + p, .page .lede {
   font: 400 clamp(1.375rem, 1.1rem + .9vw, 1.75rem)/1.3 var(--serif); font-optical-sizing: auto; letter-spacing: -.01em;
   color: var(--fg); max-width: 27em; text-wrap: pretty;
 }
