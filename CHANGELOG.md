@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11: Section intros line up with their headings
+
+The short paragraph beside "Where the week goes", "What it costs" and "Monthly plans" sat level with the bottom of
+the heading and read as off-centre. It now sits level with the heading's middle.
+
 ## 2026-12-11: The stacked logo
 
 John picked the stacked sketch from four Higgsfield takes on the logo. Redrawn in `research/logos/build.mjs`:

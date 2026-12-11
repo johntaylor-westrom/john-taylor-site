@@ -748,7 +748,8 @@ html:not(.js) [data-open].btn { display: none; }
    the same object on lit paper with the one yellow. Every size inside a picture is in em, and the em follows
    the picture's own width, so a picture scales as one piece. */
 .week { padding: var(--section) var(--m); border-top: 1px solid var(--line); }
-.week-head, .pricing-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: end; }
+/* The paragraph sits level with the middle of the heading beside it (John, 2026-12-11: at the bottom it read as off-centre). */
+.week-head, .pricing-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: center; }
 .week-head p, .pricing-head p { color: var(--fg-2); max-width: 52ch; text-wrap: pretty; }
 .week-rows { margin-top: var(--gap-head); }
 .week .statement { margin-top: 0; }
