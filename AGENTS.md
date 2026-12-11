@@ -96,6 +96,10 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   Their wording is John's; do not rewrite it without asking.
 - Design (John picked it from three options): one bottle-green field, cream type, one pale yellow used for
   the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
+  The paragraph under a page's headline and the one beside each section heading are also Newsreader, larger and
+  in full cream (John, 2026-12-11, picked from three mock-ups; he also looked at three other body typefaces and
+  kept Hanken Grotesk). The short detail lines stay Hanken Grotesk in `--fg-body`; labels and captions use the
+  dimmer `--fg-2`.
   Motion is one small vocabulary used on every page, nothing else: the services section pins and slides
   sideways on the home page; big headings rise once; row rules draw in from the left; the yellow band
   opens from the margins; big numerals and prices drift slightly; the pinned services strip fades out at both

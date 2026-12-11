@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11: Intro paragraphs in the heading typeface
+
+John found the small paragraphs plain. The paragraph under each page's headline and the one beside each section
+heading ("Where the week goes", "What it costs", "Monthly plans", the services intro) are now set in Newsreader,
+larger and in full cream, so they read as part of the headline. The short detail lines keep Hanken Grotesk and are
+a little brighter (`--fg-body`). Picked from three mock-ups; three other body typefaces were tried and dropped.
+
 ## 2026-12-11: Section intros line up with their headings
 
 The short paragraph beside "Where the week goes", "What it costs" and "Monthly plans" sat level with the bottom of

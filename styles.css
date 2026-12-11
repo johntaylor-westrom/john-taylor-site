@@ -7,6 +7,7 @@
   --green-deep: #0B3A2D;
   --paper: #F6EEDB;
   --paper-2: rgb(246 238 219 / .78);
+  --paper-body: rgb(246 238 219 / .9);
   --rule: rgb(246 238 219 / .22);
   --yellow: #EEDD8E;
   --ink-2: rgb(15 74 58 / .8);
@@ -25,6 +26,7 @@
 
   --fg: var(--paper);
   --fg-2: var(--paper-2);
+  --fg-body: var(--paper-body); /* running text: brighter than the labels and captions that use --fg-2 */
   --line: var(--rule);
   --focus: var(--yellow);
 
@@ -126,7 +128,6 @@ a { color: inherit; }
   border-top: 1px solid var(--line);
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start;
 }
-.hero-foot p { max-width: 46ch; font-size: clamp(1.125rem, 1rem + .4vw, 1.25rem); color: var(--fg-2); text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: 28px; }
 
 /* Section heading shared by the stacked sections */
@@ -140,7 +141,7 @@ a { color: inherit; }
 /* Services: a plain stacked list by default (phones, reduced motion, no JS) */
 .svc { padding: var(--section) var(--m) calc(var(--section) * .6); }
 .svc-intro { max-width: 40rem; padding-bottom: clamp(40px, 6vw, 72px); }
-.svc-intro p { margin-top: 24px; color: var(--fg-2); max-width: 40ch; text-wrap: pretty; }
+.svc-intro p { margin-top: 24px; }
 .svc-panel {
   border-top: 1px solid var(--line);
   padding: clamp(36px, 6vw, 64px) 0 clamp(48px, 8vw, 88px);
@@ -152,7 +153,7 @@ a { color: inherit; }
   letter-spacing: -.035em;
 }
 .svc-body { display: grid; gap: 36px; margin-top: clamp(28px, 5vw, 48px); }
-.svc-text { color: var(--fg-2); max-width: 34ch; text-wrap: pretty; }
+.svc-text { color: var(--fg-body); max-width: 34ch; text-wrap: pretty; }
 @container (min-width: 620px) {
   .svc-body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
 }
@@ -257,7 +258,7 @@ a { color: inherit; }
   border-top: 1px solid var(--fg); padding-top: 22px;
   font: 400 clamp(1.5rem, 1.15rem + .8vw, 1.875rem)/1.15 var(--serif); letter-spacing: -.01em;
 }
-.step p { margin-top: 12px; color: var(--fg-2); max-width: 30ch; text-wrap: pretty; }
+.step p { margin-top: 12px; color: var(--fg-body); max-width: 30ch; text-wrap: pretty; }
 .terms {
   margin-top: clamp(80px, 11vw, 160px);
   font: 400 clamp(1.75rem, 1.1rem + 2.1vw, 3.25rem)/1.15 var(--serif);
@@ -267,7 +268,7 @@ a { color: inherit; }
 
 /* Pricing: the one page on the second field */
 .pricing {
-  --fg: var(--green); --fg-2: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
+  --fg: var(--green); --fg-2: var(--ink-2); --fg-body: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
   background: var(--yellow); color: var(--fg);
   padding: var(--section) var(--m) calc(var(--section) * .7);
 }
@@ -301,7 +302,7 @@ a { color: inherit; }
   transition: text-decoration-thickness .18s var(--ease);
 }
 .mail:hover { text-decoration-thickness: 2px; }
-.contact-meta { color: var(--fg-2); display: grid; gap: 4px; padding-top: 10px; }
+.contact-meta { color: var(--fg-body); display: grid; gap: 4px; padding-top: 10px; }
 /* A button in this row keeps its own width and its note sits beside it. */
 .contact-foot > .btn { justify-self: start; }
 .contact-foot:has(> .btn) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
@@ -358,14 +359,14 @@ a { color: inherit; }
   transition: rotate .3s var(--ease);
 }
 .faq details[open] summary::after { rotate: 45deg; }
-.faq details p { color: var(--fg-2); max-width: 58ch; padding: 0 0 28px; text-wrap: pretty; }
+.faq details p { color: var(--fg-body); max-width: 58ch; padding: 0 0 28px; text-wrap: pretty; }
 @media (max-width: 900px) { .faq { grid-template-columns: 1fr; } }
 .svc-intro .note { font-size: .9375rem; margin-top: 14px; }
 
 /* Inner pages: policies, pay, thank you, private notes */
 .page { padding: clamp(56px, 9vw, 128px) var(--m) clamp(40px, 6vw, 80px); }
 .page h1 { font: 400 clamp(2.6rem, 1.4rem + 4.4vw, 5.5rem)/1.02 var(--serif); font-optical-sizing: auto; letter-spacing: -.026em; max-width: 14em; text-wrap: balance; }
-.page h1 + p, .page .lede { margin-top: 24px; color: var(--fg-2); max-width: 52ch; }
+.page h1 + p, .page .lede { margin-top: 24px; }
 .page a:not(.btn), .prose a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .band { padding: clamp(40px, 6vw, 80px) var(--m) var(--section); border-top: 1px solid var(--line); }
 .prose h2 { font: 400 clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.015em; margin: 56px 0 14px; scroll-margin-top: 24px; }
@@ -420,11 +421,11 @@ a { color: inherit; }
 .about h1 { max-width: 12em; }
 .about-body { margin-top: clamp(48px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); }
 .about-lede { font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem)/1.22 var(--serif); letter-spacing: -.012em; max-width: 20em; text-wrap: pretty; }
-.about-text > p:not(.about-lede) { color: var(--fg-2); max-width: 60ch; font-size: 1.125rem; text-wrap: pretty; }
+.about-text > p:not(.about-lede) { color: var(--fg-body); max-width: 60ch; font-size: 1.125rem; text-wrap: pretty; }
 .about-text > p + p { margin-top: 18px; }
 .about-text > .about-lede + p { margin-top: clamp(24px, 4vh, 40px); }
 .about-text > p:last-child { color: var(--fg); }
-.values { --fg: var(--green); --fg-2: var(--ink-2); --line: var(--rule-ink); --focus: var(--green); background: var(--yellow); color: var(--fg); padding: var(--section) var(--m); }
+.values { --fg: var(--green); --fg-2: var(--ink-2); --fg-body: var(--ink-2); --line: var(--rule-ink); --focus: var(--green); background: var(--yellow); color: var(--fg); padding: var(--section) var(--m); }
 .values dl { margin: clamp(40px, 6vw, 80px) 0 0; border-bottom: 1px solid var(--line); }
 .values dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(32px, 6vw, 96px); align-items: baseline; padding: clamp(22px, 3vw, 36px) 0; border-top: 1px solid var(--line); }
 .values dt { font: 400 clamp(2.75rem, 1.4rem + 5vw, 6rem)/.95 var(--serif); font-optical-sizing: auto; letter-spacing: -.03em; }
@@ -675,7 +676,7 @@ html:not(.js) [data-open].btn { display: none; }
 
 /* The AI setup details: a paper sheet over the green field. Opened by buttons marked data-open (site.js). */
 .sheet {
-  --fg: var(--green); --fg-2: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
+  --fg: var(--green); --fg-2: var(--ink-2); --fg-body: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
   width: min(820px, calc(100vw - 2 * var(--m))); max-height: min(90dvh, 940px);
   margin: auto; padding: 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--fg);
   overflow: auto; overscroll-behavior: contain;
@@ -750,7 +751,6 @@ html:not(.js) [data-open].btn { display: none; }
 .week { padding: var(--section) var(--m); border-top: 1px solid var(--line); }
 /* The paragraph sits level with the middle of the heading beside it (John, 2026-12-11: at the bottom it read as off-centre). */
 .week-head, .pricing-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: center; }
-.week-head p, .pricing-head p { color: var(--fg-2); max-width: 52ch; text-wrap: pretty; }
 .week-rows { margin-top: var(--gap-head); }
 .week .statement { margin-top: 0; }
 .pain {
@@ -759,7 +759,7 @@ html:not(.js) [data-open].btn { display: none; }
   padding: clamp(28px, 5vh, 56px) 0; border-top: 1px solid var(--line);
 }
 .pain h3 { font: 400 clamp(1.75rem, 1.15rem + 1.7vw, 2.875rem)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; max-width: 13em; text-wrap: balance; }
-.pain-text p { margin-top: 16px; color: var(--fg-2); max-width: 36ch; text-wrap: pretty; }
+.pain-text p { margin-top: 16px; color: var(--fg-body); max-width: 36ch; text-wrap: pretty; }
 .pic { margin: 0; min-width: 0; }
 .pic figcaption { font-size: .9375rem; color: var(--fg-2); padding-bottom: 10px; }
 .pic-then figcaption { color: var(--yellow); }
@@ -850,12 +850,12 @@ html:not(.js) [data-open].btn { display: none; }
 .who-body { margin-top: var(--gap-head); padding-top: 28px; border-top: 1px solid var(--line); }
 .who-body.has-photo { display: grid; grid-template-columns: var(--split); gap: 32px var(--split-gap); align-items: start; }
 .who-photo { max-width: 420px; }
-.who-text > p:not(.about-lede) { margin-top: 20px; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
+.who-text > p:not(.about-lede) { margin-top: 20px; color: var(--fg-body); max-width: 56ch; text-wrap: pretty; }
 .who-text .about-lede { max-width: 24em; }
 .vows { margin: clamp(28px, 4vh, 44px) 0 20px; border-bottom: 1px solid var(--line); max-width: 46rem; }
 .vows div { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line); }
 .vows dt { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.01em; }
-.vows dd { margin: 0; color: var(--fg-2); text-wrap: pretty; }
+.vows dd { margin: 0; color: var(--fg-body); text-wrap: pretty; }
 .who + .faq { border-top: 1px solid var(--line); }
 
 @media (max-width: 1100px) {
@@ -880,7 +880,6 @@ html:not(.js) [data-open].btn { display: none; }
 .costs .figure { border-top: 1px solid var(--fg); padding-top: clamp(20px, 3vh, 32px); font-size: clamp(2.5rem, min(.6rem + 4.1vw, 10vh), 4.5rem); }
 .costs .figure span { max-width: 18ch; white-space: normal; text-wrap: balance; }
 .costs-foot { margin-top: clamp(32px, 5vh, 56px); display: flex; flex-wrap: wrap; gap: 12px; }
-.page .lede { font-size: 1.25rem; line-height: 1.5; max-width: 56ch; text-wrap: pretty; }
 .sway { margin: 24px 0 0; border-bottom: 1px solid var(--line); max-width: 40rem; }
 .sway div { display: grid; grid-template-columns: 8.5em 1fr; gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
 .sway dt { font: 400 1.375rem/1.2 var(--serif); letter-spacing: -.01em; }
@@ -896,7 +895,7 @@ html:not(.js) [data-open].btn { display: none; }
 .tier-price { margin-top: clamp(16px, 3vh, 28px); font: 400 clamp(3.25rem, min(1rem + 4.4vw, 13vh), 6rem)/.95 var(--serif); font-optical-sizing: auto; letter-spacing: -.035em; font-variant-numeric: lining-nums; color: var(--yellow); }
 /* "a month" stays on the price's own line in all three columns, so the lists under them start level. */
 .tier-price span { white-space: nowrap; margin-left: .5rem; font: 400 1.125rem/1.3 var(--sans); letter-spacing: 0; color: var(--fg-2); }
-.tier-who { margin-top: 16px; color: var(--fg-2); max-width: 30ch; text-wrap: pretty; min-height: 3.2em; }
+.tier-who { margin-top: 16px; color: var(--fg-body); max-width: 30ch; text-wrap: pretty; min-height: 3.2em; }
 .tier ul { margin: 20px 0 28px; border-bottom: 1px solid var(--line); }
 .tier li { padding: 12px 0; border-top: 1px solid var(--line); text-wrap: pretty; }
 .tier .btn { margin-top: auto; align-self: flex-start; }
@@ -913,3 +912,11 @@ html:not(.js) [data-open].btn { display: none; }
 .msg-field label span { display: block; font-size: .8125rem; color: var(--fg-2); }
 /* The pinned services strip fades out at both edges, so a panel sliding in reads as on its way, not cut off. */
 .pin .svc-stage { -webkit-mask-image: linear-gradient(to right, transparent, #000 3vw, #000 calc(100% - 12vw), transparent); mask-image: linear-gradient(to right, transparent, #000 3vw, #000 calc(100% - 12vw), transparent); }
+
+/* Intro paragraphs (2026-12-11, John picked it from three mock-ups): the paragraph under a page's headline and the
+   one beside each section heading are set in the heading typeface, larger and in full colour, so they read as part
+   of the headline and not as fine print. The short detail lines stay in the sans, in --fg-body. */
+.hero-foot p, .week-head p, .pricing-head p, .svc-intro p, .page h1 + p, .page .lede {
+  font: 400 clamp(1.375rem, 1.1rem + .9vw, 1.75rem)/1.3 var(--serif); font-optical-sizing: auto; letter-spacing: -.01em;
+  color: var(--fg); max-width: 27em; text-wrap: pretty;
+}
