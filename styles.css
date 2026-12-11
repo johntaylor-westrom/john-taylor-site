@@ -288,7 +288,7 @@ body:has(.hero) .site-head .name { visibility: hidden; }
 /* Pricing: the one page on the second field */
 .pricing {
   --fg: var(--green); --fg-2: var(--ink-2); --fg-body: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
-  background: var(--yellow); color: var(--fg);
+  background: var(--sage); color: var(--fg);
   padding: var(--section) var(--m) calc(var(--section) * .7);
 }
 .prices { margin-top: clamp(48px, 7vw, 96px); border-bottom: 1px solid var(--line); }

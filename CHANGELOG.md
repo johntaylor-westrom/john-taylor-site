@@ -11,7 +11,7 @@ John asked for more ways for a visitor to see how AI helps, and for the page not
   only a handful of calls are taken each week.
 - The services strip has a third panel, Marketing (websites, product shots, videos, ads). Custom jobs now lists
   dashboards, route planners, quotes and invoices, and automations.
-- "How it works" sits on a lighter green.
+- "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.
 
 ## 2026-12-11: A centred top section with the logo in a label
 

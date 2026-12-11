@@ -109,7 +109,7 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Keep Terms of Service, Privacy Policy and Refund & Cancellation Policy (on `policies/`, linked in every footer).
   Their wording is John's; do not rewrite it without asking.
 - Design (John picked it from three options): a bottle-green field, cream type, one pale yellow used for
-  the pricing band and the main buttons. Not all one green (John, 2026-12-11): "The week I can give back" is a pale green
+  the pricing band and the main buttons. The pricing band is pale green too, no longer yellow (John, 2026-12-11; About's values band is still yellow). Not all one green (John, 2026-12-11): "The week I can give back" is a pale green
   band with dark type (`--sage`) and "How it works" sits on a lighter green (`--green-mid`). Newsreader (headings, prices) and Hanken Grotesk (body).
   The paragraph under a page's headline and the one beside each section heading are also Newsreader, larger and
   in full cream (John, 2026-12-11, picked from three mock-ups; he also looked at three other body typefaces and
