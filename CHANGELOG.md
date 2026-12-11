@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11: Search indexing
+
+- The tailoraiconsulting.pages.dev copy answers with `X-Robots-Tag: noindex` (`_headers`), so search engines index
+  only tailoraiconsulting.com. robots.txt, sitemap.xml and canonical tags were already in place.
+
 ## 2026-12-10: Fixes from a review of the live site
 
 - The menu button says "Free consult" at every width and starts the message; the header no longer scrolls sideways

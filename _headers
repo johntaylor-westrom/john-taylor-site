@@ -3,3 +3,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /card/*.vcf
   Content-Type: text/vcard; charset=utf-8
+# Keep the pages.dev copy out of search results so only tailoraiconsulting.com is indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
