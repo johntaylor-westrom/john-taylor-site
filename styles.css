@@ -10,6 +10,8 @@
   --paper-body: rgb(246 238 219 / .9);
   --rule: rgb(246 238 219 / .22);
   --yellow: #EEDD8E;
+  --green-mid: #1B6651; /* a lighter green field, for How it works */
+  --sage: #DCE9D3;      /* the pale green band, for More of the week */
   --ink-2: rgb(15 74 58 / .8);
   --rule-ink: rgb(15 74 58 / .28);
 
@@ -35,7 +37,7 @@
   --panel: 62vw;
   --stage-top: 18vh;
   --end: 4vw;
-  --travel: calc(var(--intro) + 2 * var(--panel) + var(--end) - 100vw);
+  --travel: calc(var(--intro) + 3 * var(--panel) + var(--end) - 100vw);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -202,7 +204,7 @@ body:has(.hero) .site-head .name { visibility: hidden; }
 
 /* Custom jobs: the common kinds, one per ruled row */
 .ex-jobs { margin: 0; max-width: 30rem; }
-.ex-jobs div { display: grid; grid-template-columns: 7.2em 1fr; align-items: baseline; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.ex-jobs div { display: grid; grid-template-columns: 11.5rem 1fr; align-items: baseline; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .ex-jobs div:last-child { border-bottom: 1px solid var(--line); }
 .ex-jobs dt { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.01em; }
 .ex-jobs dd { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--fg-2); }
@@ -260,7 +262,7 @@ body:has(.hero) .site-head .name { visibility: hidden; }
 @keyframes svc-fill { from { scale: 0 1; } to { scale: 1 1; } }
 
 /* How a job goes */
-.how { padding: var(--section) var(--m); border-top: 1px solid var(--line); }
+.how { padding: var(--section) var(--m); background: var(--green-mid); }
 .steps {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px);
   margin-top: clamp(56px, 8vw, 112px);
@@ -930,7 +932,30 @@ html:not(.js) [data-open].btn { display: none; }
 /* Intro paragraphs (2026-12-11, John picked it from three mock-ups): the paragraph under a page's headline and the
    one beside each section heading are set in the heading typeface, larger and in full colour, so they read as part
    of the headline and not as fine print. The short detail lines stay in the sans, in --fg-body. */
-.hero-top p, .week-head p, .pricing-head p, .svc-intro p, .page h1 + p, .page .lede {
+.hero-top p, .week-head p, .more-head p, .pricing-head p, .svc-intro p, .page h1 + p, .page .lede {
   font: 400 clamp(1.375rem, 1.1rem + .9vw, 1.75rem)/1.3 var(--serif); font-optical-sizing: auto; letter-spacing: -.01em;
   color: var(--fg); max-width: 27em; text-wrap: pretty;
 }
+
+/* ---- Lighter greens (John, 2026-12-11: not all one green). How it works sits on a mid green; "More of the
+   week" is a pale green band with dark type, the same way the pricing band is yellow. */
+.more {
+  --fg: var(--green); --fg-2: var(--ink-2); --fg-body: var(--ink-2); --line: var(--rule-ink); --focus: var(--green);
+  background: var(--sage); color: var(--fg);
+  padding: var(--section) var(--m);
+}
+.more-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: center; }
+.more-list { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--split-gap); border-bottom: 1px solid var(--line); }
+.more-list li { padding: clamp(20px, 3vh, 32px) 0; border-top: 1px solid var(--line); }
+.more-list h3 { font: 400 clamp(1.5rem, 1.15rem + .8vw, 1.875rem)/1.15 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.more-list p { margin-top: 10px; color: var(--fg-body); max-width: 44ch; text-wrap: pretty; }
+.more-list b { font-weight: 600; color: var(--fg); }
+@media (max-width: 900px) { .more-head, .more-list { grid-template-columns: 1fr; } }
+/* A day's driving that crosses itself, and the crew chat nobody answers. */
+.zig { position: relative; width: 19em; }
+.zig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.zig path { stroke: var(--paper-2); stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 5 4; }
+.zig circle { fill: var(--green); stroke: var(--paper); stroke-width: 1.5; }
+.zig b { position: absolute; right: 0; top: 42%; padding: .25em .7em; rotate: -6deg; border: 2px solid var(--paper); border-radius: .3em; background: var(--green); font: 600 1.25em/1.2 var(--sans); }
+.ph:not(.lit) .ph-who { border-bottom-color: var(--rule); }
+.ph:not(.lit) .bub.in { box-shadow: inset 0 0 0 1px var(--paper-2); }

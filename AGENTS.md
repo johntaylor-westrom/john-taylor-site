@@ -71,6 +71,12 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   top section, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
   `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
   invented and the section says so. Keep the words few.
+- **Name the things I build** (John, 2026-12-11: visitors need more ways to see how AI helps). Six pictured pains,
+  then "More of the week I can give back": eight more pains in words only (`more` in `tools/build-pages.mjs`), each
+  naming what gets built. The services strip has three panels: AI setup, Custom jobs (dashboards, route planners,
+  quotes and invoices, automations) and Marketing (websites, product shots, brand and promo videos, ads). A fourth
+  panel means changing the `3 *` in `--travel` in `styles.css`. The Terms still list the services without
+  marketing; their wording is John's, so ask him before adding it.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
 - Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the
@@ -102,8 +108,9 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   services strip are invented and the page says so. Do not add client names, Westrom tools or screenshots.
 - Keep Terms of Service, Privacy Policy and Refund & Cancellation Policy (on `policies/`, linked in every footer).
   Their wording is John's; do not rewrite it without asking.
-- Design (John picked it from three options): one bottle-green field, cream type, one pale yellow used for
-  the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
+- Design (John picked it from three options): a bottle-green field, cream type, one pale yellow used for
+  the pricing band and the main buttons. Not all one green (John, 2026-12-11): "More of the week" is a pale green
+  band with dark type (`--sage`) and "How it works" sits on a lighter green (`--green-mid`). Newsreader (headings, prices) and Hanken Grotesk (body).
   The paragraph under a page's headline and the one beside each section heading are also Newsreader, larger and
   in full cream (John, 2026-12-11, picked from three mock-ups; he also looked at three other body typefaces and
   kept Hanken Grotesk). The short detail lines stay Hanken Grotesk in `--fg-body`; labels and captions use the
