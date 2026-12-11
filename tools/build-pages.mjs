@@ -1,6 +1,14 @@
 // Builds every public page from one shared header and footer, so they never drift apart.
 // Run: node tools/build-pages.mjs
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// A file's address with a short fingerprint of its contents on the end (styles.css?v=1a2b3c4d). The live
+// site lets browsers keep the stylesheet, scripts and pictures for four hours but never the pages, so
+// without this a returning visitor gets a new page with the old stylesheet (2026-12-11: the photo drew
+// over the words). A changed file gets a new address, so page and file always arrive as a pair.
+// This only works if the pages are rebuilt after any such file changes.
+const ver = (file) => `${file}?v=${createHash('sha1').update(readFileSync(new URL('../' + file, import.meta.url))).digest('hex').slice(0, 8)}`;
 const root = new URL('../', import.meta.url);
 const SITE = 'https://tailoraiconsulting.com';
 // The logo in the top bar, drawn by research/logos/build.mjs (change it there, never here).
@@ -19,8 +27,8 @@ const PHOTO = process.env.PHOTO || (existsSync(new URL('../' + PHOTO_PATH, impor
 // the photo is multiplied onto it (styles.css), which warms the studio backdrop to the site's paper.
 const PHOTO_SMALL = PHOTO === PHOTO_PATH && existsSync(new URL('../img/john-560.webp', import.meta.url)) && existsSync(new URL('../img/john-960.webp', import.meta.url));
 const photo = (up, cls, alt, sizes, lazy) => `<picture class="${cls}">${PHOTO_SMALL ? `
-        <source type="image/webp" srcset="${up}img/john-560.webp 560w, ${up}img/john-960.webp 960w" sizes="${sizes}">` : ''}
-        <img src="${up}${PHOTO}" alt="${alt}" width="640" height="800"${lazy ? ' loading="lazy"' : ''}>
+        <source type="image/webp" srcset="${up}${ver('img/john-560.webp')} 560w, ${up}${ver('img/john-960.webp')} 960w" sizes="${sizes}">` : ''}
+        <img src="${up}${PHOTO === PHOTO_PATH ? ver(PHOTO) : PHOTO}" alt="${alt}" width="640" height="800"${lazy ? ' loading="lazy"' : ''}>
       </picture>`;
 // The prices (John, 2026-12-10, from Jon Westrom's feedback: a free first hour, a one-time AI setup priced by how
 // simple or complex it is, then monthly plans for recurring work, so nobody fears a large upfront fee). Whole
@@ -134,7 +142,7 @@ ${robots ? '' : `
 ${fonts(up)}
 <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
 ${motionScript}${head}
-<link rel="stylesheet" href="${up}styles.css">
+<link rel="stylesheet" href="${up}${ver('styles.css')}">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -163,8 +171,8 @@ ${main}</main>
   <p>&copy; 2026 Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 </footer>
 <a class="to-top" href="#top">Back to top</a>
-<script src="${up}vendor/lenis.min.js"></script>
-<script src="${up}site.js"></script>${tail}
+<script src="${up}${ver('vendor/lenis.min.js')}"></script>
+<script src="${up}${ver('site.js')}"></script>${tail}
 </body>
 </html>
 `;
@@ -201,7 +209,7 @@ const introScript = `<script>
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     scrollTo(0, 0);
     document.documentElement.classList.add('intro-on');
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'intro.js'; document.head.appendChild(s);
+    var s = document.createElement('script'); s.type = 'module'; s.src = '${ver('intro.js')}'; document.head.appendChild(s);
   })();
 </script>`;
 // ---- The AI setup details: a sheet that opens over the home page (site.js, buttons marked data-open).
@@ -327,7 +335,7 @@ const refundPromise = (up) => `<div class="promise">
 
 write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small business AI, Dallas\u2013Fort Worth', current: '', head: '\n' + pinScript + '\n' + introScript + '\n' + schema,
   desc: `I find the work your business still does by hand, and build AI to do it. First hour free. AI setup from ${usd(PRICES.setup[0])}, monthly plans from ${usd(planLow)}. Dallas–Fort Worth.`,
-  tail: '\n<script src="home.js"></script>',
+  tail: `\n<script src="${ver('home.js')}"></script>`,
   main: `  <section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
     <div class="hero-foot">

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11: Returning visitors got the old stylesheet
+
+After the push above, the home page drew John's photo over the words for anyone who had visited in the last four
+hours: the live site lets browsers keep `styles.css` that long, so the new page arrived with the old stylesheet.
+Every page now links the stylesheet, scripts and photo by an address that changes when the file does
+(`styles.css?v=...`), so a page and its files always arrive together.
+
 ## 2026-12-11: Fuller pages and quick fixes
 
 From the five-reviewer critique (steps 1 and 2 of the list John approved).

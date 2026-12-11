@@ -21,6 +21,13 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Do not edit the `.html` files by hand. They are written by two small scripts so the header and footer match:
   - `node tools/build-pages.mjs` writes `index.html`, `pricing/`, `about/`, `policies/`, `pay/`, `thanks/` and `realestate/`.
   - `node tools/build-intake.mjs` writes `intake/`.
+- Every page links the stylesheet, the scripts and John's photo by an address with a fingerprint on the end
+  (`styles.css?v=737c517d`, `ver()` in `tools/build-pages.mjs`). The live site lets browsers keep those files for
+  four hours but never the pages, so without it a returning visitor gets a new page with the old stylesheet
+  (2026-12-11: the photo drew over the words on John's screen). **After changing `styles.css`, `site.js`, `home.js`,
+  `intro.js` or a photo, run `node tools/build-pages.mjs` and commit the pages too**, or visitors keep the old file.
+- **After a push, look at the live page in a real browser** (John, 2026-12-11), without a made-up `?v=` on the
+  address: a check that skips the browser's kept copies does not see what a returning visitor sees.
 - `styles.css` is the one stylesheet. `site.js` runs on every page: the gliding scroll
   (`vendor/lenis.min.js`, kept in the repo, no outside script), menu jumps, the "Back to top" button and the rising headings.
   `home.js` runs the home page only: the sideways services strip.
