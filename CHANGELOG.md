@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11: John's photo
+
+- `img/john.jpg` (1280 by 1600) now shows on About and in the home page's "You deal with me" section; the
+  dashed placeholder is gone. It is a headshot made with Higgsfield (Seedream 5.5) from one of John's wedding
+  photos: boutonniere removed, plain backdrop, colored from a second photo. John picked it from four versions.
+
 ## 2026-12-10: Fixes from a review of the live site
 
 - The menu button says "Free consult" at every width and starts the message; the header no longer scrolls sideways

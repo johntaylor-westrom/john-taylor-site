@@ -69,8 +69,9 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   above the menu.
 - John's phone number is not on the site yet: `PHONE` at the top of `tools/build-pages.mjs` is empty, and filling it
   in shows it (contact line, About, the business details search engines read).
-- John's photo: put it at `img/john.jpg` (taller than wide, 4 by 5) and rebuild; it then shows on About and in the
-  home page's "You deal with me" section. Until it exists About shows a dashed box marked "Photo of John goes here"
+- John's photo is `img/john.jpg` (taller than wide, 4 by 5, 1280 by 1600; added 2026-12-11, a Higgsfield headshot
+  made from a wedding photo). It shows on About and in the home page's "You deal with me" section. To change it,
+  replace the file and rebuild; without the file About shows a dashed box marked "Photo of John goes here"
   (`PHOTO_PATH` in `tools/build-pages.mjs`). `PHOTO=/some/file.jpg node tools/build-pages.mjs` previews another one.
 - The entry animation runs at 1.5 times its written speed (`SPEED` in `intro.js`); John likes it but it ran long.
   Keep the line "I keep people in the people business." (John, 2026-12-08).
