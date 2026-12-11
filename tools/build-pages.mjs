@@ -250,7 +250,7 @@ ${setupSteps.map(([h, t], i) => `        <li><span aria-hidden="true">${i + 1}</
 // What search engines read about the business (schema.org). Only facts that are on the page.
 const schema = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService',
   name: 'Tailor AI Consulting', url: SITE + '/', email: EMAIL, ...(PHONE ? { telephone: '+1' + PHONE } : {}),
-  description: 'AI setup, custom tools, automations and websites for small businesses in Dallas\u2013Fort Worth.',
+  description: 'AI setup, custom tools, automations, websites and marketing for small businesses in Dallas\u2013Fort Worth.',
   founder: { '@type': 'Person', name: 'John Taylor' },
   areaServed: { '@type': 'Place', name: 'Dallas\u2013Fort Worth, Texas' },
   address: { '@type': 'PostalAddress', addressRegion: 'TX', addressCountry: 'US' } })}</script>`;
@@ -302,6 +302,24 @@ const pains = [
               <p class="line"><span>Day 3</span><span>Reminder sent</span></p>
               <p class="line"><span>Day 10</span><span>Reminder sent</span></p>
               <p class="line paid"><span>Day 12</span><span>Paid, $1,850</span></p></div>` },
+  { say: 'Half the morning goes to working out who drives where.', fix: 'A route planner puts the day&rsquo;s stops in the best order, so nobody zigzags across town.',
+    nowAlt: 'Five stops joined by a line that crosses itself, marked 71 miles.', thenAlt: 'The same five stops listed in driving order, marked 44 miles.',
+    now: `<div class="zig"><svg viewBox="0 0 190 130" fill="none"><path d="M18 22 L168 104 L44 110 L150 20 L92 66"/><circle cx="18" cy="22" r="5"/><circle cx="168" cy="104" r="5"/><circle cx="44" cy="110" r="5"/><circle cx="150" cy="20" r="5"/><circle cx="92" cy="66" r="5"/></svg><b>71 miles</b></div>`,
+    then: `<div class="paper lit"><p class="paper-h">Tuesday&rsquo;s route</p>
+              <ol class="plan"><li>Oak Street</li><li>Camp Bowie</li><li>Hulen</li><li>Bryant Irvin</li><li>Benbrook</li></ol>
+              <p class="tag">44 miles, in the best order</p></div>` },
+  { say: 'Nobody knows where a job stands without calling around.', fix: 'A dashboard shows every job, who has it and what it is waiting on. Everyone looks at the same screen.',
+    nowAlt: 'A phone full of messages asking whether jobs are done, who has the keys and whether a part came in.', thenAlt: 'A board listing three jobs, each with its status: done, on site, waiting on a part.',
+    now: phone('', `<p class="ph-who">Crew chat</p>
+              <p class="bub in">Is the Miller job done?</p>
+              <p class="bub in">Who has the keys to Oak Street?</p>
+              <p class="bub in">Did the part come in?</p>
+              <p class="bub in">Anyone??</p>`),
+    then: `<div class="paper lit"><p class="paper-h">Today&rsquo;s jobs</p>
+              <p class="line"><span>Miller, water heater</span><span>Done</span></p>
+              <p class="line"><span>Oak Street, repipe</span><span>On site</span></p>
+              <p class="line"><span>Chen, disposal</span><span>Waiting on part</span></p>
+              <p class="tag">One board, on every phone</p></div>` },
   { say: 'Everyone says to use AI. Nobody says where to start.', fix: 'One hour with me, free, and you leave with a short written plan: what to fix first, and what it costs.',
     nowAlt: 'Four loose questions: Which AI? Is it safe? What does it cost? Who sets it up?', thenAlt: 'A one-page plan listing three things to fix in order, with a fixed price in writing.',
     now: `<div class="asks"><span>Which AI?</span><span>Is it safe?</span><span>What does it cost?</span><span>Who sets it up?</span></div>`,
@@ -327,6 +345,19 @@ const painRows = pains.map((p) => `      <article class="pain">
           </div></div>
         </figure>
       </article>`).join('\n');
+// ---- More of the week: further pains in words only, on the pale green band (John, 2026-12-11: more pain points,
+// and name the things I build: dashboards, route planners, quotes, invoicing, websites, pictures, videos, ads).
+const more = [
+  ['New enquiries go cold before anyone calls back.', 'Lead follow-up', 'Every enquiry gets an answer in minutes and a nudge until it books.'],
+  ['Customers forget their appointments.', 'Reminders', 'A text the day before, and an easy way to move the time.'],
+  ['Happy customers never get round to a review.', 'Review requests', 'They are asked the day the job closes, with the link in hand.'],
+  ['The same five questions, answered all day.', 'An assistant', 'It answers from your own prices and hours, and hands the rest to you.'],
+  ['Your website looks ten years old on a phone.', 'Websites', 'Fast, clear about what you do, with one tap to call.'],
+  ['Your photos do not do the work justice.', 'Product shots', 'Clean, studio-style pictures made from a phone photo.'],
+  ['You know you should post videos. Who has the time?', 'Brand and promo videos', 'Short videos for your site and social pages, without a film crew.'],
+  ['You pay for ads and cannot tell which ones work.', 'Ads', 'Written, designed and tested against each other, so the money follows the winner.'],
+];
+const moreRows = more.map(([say, what, fix]) => `      <li><h3>${say}</h3><p><b>${what}.</b> ${fix}</p></li>`).join('\n');
 // ---- What it costs. The home page carries three figures and a link; the pricing page carries the detail.
 const refundPromise = (up) => `<div class="promise">
       <p>If you are not satisfied with the work, tell me and I refund what you paid in full.</p>
@@ -348,7 +379,7 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small busine
   <section class="week" id="week" aria-labelledby="week-h">
     <div class="week-head">
       <h2 class="h2" id="week-h">Where the week goes</h2>
-      <p>Four things I hear from nearly every owner, and what each looks like once it is fixed. An example week: the names and numbers are made up.</p>
+      <p>Six things I hear from nearly every owner, and what each looks like once it is fixed. An example week: the names and numbers are made up.</p>
     </div>
     <div class="week-rows">
 ${painRows}
@@ -359,11 +390,21 @@ ${painRows}
     </div>
   </section>
 
+  <section class="more" id="more" aria-labelledby="more-h">
+    <div class="more-head">
+      <h2 class="h2" id="more-h">More of the week I can give back</h2>
+      <p>Eight more I hear often, and what I build for each. If yours is not here, ask: most of my work starts as one owner&rsquo;s complaint.</p>
+    </div>
+    <ul class="more-list">
+${moreRows}
+    </ul>
+  </section>
+
   <section class="svc" id="services" aria-labelledby="svc-h">
     <div class="svc-stage">
       <div class="svc-track">
         <div class="svc-intro">
-          <h2 class="h2" id="svc-h">Two kinds of work, each priced on its own.</h2>
+          <h2 class="h2" id="svc-h">Three kinds of work, each priced on its own.</h2>
           <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
         </div>
 
@@ -394,13 +435,30 @@ ${painRows}
           <h3 class="svc-name" id="custom-jobs-h">Custom jobs</h3>
           <div class="svc-body">
             <div class="svc-text">
-              <p>Work built around how your business runs. These three come up most; if yours is something else, ask.</p>
+              <p>Tools built around how your business runs. These four come up most; if yours is something else, ask.</p>
               <a class="btn btn-yellow" href="#contact" data-ask="a custom job">Ask about a custom job</a>
             </div>
             <dl class="ex-jobs">
-              <div><dt>Custom tools</dt><dd>A job board your crew opens on their phones.</dd></div>
+              <div><dt>Dashboards</dt><dd>Every job, who has it and what it is waiting on, on one screen.</dd></div>
+              <div><dt>Route planners</dt><dd>The day&rsquo;s stops in the best driving order.</dd></div>
+              <div><dt>Quotes and invoices</dt><dd>Priced from your job notes, sent the same day, chased until paid.</dd></div>
               <div><dt>Automations</dt><dd>A request comes in and the customer has a reply in a minute.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="svc-panel" id="marketing" aria-labelledby="marketing-h">
+          <h3 class="svc-name" id="marketing-h">Marketing</h3>
+          <div class="svc-body">
+            <div class="svc-text">
+              <p>Getting found, and looking as good as your work is. Made with AI, so it takes days and costs far less than an agency.</p>
+              <a class="btn btn-yellow" href="#contact" data-ask="marketing">Ask about marketing</a>
+            </div>
+            <dl class="ex-jobs">
               <div><dt>Websites</dt><dd>Fast on a phone, with one tap to call you.</dd></div>
+              <div><dt>Product shots</dt><dd>Studio-style pictures of what you sell, from a phone photo.</dd></div>
+              <div><dt>Videos</dt><dd>Brand and promo videos for your site and social pages.</dd></div>
+              <div><dt>Ads</dt><dd>Several versions run side by side; the budget goes to the one that works.</dd></div>
             </dl>
           </div>
         </article>
@@ -409,6 +467,7 @@ ${painRows}
       <nav class="svc-index" aria-label="Services">
         <a href="#ai-setup" aria-current="true">AI setup</a>
         <a href="#custom-jobs">Custom jobs</a>
+        <a href="#marketing">Marketing</a>
       </nav>
       <div class="svc-progress" aria-hidden="true"><span></span></div>
     </div>
