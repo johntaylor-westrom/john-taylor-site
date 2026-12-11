@@ -845,12 +845,21 @@ html:not(.js) [data-open].btn { display: none; }
   padding: var(--section) var(--m);
 }
 .more-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: center; }
-.more-list { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--split-gap); border-bottom: 1px solid var(--line); }
-.more-list li { padding: clamp(20px, 3vh, 32px) 0; border-top: 1px solid var(--line); }
-.more-list h3 { font: 400 clamp(1.5rem, 1.15rem + .8vw, 1.875rem)/1.15 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
-.more-list p { margin-top: 10px; color: var(--fg-body); max-width: 44ch; text-wrap: pretty; }
-.more-list b { font-weight: 600; color: var(--fg); }
-@media (max-width: 900px) { .more-head, .more-list { grid-template-columns: 1fr; } }
+.more-table { width: 100%; border-collapse: collapse; margin-top: var(--gap-head); }
+.more-table th { text-align: left; font: 400 .9375rem var(--sans); color: var(--fg-2); padding: 0 24px 12px 0; }
+.more-table td { padding: 18px 24px 18px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.more-table tr:last-child td { border-bottom: 1px solid var(--line); }
+.more-table td:nth-child(1) { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.01em; width: 44%; }
+.more-table td:nth-child(2) { font-weight: 600; width: 22%; }
+.more-table td:nth-child(3) { color: var(--fg-body); }
+@media (max-width: 900px) { .more-head { grid-template-columns: 1fr; } }
+/* On a phone each row stacks: the complaint, then what I build, then what changes. */
+@media (max-width: 760px) {
+  .more-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .more-table tr { display: block; padding: 16px 0; border-top: 1px solid var(--line); }
+  .more-table tr:last-child { border-bottom: 1px solid var(--line); }
+  .more-table td { display: block; width: auto !important; padding: 2px 0; border: 0 !important; }
+}
 .more-foot { margin-top: clamp(28px, 5vh, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
 .more-foot p { font: 400 clamp(1.375rem, 1.1rem + .9vw, 2rem)/1.2 var(--serif); letter-spacing: -.012em; max-width: 24em; text-wrap: balance; }
 @media (max-width: 640px) { .more-foot .btn { width: 100%; } }

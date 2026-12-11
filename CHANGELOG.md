@@ -5,10 +5,9 @@
 John asked for more ways for a visitor to see how AI helps, and for the page not to be all one green.
 
 - "Where the week goes" and its pictures are gone. In its place, on a pale green band, "The week I can give back":
-  fourteen pains in the owner's words, each naming what I build (missed-call text back, lead follow-up, quote
-  makers, invoicing, route planners, dashboards, reminders, an assistant, review requests, websites, product shots,
-  brand and promo videos, ads, a written plan). It ends with a "Book a free consultation" button and a line saying
-  only a handful of calls are taken each week.
+  a table of eight rows read across (what the owner says, what I build, what changes), picked by John from three
+  mock-ups. It ends with a "Book a free consultation" button and a line saying only a handful of calls are taken
+  each week.
 - The services strip has a third panel, Marketing (websites, product shots, videos, ads). Custom jobs now lists
   dashboards, route planners, quotes and invoices, and automations.
 - "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.

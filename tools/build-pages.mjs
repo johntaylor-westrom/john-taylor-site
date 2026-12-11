@@ -269,22 +269,16 @@ const faqs = [
 // (John, 2026-12-11: he preferred this to the rows of pictures that Jon Westrom's feedback had led to, and
 // asked for the things by name: dashboards, route planners, quotes, invoicing, websites, pictures, videos, ads).
 const more = [
-  ['The phone rings while you are on a job.', 'Missed-call text back', 'A text goes out within a minute, so the caller does not try the next name on the list.'],
-  ['New enquiries go cold before anyone calls back.', 'Lead follow-up', 'Every enquiry gets an answer in minutes and a nudge until it books.'],
-  ['Estimates get written at the kitchen table at night.', 'Quote makers', 'Your job notes become a priced quote you can send from the driveway.'],
-  ['You did the work. Now you are chasing the money.', 'Invoicing', 'The invoice goes out the day the job is done, and polite reminders follow until it is paid.'],
-  ['Half the morning goes to working out who drives where.', 'Route planners', 'The day&rsquo;s stops in the best order, so nobody zigzags across town.'],
-  ['Nobody knows where a job stands without calling around.', 'Dashboards', 'Every job, who has it and what it is waiting on, on one screen.'],
-  ['Customers forget their appointments.', 'Reminders', 'A text the day before, and an easy way to move the time.'],
-  ['The same five questions, answered all day.', 'An assistant', 'It answers from your own prices and hours, and hands the rest to you.'],
-  ['Happy customers never get round to a review.', 'Review requests', 'They are asked the day the job closes, with the link in hand.'],
-  ['Your website looks ten years old on a phone.', 'Websites', 'Fast, clear about what you do, with one tap to call.'],
-  ['Your photos do not do the work justice.', 'Product shots', 'Clean, studio-style pictures made from a phone photo.'],
-  ['You know you should post videos. Who has the time?', 'Brand and promo videos', 'Short videos for your site and social pages, without a film crew.'],
-  ['You pay for ads and cannot tell which ones work.', 'Ads', 'Written, designed and tested against each other, so the money follows the winner.'],
-  ['Everyone says to use AI. Nobody says where to start.', 'A written plan', 'One free hour with me, and you leave knowing what to fix first and what it costs.'],
+  ['The phone rings while I am on a job.', 'Missed-call text back', 'The caller gets a text within a minute.'],
+  ['I write estimates at night.', 'Quote maker', 'Job notes become a priced quote on the spot.'],
+  ['I am chasing money I already earned.', 'Invoicing', 'Invoices and reminders go out on their own.'],
+  ['Half the morning goes to who drives where.', 'Route planner', 'The day&rsquo;s stops in the best order.'],
+  ['Nobody knows where a job stands.', 'Dashboard', 'Every job on one screen.'],
+  ['My website looks ten years old.', 'Website', 'Fast on a phone, one tap to call.'],
+  ['My photos do not do the work justice.', 'Product shots and videos', 'Studio-style pictures and short promo videos.'],
+  ['I pay for ads and cannot tell what works.', 'Ads', 'Versions tested side by side; the money follows the winner.'],
 ];
-const moreRows = more.map(([say, what, fix]) => `      <li><h3>${say}</h3><p><b>${what}.</b> ${fix}</p></li>`).join('\n');
+const moreRows = more.map(([say, what, change]) => `        <tr><td>${say}</td><td>${what}</td><td>${change}</td></tr>`).join('\n');
 // ---- What it costs. The home page carries three figures and a link; the pricing page carries the detail.
 const refundPromise = (up) => `<div class="promise">
       <p>If you are not satisfied with the work, tell me and I refund what you paid in full.</p>
@@ -306,11 +300,14 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small busine
   <section class="more" id="more" aria-labelledby="more-h">
     <div class="more-head">
       <h2 class="h2" id="more-h">The week I can give back</h2>
-      <p>What I hear from owners most, and what I build for each. If yours is not here, ask: most of my work starts as one owner&rsquo;s complaint.</p>
+      <p>What I hear from owners most, and what I build for each.</p>
     </div>
-    <ul class="more-list">
+    <table class="more-table">
+      <thead><tr><th scope="col">What you tell me</th><th scope="col">What I build</th><th scope="col">What changes</th></tr></thead>
+      <tbody>
 ${moreRows}
-    </ul>
+      </tbody>
+    </table>
     <div class="more-foot">
       <p>I only take a handful of these calls each week, so book yours now.</p>
       <a class="btn btn-green" href="#contact" ${bookAsk}>${BOOK}</a>

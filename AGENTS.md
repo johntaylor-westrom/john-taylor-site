@@ -68,11 +68,12 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   by hand, and build AI to do it.", is no longer on the page; it lives on in the page description and the share
   picture. The home page's top bar has no logo, because the label is the logo.
 - **The home page sells the pain first**: right under the top section sits "The week I can give back", a pale
-  green band of fourteen pains in the owner's words, each naming what I build (`more` in `tools/build-pages.mjs`).
-  It replaced the rows of pictures on 2026-12-11: Jon Westrom's feedback (2026-12-10) had led to a picture of today
-  and a picture of it fixed for each pain; John saw both and chose the plain list. Do not bring the pictures back
-  unless he asks. The band ends with "I only take a handful of these calls each week, so book yours now." and a
-  "Book a free consultation" button; John may give a real number of calls to put there. Keep the words few.
+  green band holding a table of eight rows read across: what the owner says, what I build, what changes (`more`
+  in `tools/build-pages.mjs`). History, all 2026-12-11: it replaced the rows of pictures that Jon Westrom's
+  feedback had led to; a first version listed fourteen pains and John found it hard to follow, so he picked this
+  table from three mock-ups ("less is more"). Do not add rows or bring the pictures back unless he asks. The band
+  ends with "I only take a handful of these calls each week, so book yours now." and a "Book a free consultation"
+  button; John may give a real number of calls to put there.
 - **Name the things I build** (John, 2026-12-11): dashboards, route planners, quotes, invoicing, websites, product
   shots, brand and promo videos, ads. The services strip has three panels: AI setup, Custom jobs and Marketing. A
   fourth panel means changing the `3 *` in `--travel` in `styles.css`. The Terms still list the services without
