@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11: The stacked logo
+
+John picked the stacked sketch from four Higgsfield takes on the logo. Redrawn in `research/logos/build.mjs`:
+AI CONSULTING sits under TAILOR in spaced capitals, and the dart is now the typeface's own A with its crossbar
+out (thin leg, thick leg, feet) and the pattern's fold line down the middle. The top bar, browser-tab icon, phone
+icon, card contact picture and share picture all use it.
+
 ## 2026-12-11: Returning visitors got the old stylesheet
 
 After the push above, the home page drew John's photo over the words for anyone who had visited in the last four

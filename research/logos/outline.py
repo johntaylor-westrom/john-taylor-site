@@ -16,6 +16,9 @@ WORDS = {
     'tailor-lc-dotless': ('serif', 'taılor', 420, 72, 0),
     'Tailor': ('serif', 'Tailor', 420, 72, 0),
     'TAILOR': ('serif', 'TAILOR', 400, 72, 90),
+    'TAILOR-440-48': ('serif', 'TAILOR', 440, 48, 95),  # the chosen logo: a touch sturdier, so it holds at top-bar size
+    'TA-560-40': ('serif', 'TA', 560, 40, 0),
+    'TA-620-24': ('serif', 'TA', 620, 24, 0),
     'T': ('serif', 'T', 420, 72, 0),
     'T-bold': ('serif', 'T', 560, 40, 0),
     'ai-lc-dotless': ('serif', 'aı', 440, 72, 0),

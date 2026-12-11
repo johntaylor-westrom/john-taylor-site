@@ -242,65 +242,86 @@ ${word('Tailor AI Consulting', { x: 110, y: 70, size, fill: c.fg })}` };
    On the pattern it is two legs meeting at a point, a broken fold line down the middle and a
    drilled dot at the point. That is also a capital A. The name is in capitals with the dart
    standing where the A goes. Drawn on the capital height of the word, 100 units. */
-function dart(c, { h = 100, w = 78, weight = 5.2, fold = true }) {
-  const apex = 14; // the legs meet below the dot
-  const run = w / 2; const rise = h - apex; const hw = (weight * Math.hypot(run, rise)) / rise; // a leg's width along the baseline
-  const inner = apex + (hw * rise) / run; // where the two inside edges meet
-  return `<path fill="${c.fg}" d="M0 ${h}L${run} ${apex}L${w} ${h}H${n(w - hw)}L${run} ${n(inner)}L${n(hw)} ${h}Z"/>
-${fold ? `<path d="M${run} ${n(inner + 9)}V${h}" stroke="${c.fg}" stroke-width="${n(weight * 0.36)}" stroke-dasharray="${n(weight * 1.1)} ${n(weight * 0.8)}" fill="none"/>` : ''}
-<circle cx="${run}" cy="7.4" r="7.4" fill="${c.accent}"/>`;
+/* Small geometry helpers for taking the typeface's capital A apart (all its sides are straight). */
+const parsePoly = (d) => d.split('Z').filter(Boolean).map((p) => p.replace(/^M/, '').split('L').map((q) => q.trim().split(/\s+/).map(Number)));
+const polyPath = (pts) => `M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}Z`;
+const xAtY = ([x0, y0], [x1, y1], y) => x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+const midPt = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+function clipBelow(pts, cut) { // keep the part of a shape below the line y = cut (y runs down)
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i]; const q = pts[(i + 1) % pts.length]; const pin = p[1] >= cut; const qin = q[1] >= cut;
+    if (pin) out.push(p);
+    if (pin !== qin) out.push([xAtY(p, q, cut), cut]);
+  }
+  return out;
 }
-/* TAILOR in capitals with the dart for its A. The font's letters are placed one by one so the
-   dart can be given the room a capital A takes. Returns markup and width; baseline at y=0. */
-function dartWord(c, { size, fold = true }) {
-  const t = TYPE.TAILOR; const k = size / 1000; const cap = 752 * k; const track = 90 * k;
-  const g = t.glyphs; const dw = cap * 0.86;
-  const T = g[0]; const afterT = (T.box[2] - T.box[0]) * k + track * 0.55; // T and A tuck together
-  const rest = g[2].box[0]; const restX = afterT + dw + track * 0.8;
-  const others = [2, 3, 4, 5].map((i) => g[i].d).join('');
-  return {
-    w: restX + (g[5].box[2] - rest) * k,
-    body: `<path transform="translate(${n(-T.box[0] * k)} 0) scale(${k})" fill="${c.fg}" d="${T.d}"/>
-<g transform="translate(${n(afterT)} ${n(-cap)}) scale(${n(cap / 100)})">${dart(c, { w: n((dw / cap) * 100), weight: 8.6, fold })}</g>
-<path transform="translate(${n(restX - rest * k)} 0) scale(${k})" fill="${c.fg}" d="${others}"/>`,
-  };
+function meet(a0, a1, b0, b1) { // where two lines cross
+  const d = (a0[0] - a1[0]) * (b0[1] - b1[1]) - (a0[1] - a1[1]) * (b0[0] - b1[0]);
+  const A = a0[0] * a1[1] - a0[1] * a1[0]; const B = b0[0] * b1[1] - b0[1] * b1[0];
+  return [(A * (b0[0] - b1[0]) - (a0[0] - a1[0]) * B) / d, (A * (b0[1] - b1[1]) - (a0[1] - a1[1]) * B) / d];
 }
-
-function dartPair(c, { size, fold, heavy = false }) {
-  const key = heavy ? 'T-bold' : 'T'; const T = TYPE[key]; const k = size / 1000; const cap = 752 * k; const dw = cap * 0.86;
-  const afterT = (T.box[2] - T.box[0]) * k + 4 * (size / 100);
-  return { w: afterT + dw, body: `${word(key, { x: 0, y: 0, size, fill: c.fg })}
-<g transform="translate(${n(afterT)} ${n(-cap)}) scale(${n(cap / 100)})">${dart(c, { w: n((dw / cap) * 100), weight: heavy ? 12 : 8.6, fold })}</g>` };
+/* Newsreader's capital A is one outline of 17 points (thin left leg, thick right leg, serif feet) plus a crossbar. */
+function capA(g) {
+  const p = parsePoly(g.d).find((sub) => sub.length > 6);
+  const L = { outFoot: p[13], outTop: p[14], inFoot: p[8], inTop: p[7] };
+  const R = { outFoot: p[0], outTop: p[15], inFoot: p[5], inTop: p[6] };
+  const lc0 = midPt(L.outFoot, L.inFoot); const lc1 = midPt(L.outTop, [xAtY(L.inFoot, L.inTop, L.outTop[1]), L.outTop[1]]);
+  const rc0 = midPt(R.outFoot, R.inFoot); const rc1 = midPt(R.outTop, [xAtY(R.inFoot, R.inTop, R.outTop[1]), R.outTop[1]]);
+  return { p, point: meet(lc0, lc1, rc0, rc1), inside: meet(L.inFoot, L.inTop, R.inFoot, R.inTop), stem: R.outFoot[0] - R.inFoot[0], hair: L.inFoot[0] - L.outFoot[0] };
+}
+/* The dart, cut from the typeface's own A (John's pick, 2026-12-11; before that it was two plain strokes):
+   the letter without its crossbar, its tip taken off, and the yellow dot standing where the legs would meet.
+   `fold` adds the pattern's broken fold line down the middle; it is left out where it would be too small to
+   read. Drawn in font units, baseline at y=0. */
+function dart(g, c, { r, gap = 0.3, fold = false } = {}) {
+  const a = capA(g); r = r ?? a.stem * 0.56; const cy = a.point[1]; const cut = cy + r + r * gap;
+  const body = clipBelow(a.p, cut);
+  const xs = body.filter((q) => Math.abs(q[1] - cut) < 0.01).map((q) => q[0]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const fx = a.inside[0]; const f0 = a.inside[1] + 70; const sw = a.hair * 0.85; const run = -f0; const dash = run / 6.2; // four dashes and three gaps, ending on the baseline
+  return { top: cy - r, markup: `<path fill="${c.fg}" d="${polyPath(body)}"/>${fold ? `<path d="M${n(fx)} ${n(f0)}V0" stroke="${c.fg}" stroke-width="${n(sw)}" stroke-dasharray="${n(dash)} ${n(dash * 0.733)}" fill="none"/>` : ''}<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${c.accent}"/>` };
+}
+/* TAILOR in capitals with the dart for its A. Returns markup, width and the height of its highest ink
+   (the dot); baseline at y=0, ink starts at x=0. The dart and the letters after it are nudged a little
+   right (font units) to even out the gaps the missing crossbar leaves. */
+function dartWord(c, { size, fold = false }) {
+  const t = TYPE['TAILOR-440-48']; const g = t.glyphs; const k = size / 1000; const x0 = g[0].box[0];
+  const d = dart(g[1], c, { fold }); const aShift = 4; const restShift = 10;
+  const rest = [2, 3, 4, 5].map((i) => g[i].d).join('');
+  return { w: (t.box[2] - x0 + restShift) * k, top: -d.top * k,
+    body: `<g transform="scale(${k}) translate(${n(-x0)} 0)"><path fill="${c.fg}" d="${g[0].d}"/><g transform="translate(${aShift} 0)">${d.markup}</g><path transform="translate(${restShift} 0)" fill="${c.fg}" d="${rest}"/></g>` };
+}
+/* The first two letters in a square, kerned as the typeface kerns T and A. */
+function dartPair(c, key, size, opts) {
+  const t = TYPE[key]; const k = size / 1000; const w = (t.box[2] - t.box[0]) * k; const d = dart(t.glyphs[1], c, opts);
+  const top = Math.min(t.box[1], d.top) * k; // highest ink, a negative number
+  return `<rect width="64" height="64" rx="14" fill="${c.ground}"/><g transform="translate(${n(32 - w / 2)} ${n(32 - top / 2)}) scale(${k}) translate(${n(-t.box[0])} 0)"><path fill="${c.fg}" d="${t.glyphs[0].d}"/>${d.markup}</g>`;
+}
+/* The name with AI CONSULTING set under it to the same width: the stacked logo. Baseline of the name at y=0. */
+function stacked(c, { size, fold, gap = 0.17 }) {
+  const m = dartWord(c, { size, fold }); const subSize = (100 * m.w * 0.93) / inkW('AI CONSULTING wide', 100); // a little narrower than the name
+  const capH = 0.71 * subSize; const y = size * gap + capH;
+  return { w: m.w, top: m.top, bottom: y, body: `${m.body}
+${word('AI CONSULTING wide', { x: m.w / 2, y: n(y), size: subSize, fill: c.fg, anchor: 'middle' })}` };
 }
 
 const o5 = {
   id: 'tailor-5-dart', name: 'The dart',
-  idea: 'A dart is the wedge a tailor folds into flat cloth so that it curves round a body. It is the one mark on a pattern that is only there because a person will be inside. On the pattern it is drawn as two lines meeting at a point, a broken fold line down the middle and a dot at the point. That is also a capital A, and with its dot it is a figure standing. The name is in capitals with the dart where the A goes.',
-  type: 'Newsreader capitals, spaced. “AI Consulting” is Hanken Grotesk. The dart is drawn.',
-  barHeight: 30, phoneHeight: 26,
+  idea: 'A dart is the wedge a tailor folds into flat cloth so that it curves round a body. It is the one mark on a pattern that is only there because a person will be inside. On the pattern it is drawn as two lines meeting at a point, a broken fold line down the middle and a dot at the point. That is also a capital A, and with its dot it is a figure standing. The name is in capitals with the dart where the A goes: the typeface’s own A with its crossbar taken out, so it keeps the thin leg, the thick leg and the feet of the letters beside it. “AI Consulting” sits under the name, set to the same width.',
+  type: 'Newsreader capitals, spaced. “AI CONSULTING” is Hanken Grotesk, widely spaced. The dart is cut from Newsreader’s A.',
+  barHeight: 46, phoneHeight: 46,
   lockup(c) {
-    const m = dartWord(c, { size: 150 }); const subW = inkW('AI CONSULTING wide', 100);
-    return { vb: [-50, -165, m.w + 100, 290], body: `${m.body}
-${word('AI CONSULTING wide', { x: m.w / 2, y: 44, size: (100 * (m.w - 8)) / subW, fill: c.fg, anchor: 'middle' })}
-${word('slogan', { x: m.w / 2, y: 92, size: 25, fill: c.soft, anchor: 'middle' })}` };
+    const m = stacked(c, { size: 150, fold: true });
+    return { vb: [-50, -165, m.w + 100, 300], body: `${m.body}
+${word('slogan', { x: m.w / 2, y: n(m.bottom + 50), size: 25, fill: c.soft, anchor: 'middle' })}` };
   },
-  bar(c) {
-    const m = dartWord(c, { size: 100, fold: false });
-    return { vb: [-2, -80, m.w + 26 + inkW('ai-consulting-sans', 40) + 4, 86], body: `${m.body}
-${word('ai-consulting-sans', { x: m.w + 26, y: 0, size: 40, fill: c.soft })}` };
+  bar(c) { // the top bar: the stacked logo without the slogan
+    const m = stacked(c, { size: 100, fold: true });
+    return { vb: [-2, n(-m.top - 2), n(m.w + 4), n(m.top + m.bottom + 5)], body: m.body };
   },
-  barPhone(c) {
-    const m = dartWord(c, { size: 100, fold: false });
-    return { vb: [-2, -80, m.w + 4, 86], body: m.body };
-  },
-  icon(c) { // the first two letters, cut from the wordmark
-    const m = dartPair(c, { size: 37, fold: true });
-    return { body: `<rect width="64" height="64" rx="14" fill="${c.ground}"/><g transform="translate(${n(32 - m.w / 2)} 46.5)">${m.body}</g>` };
-  },
-  iconSmall(c) {
-    const m = dartPair(c, { size: 40, fold: false, heavy: true });
-    return { body: `<rect width="64" height="64" rx="14" fill="${c.ground}"/><g transform="translate(${n(32 - m.w / 2)} 47.5)">${m.body}</g>` };
-  },
+  icon(c) { return { body: dartPair(c, 'TA-560-40', 39) }; }, // the first two letters, cut from the wordmark
+  iconSmall(c) { return { body: dartPair(c, 'TA-620-24', 41, { r: 70, gap: 0.42 }) }; }, // heavier, with a bigger dot, for a browser tab
 };
 
 const OPTIONS = [o1, o2, o3, o4, o5];

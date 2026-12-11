@@ -11,7 +11,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
 :root { --yellow: #EEDD8E; --fg-2: rgb(246 238 219 / .78); }
 body { box-sizing: border-box; padding: 72px 80px; background: #0F4A3A; color: #F6EEDB; display: flex; flex-direction: column; justify-content: space-between; }
-.logo { height: 44px; width: auto; display: block; align-self: flex-start; }
+.logo { height: 68px; width: auto; display: block; align-self: flex-start; }
 h1 { margin: 0; font: 400 66px/1.08 'Newsreader', serif; letter-spacing: -.015em; max-width: 15em; }
 p { margin: 0; display: flex; justify-content: space-between; align-items: center; font: 400 26px/1 'Hanken Grotesk', sans-serif; color: rgb(246 238 219 / .78); }
 b { font-weight: 500; color: #0F4A3A; background: #EEDD8E; padding: 14px 26px; border-radius: 999px; }

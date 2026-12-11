@@ -161,7 +161,9 @@ Each push adds an entry to `CHANGELOG.md`.
 ## The logo (`research/logos/`)
 
 - **The logo is the dart** (John, 2026-12-09, picked from five options): TAILOR in capitals with a tailor's dart
-  standing where the A goes, a yellow dot at its point. Every page's top bar carries it (the link's spoken name
+  standing where the A goes, a yellow dot at its point. **It is stacked** (John, 2026-12-11, picked from four
+  Higgsfield sketches and then redrawn in the script): AI CONSULTING sits under the name in spaced capitals, and the
+  dart is the typeface's own A with its crossbar out and a broken fold line down the middle. Every page's top bar carries it (the link's spoken name
   is "Tailor AI Consulting, home"), and the browser tab and phone home screen use its first two letters.
 - Draw or change a logo in `research/logos/build.mjs` and run it with node; never edit its output by hand. Its
   output is the option files and `options.html` beside it (all five options are kept), plus the chosen logo for
@@ -172,6 +174,11 @@ Each push adds an entry to `CHANGELOG.md`.
 - The words are the site's two typefaces turned into outlines, so no logo file needs a font. Only when a
   logo's wording, weight or spacing changes: add it to `WORDS` in `outline.py` and run that (it needs
   `pip install fonttools brotli uharfbuzz` in a throwaway virtual environment), which rewrites `type.json`.
+- After the icon changes, also take the card's contact picture again:
+  `rsvg-convert -w 320 -h 320 -b '#0F4A3A' research/logos/tailor-5-dart-icon.svg -o c.png`, then
+  `magick c.png -quality 90 card/contact-photo.jpg`, and run `node tools/build-og.mjs` for the share picture.
+- Higgsfield can sketch logo directions, but its pictures are never the logo: letters come out wrong and there is
+  no clean file. A picked sketch is redrawn in `build.mjs`.
 - `research/` is in the repo but the publish workflow leaves it off the live site.
 - A logo has to carry both halves of the brief (John, 2026-12-08): the tailor idea and the catchphrase
   "I keep people in the people business."
