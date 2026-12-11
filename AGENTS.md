@@ -10,8 +10,10 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 
 ## How it is built
 
-- Plain static files, no framework. A push to `main` publishes: `.github/workflows/publish.yml` uploads every tracked
-  file to Cloudflare Pages with wrangler (repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`). Nothing is
+- Plain static files, no framework. A push to `main` publishes: `.github/workflows/publish.yml` uploads the tracked
+  files a browser needs to Cloudflare Pages with wrangler (repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
+  `.github/`, `research/`, `tools/`, `AGENTS.md`, `CHANGELOG.md`, `.gitignore` and `payments.json` stay off the live
+  site (since 2026-12-11); a new file that is not for visitors has to be added to that list in the workflow. Nothing is
   built there, so commit the rebuilt pages. Response headers live in `_headers`. Pages drops `.html` and adds the
   trailing slash itself (`/about` answers with a redirect to `/about/`).
 - Git here pushes as the personal account: `.git/config` sets a repo-local credential helper that hands git
@@ -66,12 +68,17 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Every page carries share tags (`og:image`, `twitter:card` summary_large_image) pointing at `og.png`, 1200 by 630,
   drawn by `node tools/build-og.mjs` (needs chromium) from the logo and the headline. Run it again when either changes.
 - The header must not scroll sideways at 320, 360, 390, 768, 1024 or 1280 pixels wide. Below 900 the logo sits
-  above the menu.
+  above the menu. At 400 and under the menu drops "How it works" so the other links stay a readable size.
+- Content stops growing at 1440 pixels wide and stays centred (`--m` in `styles.css`; `--edge` is the plain screen
+  margin). The yellow bands and the sliding services strip still run edge to edge.
+- "Back to top" shows only while the visitor scrolls back up (`site.js`), so it never covers what they are reading.
 - John's phone number is not on the site yet: `PHONE` at the top of `tools/build-pages.mjs` is empty, and filling it
   in shows it (contact line, About, the business details search engines read).
 - John's photo is `img/john.jpg` (taller than wide, 4 by 5, 1280 by 1600; added 2026-12-11, a Higgsfield headshot
-  made from a wedding photo). It shows on About and in the home page's "You deal with me" section. To change it,
-  replace the file and rebuild; without the file About shows a dashed box marked "Photo of John goes here"
+  made from a wedding photo). It shows on About and in the home page's "You deal with me" section, through the
+  `photo` helper in `tools/build-pages.mjs`. Browsers are handed two smaller copies first, `img/john-560.webp` and
+  `img/john-960.webp`. To change the photo, replace the file, make the two copies again
+  (`magick new.png -resize 960x1200 -quality 80 img/john-960.webp`, and `560x700` for the other) and rebuild; without the file About shows a dashed box marked "Photo of John goes here"
   (`PHOTO_PATH` in `tools/build-pages.mjs`). `PHOTO=/some/file.jpg node tools/build-pages.mjs` previews another one.
 - The entry animation runs at 1.5 times its written speed (`SPEED` in `intro.js`); John likes it but it ran long.
   Keep the line "I keep people in the people business." (John, 2026-12-08).

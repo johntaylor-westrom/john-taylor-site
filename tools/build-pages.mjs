@@ -13,6 +13,15 @@ const PHONE = '';
 // placeholder and the home page shows none.
 const PHOTO_PATH = 'img/john.jpg';
 const PHOTO = process.env.PHOTO || (existsSync(new URL('../' + PHOTO_PATH, import.meta.url)) ? PHOTO_PATH : '');
+// John's picture, wherever it shows. The big JPEG is the fallback; browsers that can take the two
+// smaller WebP copies (img/john-560.webp, img/john-960.webp), which is nearly all of them. A preview
+// picture (PHOTO=...) has no smaller copies, so it is used as it is. The <picture> box is cream and
+// the photo is multiplied onto it (styles.css), which warms the studio backdrop to the site's paper.
+const PHOTO_SMALL = PHOTO === PHOTO_PATH && existsSync(new URL('../img/john-560.webp', import.meta.url)) && existsSync(new URL('../img/john-960.webp', import.meta.url));
+const photo = (up, cls, alt, sizes, lazy) => `<picture class="${cls}">${PHOTO_SMALL ? `
+        <source type="image/webp" srcset="${up}img/john-560.webp 560w, ${up}img/john-960.webp 960w" sizes="${sizes}">` : ''}
+        <img src="${up}${PHOTO}" alt="${alt}" width="640" height="800"${lazy ? ' loading="lazy"' : ''}>
+      </picture>`;
 // The prices (John, 2026-12-10, from Jon Westrom's feedback: a free first hour, a one-time AI setup priced by how
 // simple or complex it is, then monthly plans for recurring work, so nobody fears a large upfront fee). Whole
 // dollars. Change a figure here and the pricing page, the home page, the common questions and the pop-up follow.
@@ -27,7 +36,7 @@ const PLANS = [
     ['Everything in Keep improving', 'Two new time savers each month instead of one', 'Your website kept up to date', 'First in line when something needs fixing']],
 ];
 const planLow = PLANS[0][1], planTop = PLANS[PLANS.length - 1][1];
-const planList = PLANS.map((p) => '$' + p[1].toLocaleString('en-US')).join(', ').replace(/, ([^,]*)$/, ' or $1');
+const planList = PLANS.map((p) => '$' + p[1].toLocaleString('en-US')).join(', ').replace(/, (?=\S*$)/, ' or ');
 const usd = (n) => '$' + n.toLocaleString('en-US');
 const range = ([a, b]) => `${usd(a)}&ndash;${usd(b)}`;
 const span = ([a, b]) => `${usd(a)} to ${usd(b)}`;
@@ -316,8 +325,8 @@ const refundPromise = (up) => `<div class="promise">
       <a class="btn btn-line" href="${up}policies/#refunds">Read the refund policy</a>
     </div>`;
 
-write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small businesses in Dallas\u2013Fort Worth', current: '', head: '\n' + pinScript + '\n' + introScript + '\n' + schema,
-  desc: `I find the work your business still does by hand, and build AI to do it. The first hour is free. AI setup from ${usd(PRICES.setup[0])}, monthly plans from ${usd(planLow)} to ${usd(planTop)} a month. Dallas–Fort Worth.`,
+write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small business AI, Dallas\u2013Fort Worth', current: '', head: '\n' + pinScript + '\n' + introScript + '\n' + schema,
+  desc: `I find the work your business still does by hand, and build AI to do it. First hour free. AI setup from ${usd(PRICES.setup[0])}, monthly plans from ${usd(planLow)}. Dallas–Fort Worth.`,
   tail: '\n<script src="home.js"></script>',
   main: `  <section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">I find the work your business still does by hand, and build AI to do&nbsp;it.</h1>
@@ -339,7 +348,7 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | AI for small
 ${painRows}
     </div>
     <div class="statement">
-      <p>Recognise one of these? That is where we would start.</p>
+      <p>Recognize one of these? That is where we would start.</p>
       <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
     </div>
   </section>
@@ -423,10 +432,6 @@ ${painRows}
         <p>I set it up where your people work, and I show them how to use it.</p>
       </li>
     </ol>
-    <div class="statement">
-      <p>Not sure whether AI would help? The first hour is free.</p>
-      <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
-    </div>
   </section>
 
   <section class="pricing" id="pricing" aria-labelledby="pricing-h">
@@ -448,7 +453,7 @@ ${painRows}
   <section class="who" id="about" aria-labelledby="who-h">
     <h2 class="h2" id="who-h">You deal with me, start to finish.</h2>
     <div class="who-body${PHOTO ? ' has-photo' : ''}">${PHOTO ? `
-      <img class="who-photo" src="${PHOTO}" alt="John Taylor" width="640" height="800" loading="lazy">` : ''}
+      ${photo('', 'who-photo', 'John Taylor', '(max-width: 760px) 280px, 420px', true)}` : ''}
       <div class="who-text">
         <p class="about-lede">I&rsquo;m John Taylor. Tailor AI Consulting is my own business, here in Dallas&ndash;Fort Worth. When you write, I answer. When something needs fixing, I fix it.</p>
         <p>Most businesses run on relationships, yet a good part of every week goes to retyping, copying, chasing and reminding. I use AI to take that work back, so you and your people have more time for customers.</p>
@@ -489,11 +494,9 @@ write('about/index.html', page({ path: 'about/', title: 'About | Tailor AI Consu
   main: `  <section class="page about">
     <h1>I want to keep people in the people business.</h1>
     <div class="about-body">
-      <div>
-        ${PHOTO ? `<img class="about-photo" src="../${PHOTO}" alt="John Taylor, founder of Tailor AI Consulting" width="640" height="800">` : `<div class="about-photo photo-todo" role="img" aria-label="Placeholder for a photo of John Taylor">Photo of John goes here<br>(${PHOTO_PATH})</div>`}
+      ${PHOTO ? photo('../', 'about-photo', 'John Taylor, founder of Tailor AI Consulting', '(max-width: 760px) calc(100vw - 40px), 480px') : `<div class="about-photo photo-todo" role="img" aria-label="Placeholder for a photo of John Taylor">Photo of John goes here<br>(${PHOTO_PATH})</div>`}
+      <div class="about-text">
         <p class="about-lede">I&rsquo;m John Taylor, and Tailor AI Consulting is my business. I build AI tools that do real work every week, and I set them up so they keep running.</p>
-      </div>
-      <div>
         <p>I live and work in Tarrant County. Most of my week is spent out in the field around Fort Worth, in homes and on job sites with owners, crews and the office staff who keep it all moving. That is where I saw how much of a small business&rsquo;s week goes to phone tag, paperwork and chasing. I have since built AI tools that plan my field days, draft the paperwork and keep track of the jobs, and now I do the same for other businesses.</p>
         <p>Most businesses run on relationships: with customers, with staff, with the people at home. Yet a good part of every week goes to work that has nothing to do with any of them. Retyping, copying, chasing, reminding.</p>
         <p>My aim is to free people from the repetitive and the unnecessary, so they have more time and attention for meaningful relationships, at work and outside it.</p>
@@ -517,7 +520,7 @@ ${values.map(([v, t]) => `      <div><dt>${v}</dt><dd>${t}</dd></div>`).join('\n
 // the monthly plans side by side, custom jobs, the refund, and the questions about money.
 const costFaqs = faqs.filter(([q]) => /free|cost|fee|satisfied|pay\?|30 days/.test(q));
 write('pricing/index.html', page({ path: 'pricing/', title: 'Pricing | Tailor AI Consulting', current: 'pricing',
-  desc: `The first hour is free. AI setup is a one-time ${span(PRICES.setup)}. Monthly plans are ${planList} a month, with no contract and a full refund if you are not satisfied.`,
+  desc: `First hour free. AI setup is a one-time ${span(PRICES.setup)}. Monthly plans are ${planList} a month, no contract, with a full refund if you are not satisfied.`,
   main: `  <section class="page">
     <h1>A free hour first. Then only what you choose.</h1>
     <p class="lede">You pay once for the setup. After that a monthly plan is there if you want me to stay on, and you can stop it before any billing date. There is no large fee up front and no contract.</p>

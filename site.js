@@ -42,9 +42,10 @@
     jump(Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)));
     var up = a.classList.contains('to-top');
     history.pushState(null, '', up ? location.pathname + location.search : a.hash);
-    if (a.classList.contains('skip')) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
-    // The button hides at the top, so keyboard focus moves to the name in the header.
+    // Keyboard focus goes where the page went, so the next Tab carries on from there. The button
+    // that leads to the top hides once it is there, so its focus moves to the name in the header.
     if (up) document.querySelector('.name').focus({ preventScroll: true });
+    else { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true }); }
   });
 
   // Buttons marked data-open show a <dialog> (the AI setup details). The page behind holds still
@@ -64,14 +65,18 @@
     d.addEventListener('close', function () { if (lenis) lenis.start(); else root.style.overflow = ''; });
   });
 
-  // "Back to top" appears once half a screen is behind. It is an ordinary same-page link, so it
-  // cross-fades to the top like the menu does and none of the scroll effects replay on the way.
+  // "Back to top" appears while the visitor scrolls back up, once half a screen is behind, and goes
+  // again when they read on down, so it never sits on the text. It is an ordinary same-page link, so
+  // it cross-fades to the top like the menu does and none of the scroll effects replay on the way.
   var toTop = document.querySelector('.to-top');
   if (toTop) {
-    var shown = false, waiting = false;
+    var shown = false, waiting = false, lastY = scrollY, goingUp = false;
     var check = function () {
       waiting = false;
-      var now = scrollY > innerHeight * 0.5;
+      var y = scrollY;
+      if (y < lastY - 4) goingUp = true; else if (y > lastY + 4) goingUp = false;
+      if (Math.abs(y - lastY) > 4) lastY = y;
+      var now = y > innerHeight * 0.5 && (goingUp || toTop === document.activeElement);
       if (now !== shown) { shown = now; toTop.classList.toggle('show', now); }
     };
     addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(check); } }, { passive: true });

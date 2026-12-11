@@ -1,7 +1,8 @@
 # Publishes the site to Cloudflare Pages (project "tailoraiconsulting") on every push to main.
 # The pages are plain files already built and committed (tools/build-pages.mjs and
 # tools/build-intake.mjs run on John's computer, because the intake build needs the private
-# passphrase), so this only copies the tracked files into a folder and uploads it.
+# passphrase), so this only copies the tracked files a visitor's browser needs into a folder and
+# uploads it. The build tools, the notes for agents, the changelog and payments.json stay off the site.
 #
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token that can edit Cloudflare Pages)
 # and CLOUDFLARE_ACCOUNT_ID.
@@ -32,5 +33,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          git ls-files -z | grep -zv '^\.github/\|^research/' | xargs -0 cp --parents -t "$RUNNER_TEMP/site"
+          git ls-files -z | grep -zv '^\.github/\|^research/\|^tools/\|^AGENTS\.md$\|^CHANGELOG\.md$\|^\.gitignore$\|^payments\.json$' | xargs -0 cp --parents -t "$RUNNER_TEMP/site"
           npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name=tailoraiconsulting --branch=main --commit-dirty=true

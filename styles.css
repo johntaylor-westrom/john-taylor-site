@@ -15,7 +15,10 @@
   --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --m: clamp(20px, 4.5vw, 72px);
+  /* --edge is the plain screen margin. --m is the content margin: the same thing until the screen is wider
+     than 1440px of content, then it grows so the content stays centred instead of stretching. */
+  --edge: clamp(20px, 4.5vw, 72px);
+  --m: max(var(--edge), calc((100vw - 1440px) / 2));
   --section: clamp(88px, 12vw, 176px);
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -26,7 +29,7 @@
   --focus: var(--yellow);
 
   /* The sideways strip: every width is in vw so the scroll length can be set in CSS alone. */
-  --intro: 34vw;
+  --intro: calc(34vw + var(--m) - var(--edge));
   --panel: 62vw;
   --stage-top: 18vh;
   --end: 4vw;
@@ -49,9 +52,10 @@ h1, h2, h3, p, figure, ol, ul { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+:is(main, section, div)[tabindex="-1"]:focus-visible { outline: none; }
 
 .skip {
-  position: absolute; left: var(--m); top: 12px; z-index: 10;
+  position: absolute; left: var(--edge); top: 12px; z-index: 10;
   padding: 12px 18px; background: var(--yellow); color: var(--green);
   font-weight: 600; text-decoration: none; border-radius: 999px;
   translate: 0 -160%;
@@ -102,7 +106,8 @@ a { color: inherit; }
 
 /* Hero */
 .hero {
-  min-height: min(calc(100svh - 80px), 1000px);
+  /* Capped, so on a tall screen the next section shows under it and the page reads as going on. */
+  min-height: min(calc(100svh - 80px), 760px);
   display: grid; grid-template-rows: 1fr auto;
   padding: clamp(40px, 8vh, 96px) var(--m) clamp(36px, 7vh, 72px);
 }
@@ -118,9 +123,9 @@ a { color: inherit; }
   margin-top: clamp(40px, 7vh, 80px);
   padding-top: 28px;
   border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start;
 }
-.hero-foot p { max-width: 44ch; color: var(--fg-2); text-wrap: pretty; }
+.hero-foot p { max-width: 46ch; font-size: clamp(1.125rem, 1rem + .4vw, 1.25rem); color: var(--fg-2); text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: 28px; }
 
 /* Section heading shared by the stacked sections */
@@ -296,6 +301,10 @@ a { color: inherit; }
 }
 .mail:hover { text-decoration-thickness: 2px; }
 .contact-meta { color: var(--fg-2); display: grid; gap: 4px; padding-top: 10px; }
+/* A button in this row keeps its own width and its note sits beside it. */
+.contact-foot > .btn { justify-self: start; }
+.contact-foot:has(> .btn) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.contact-foot:has(> .btn) .contact-meta { padding-top: 0; }
 
 /* Footer */
 .site-foot {
@@ -318,7 +327,8 @@ a { color: inherit; }
   .hero-actions .quiet { justify-content: center; }
   .price { grid-template-columns: 1fr; }
   .price-text .btn { width: 100%; }
-  .contact-foot { grid-template-columns: 1fr; }
+  .contact-foot, .contact-foot:has(> .btn) { grid-template-columns: 1fr; }
+  .contact-foot > .btn { justify-self: stretch; }
 }
 @media (max-width: 640px) {
   .hero { min-height: auto; padding-top: 56px; }
@@ -409,9 +419,10 @@ a { color: inherit; }
 .about h1 { max-width: 12em; }
 .about-body { margin-top: clamp(48px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); }
 .about-lede { font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem)/1.22 var(--serif); letter-spacing: -.012em; max-width: 20em; text-wrap: pretty; }
-.about-body div p { color: var(--fg-2); max-width: 52ch; text-wrap: pretty; }
-.about-body div p + p { margin-top: 18px; }
-.about-body div p:last-child { color: var(--fg); }
+.about-text > p:not(.about-lede) { color: var(--fg-2); max-width: 60ch; font-size: 1.125rem; text-wrap: pretty; }
+.about-text > p + p { margin-top: 18px; }
+.about-text > .about-lede + p { margin-top: clamp(24px, 4vh, 40px); }
+.about-text > p:last-child { color: var(--fg); }
 .values { --fg: var(--green); --fg-2: var(--ink-2); --line: var(--rule-ink); --focus: var(--green); background: var(--yellow); color: var(--fg); padding: var(--section) var(--m); }
 .values dl { margin: clamp(40px, 6vw, 80px) 0 0; border-bottom: 1px solid var(--line); }
 .values dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(32px, 6vw, 96px); align-items: baseline; padding: clamp(22px, 3vw, 36px) 0; border-top: 1px solid var(--line); }
@@ -432,11 +443,11 @@ a { color: inherit; }
 body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; }
 .page { padding: clamp(48px, min(7vw, 9vh), 112px) var(--m) clamp(40px, min(5vw, 7vh), 72px); }
-.about-body { margin-top: var(--gap-head); grid-template-columns: var(--split); column-gap: var(--split-gap); }
+.about-body { margin-top: var(--gap-head); grid-template-columns: var(--split); column-gap: var(--split-gap); align-items: start; }
 .values dl { margin-top: var(--gap-head); }
 .values dl div { grid-template-columns: var(--split); column-gap: var(--split-gap); row-gap: 8px; align-items: center; padding: clamp(18px, 2.2vh, 28px) 0; }
 .values dt { font-size: clamp(2.5rem, min(1.4rem + 4vw, 9vh), 5.5rem); line-height: 1; }
-.values dd { max-width: 52ch; }
+.values dd { max-width: 46ch; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.45; }
 .steps { margin-top: clamp(40px, min(6vw, 8vh), 96px); }
 .step-n { font-size: clamp(5rem, min(3rem + 7vw, 16vh), 11rem); padding-bottom: clamp(16px, 2.5vh, 28px); }
 .terms { margin-top: clamp(40px, 8vh, 112px); }
@@ -452,7 +463,11 @@ main { flex: 1 0 auto; }
 .pay { margin-top: var(--gap-head); grid-template-columns: var(--split); column-gap: var(--split-gap); }
 .pin .svc-body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(24px, 3vw, 56px); align-items: start; margin-top: 5vh; }
 @media (max-width: 760px) { .about-body, .values dl div, .price, .pay { grid-template-columns: 1fr; } }
-@media (min-width: 1150px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1150px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Room for two lines, so the four paragraphs start level. */
+  .step h3 { min-height: calc(2.3em + 23px); }
+}
 .step h3 { text-wrap: balance; }
 
 
@@ -562,7 +577,7 @@ main { flex: 1 0 auto; }
   .site-head { flex-direction: column; align-items: stretch; gap: 0; padding-top: 10px; padding-bottom: 4px; }
   .nav { justify-content: space-between; gap: 8px; }
 }
-@media (max-width: 400px) { .nav { gap: 2px; } .nav a { font-size: .78rem; } .nav .nav-cta { padding: 0 9px; } }
+@media (max-width: 400px) { .nav { gap: 4px; } .nav a[href$="#how"] { display: none; } .nav .nav-cta { padding: 0 12px; } }
 
 /* Message form: fields drawn with one rule each, like the rest of the page. */
 .msg { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--split-gap); max-width: 64rem; }
@@ -584,6 +599,8 @@ main { flex: 1 0 auto; }
 .msg-note.msg-bad { color: var(--yellow); }
 .msg-done { margin-top: var(--gap-head); font: 400 clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem)/1.22 var(--serif); color: var(--yellow); }
 .contact-place { margin-top: clamp(28px, 5vh, 48px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--fg-2); }
+/* Under the form the rule stops where the form does. */
+.msg ~ .contact-place { max-width: 64rem; }
 @media (max-width: 640px) { .msg { grid-template-columns: 1fr; } .msg button { width: 100%; } }
 .statement > p { color: var(--fg-2); font-size: 1.125rem; }
 
@@ -627,9 +644,9 @@ main { flex: 1 0 auto; }
 .notes > * { min-width: 0; }
 
 /* Back to top: one quiet green pill with a cream ring in the corner of every page, so it reads on the green
-   field, the yellow band and the footer alike without outshouting the yellow buttons. Not on phones, where it covered the text. Hidden until half a screen is behind (site.js). */
+   field, the yellow band and the footer alike without outshouting the yellow buttons. Not on phones, where it covered the text. Shown only while the visitor scrolls back up, once half a screen is behind (site.js), so it never sits on what they are reading. */
 .to-top {
-  position: fixed; right: var(--m); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
+  position: fixed; right: var(--edge); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
   background: var(--green); color: var(--paper);
   box-shadow: inset 0 0 0 1px rgb(246 238 219 / .45);
@@ -642,6 +659,7 @@ main { flex: 1 0 auto; }
 .to-top:focus-visible { outline-offset: 3px; border-radius: 999px; }
 .js .to-top:not(.show) { opacity: 0; visibility: hidden; translate: 0 8px; transition-delay: 0s, 0s, .22s, 0s; }
 @media print, (max-width: 640px) { .to-top { display: none; } }
+@media (max-width: 640px) { .site-foot { padding-bottom: 32px; } }
 
 /* Two buttons side by side (they stack when there is no room). */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -696,9 +714,13 @@ html:not(.js) [data-open].btn { display: none; }
 .contact-place a { color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--rule); }
 .contact-place a:hover { text-decoration-color: currentColor; }
 .contact-foot + .contact-place { margin-top: clamp(28px, 5vh, 48px); }
-.about-photo { display: block; width: clamp(160px, 18vw, 260px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; margin-bottom: 28px; }
+/* John's picture, on About and on the home page: a paper-coloured box with the photo multiplied onto it, so
+   the studio backdrop takes the site's cream instead of a cold white. */
+.about-photo, .who-photo { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--paper); }
+:is(.about-photo, .who-photo) img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.about-photo { max-width: 480px; }
 /* Shown until img/john.jpg exists. */
-.photo-todo { display: grid; place-items: center; padding: 16px; text-align: center; font-size: .875rem; line-height: 1.5; color: var(--fg-2); border: 1px dashed var(--line); }
+.photo-todo { background: none; display: grid; place-items: center; padding: 16px; text-align: center; font-size: .875rem; line-height: 1.5; color: var(--fg-2); border: 1px dashed var(--line); }
 
 /* Pinned panels: the name sits at the top and the body rests on the index line, as the hero does,
    so a tall screen has no empty lower half. */
@@ -743,8 +765,10 @@ html:not(.js) [data-open].btn { display: none; }
 .scene-in {
   position: relative; height: 21em; overflow: hidden; font-size: clamp(11px, 4.1cqw, 15.5px); line-height: 1.35;
   display: flex; justify-content: center; align-items: center;
-  border-bottom: 1px solid var(--line);
 }
+/* Only a phone stands on a line (its lower half is out of frame). A sheet of paper floats, and a line
+   under it only doubled the row's own rule. */
+.scene-in:has(.ph) { border-bottom: 1px solid var(--line); }
 .scene-in p, .scene-in ol { margin: 0; }
 .scene-in i, .scene-in b { font-style: normal; font-weight: 400; }
 
@@ -823,7 +847,7 @@ html:not(.js) [data-open].btn { display: none; }
 .who { padding: var(--section) var(--m); }
 .who-body { margin-top: var(--gap-head); padding-top: 28px; border-top: 1px solid var(--line); }
 .who-body.has-photo { display: grid; grid-template-columns: var(--split); gap: 32px var(--split-gap); align-items: start; }
-.who-photo { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.who-photo { max-width: 420px; }
 .who-text > p:not(.about-lede) { margin-top: 20px; color: var(--fg-2); max-width: 56ch; text-wrap: pretty; }
 .who-text .about-lede { max-width: 24em; }
 .vows { margin: clamp(28px, 4vh, 44px) 0 20px; border-bottom: 1px solid var(--line); max-width: 46rem; }
@@ -844,6 +868,8 @@ html:not(.js) [data-open].btn { display: none; }
 @media (max-width: 560px) {
   .pain { grid-template-columns: 1fr; }
   .vows div { grid-template-columns: 1fr; }
+  /* Stacked, a paper picture is only as tall as its paper. */
+  .scene-in:not(:has(.ph)) { height: auto; min-height: 15em; padding: 1.8em 0; }
 }
 
 /* ---- Prices (2026-12-10). The home page shows three figures side by side; the pricing page has the rows
@@ -865,12 +891,14 @@ html:not(.js) [data-open].btn { display: none; }
 .tier-row { margin-top: var(--gap-head); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(24px, 3vw, 48px); }
 .tier { display: flex; flex-direction: column; border-top: 1px solid var(--fg); padding-top: 22px; }
 .tier h3 { font: 400 clamp(1.5rem, 1.15rem + .8vw, 1.875rem)/1.15 var(--serif); letter-spacing: -.01em; }
-.tier-price { margin-top: clamp(16px, 3vh, 28px); font: 400 clamp(3.5rem, min(1.5rem + 5vw, 13vh), 6rem)/.95 var(--serif); font-optical-sizing: auto; letter-spacing: -.035em; font-variant-numeric: lining-nums; color: var(--yellow); }
-.tier-price span { margin-left: .5rem; font: 400 1.125rem/1.3 var(--sans); letter-spacing: 0; color: var(--fg-2); }
+.tier-price { margin-top: clamp(16px, 3vh, 28px); font: 400 clamp(3.25rem, min(1rem + 4.4vw, 13vh), 6rem)/.95 var(--serif); font-optical-sizing: auto; letter-spacing: -.035em; font-variant-numeric: lining-nums; color: var(--yellow); }
+/* "a month" stays on the price's own line in all three columns, so the lists under them start level. */
+.tier-price span { white-space: nowrap; margin-left: .5rem; font: 400 1.125rem/1.3 var(--sans); letter-spacing: 0; color: var(--fg-2); }
 .tier-who { margin-top: 16px; color: var(--fg-2); max-width: 30ch; text-wrap: pretty; min-height: 3.2em; }
 .tier ul { margin: 20px 0 28px; border-bottom: 1px solid var(--line); }
 .tier li { padding: 12px 0; border-top: 1px solid var(--line); text-wrap: pretty; }
 .tier .btn { margin-top: auto; align-self: flex-start; }
+@media (min-width: 901px) and (max-width: 1000px) { .tier-who { min-height: 4.8em; } }
 @media (max-width: 900px) {
   .costs, .tier-row { grid-template-columns: 1fr; }
   .costs .figure { padding-bottom: clamp(20px, 3vh, 32px); }

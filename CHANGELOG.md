@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-11: Fuller pages and quick fixes
+
+From the five-reviewer critique (steps 1 and 2 of the list John approved).
+
+- Big screens: content now stops at 1440 pixels and stays centred instead of stretching.
+- About: John's photo is about twice the size, in its own column, with all the words beside it; on a phone it fills
+  the column. The values text is larger.
+- Home: the top section is shorter on tall screens so "Where the week goes" shows under it, and its buttons sit
+  under the paragraph. The extra "Not sure whether AI would help?" strip under "How it works" is gone.
+- Pain pictures: no more doubled line under the paper drawings; on a phone they take less room.
+- The photo's backdrop is warmed to the site's cream, and browsers get smaller copies (18 KB and 46 KB, was 218 KB).
+- "Back to top" shows only while scrolling back up. The contact button no longer stretches. Keyboard focus follows
+  menu jumps. The phone menu drops "How it works" at 400 pixels and under so the rest stays readable.
+- Pricing: "a month" stays beside each plan's price so the three columns line up.
+- The live site no longer serves the build tools, `AGENTS.md`, `CHANGELOG.md`, `.gitignore` or `payments.json`.
+- Shorter search titles and descriptions. "Recognise" is now "Recognize". "$300, $600 or $1,000" reads correctly.
+
 ## 2026-12-11: John's photo
 
 - `img/john.jpg` (1280 by 1600) now shows on About and in the home page's "You deal with me" section; the
