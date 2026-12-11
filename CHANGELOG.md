@@ -4,11 +4,11 @@
 
 John asked for more ways for a visitor to see how AI helps, and for the page not to be all one green.
 
-- "Where the week goes" has six pictured pains: route planning (a day's driving that crosses itself, then the stops
-  in order) and a dashboard (a crew chat of unanswered questions, then one board of jobs) are new.
-- New section, "More of the week I can give back", on a pale green band: eight more pains in words, each naming
-  what I build (lead follow-up, reminders, review requests, an assistant, websites, product shots, brand and promo
-  videos, ads).
+- "Where the week goes" and its pictures are gone. In its place, on a pale green band, "The week I can give back":
+  fourteen pains in the owner's words, each naming what I build (missed-call text back, lead follow-up, quote
+  makers, invoicing, route planners, dashboards, reminders, an assistant, review requests, websites, product shots,
+  brand and promo videos, ads, a written plan). It ends with a "Book a free consultation" button and a line saying
+  only a handful of calls are taken each week.
 - The services strip has a third panel, Marketing (websites, product shots, videos, ads). Custom jobs now lists
   dashboards, route planners, quotes and invoices, and automations.
 - "How it works" sits on a lighter green.

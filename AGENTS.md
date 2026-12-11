@@ -67,15 +67,15 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   screen the button lands a little below the middle). The old headline, "I find the work your business still does
   by hand, and build AI to do it.", is no longer on the page; it lives on in the page description and the share
   picture. The home page's top bar has no logo, because the label is the logo.
-- **The home page sells the pain first** (Jon's feedback, 2026-12-10): "Where the week goes" sits right under the
-  top section, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
-  `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
-  invented and the section says so. Keep the words few.
-- **Name the things I build** (John, 2026-12-11: visitors need more ways to see how AI helps). Six pictured pains,
-  then "More of the week I can give back": eight more pains in words only (`more` in `tools/build-pages.mjs`), each
-  naming what gets built. The services strip has three panels: AI setup, Custom jobs (dashboards, route planners,
-  quotes and invoices, automations) and Marketing (websites, product shots, brand and promo videos, ads). A fourth
-  panel means changing the `3 *` in `--travel` in `styles.css`. The Terms still list the services without
+- **The home page sells the pain first**: right under the top section sits "The week I can give back", a pale
+  green band of fourteen pains in the owner's words, each naming what I build (`more` in `tools/build-pages.mjs`).
+  It replaced the rows of pictures on 2026-12-11: Jon Westrom's feedback (2026-12-10) had led to a picture of today
+  and a picture of it fixed for each pain; John saw both and chose the plain list. Do not bring the pictures back
+  unless he asks. The band ends with "I only take a handful of these calls each week, so book yours now." and a
+  "Book a free consultation" button; John may give a real number of calls to put there. Keep the words few.
+- **Name the things I build** (John, 2026-12-11): dashboards, route planners, quotes, invoicing, websites, product
+  shots, brand and promo videos, ads. The services strip has three panels: AI setup, Custom jobs and Marketing. A
+  fourth panel means changing the `3 *` in `--travel` in `styles.css`. The Terms still list the services without
   marketing; their wording is John's, so ask him before adding it.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
@@ -109,7 +109,7 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
 - Keep Terms of Service, Privacy Policy and Refund & Cancellation Policy (on `policies/`, linked in every footer).
   Their wording is John's; do not rewrite it without asking.
 - Design (John picked it from three options): a bottle-green field, cream type, one pale yellow used for
-  the pricing band and the main buttons. Not all one green (John, 2026-12-11): "More of the week" is a pale green
+  the pricing band and the main buttons. Not all one green (John, 2026-12-11): "The week I can give back" is a pale green
   band with dark type (`--sage`) and "How it works" sits on a lighter green (`--green-mid`). Newsreader (headings, prices) and Hanken Grotesk (body).
   The paragraph under a page's headline and the one beside each section heading are also Newsreader, larger and
   in full cream (John, 2026-12-11, picked from three mock-ups; he also looked at three other body typefaces and

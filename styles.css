@@ -760,101 +760,8 @@ html:not(.js) [data-open].btn { display: none; }
 .card-qr figcaption { margin-top: 12px; font-size: .9375rem; color: var(--fg-2); }
 @media (max-width: 760px) { .card-body { grid-template-columns: 1fr; } .card-acts .btn { flex: 1 1 100%; } .card-qr { max-width: 260px; } .card-rows div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; } }
 
-/* ---- Where the week goes (2026-12-10): one row per pain. The words sit left; a picture of today and a
-   picture of it fixed sit beside them. Today is drawn in outline on the green field; the fixed version is
-   the same object on lit paper with the one yellow. Every size inside a picture is in em, and the em follows
-   the picture's own width, so a picture scales as one piece. */
-.week { padding: var(--section) var(--m); border-top: 1px solid var(--line); }
-/* The paragraph sits level with the middle of the heading beside it (John, 2026-12-11: at the bottom it read as off-centre). */
+/* A heading on the left with its paragraph level with the heading's middle (John, 2026-12-11). */
 .week-head, .pricing-head { display: grid; grid-template-columns: var(--split); gap: 20px var(--split-gap); align-items: center; }
-.week-rows { margin-top: var(--gap-head); }
-.week .statement { margin-top: 0; }
-.pain {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, .8fr);
-  gap: 28px clamp(24px, 3vw, 56px); align-items: center;
-  padding: clamp(28px, 5vh, 56px) 0; border-top: 1px solid var(--line);
-}
-.pain h3 { font: 400 clamp(1.75rem, 1.15rem + 1.7vw, 2.875rem)/1.08 var(--serif); font-optical-sizing: auto; letter-spacing: -.02em; max-width: 13em; text-wrap: balance; }
-.pain-text p { margin-top: 16px; color: var(--fg-body); max-width: 36ch; text-wrap: pretty; }
-.pic { margin: 0; min-width: 0; }
-.pic figcaption { font-size: .9375rem; color: var(--fg-2); padding-bottom: 10px; }
-.pic-then figcaption { color: var(--yellow); }
-.scene { container-type: inline-size; }
-.scene-in {
-  position: relative; height: 21em; overflow: hidden; font-size: clamp(11px, 4.1cqw, 15.5px); line-height: 1.35;
-  display: flex; justify-content: center; align-items: center;
-}
-/* Only a phone stands on a line (its lower half is out of frame). A sheet of paper floats, and a line
-   under it only doubled the row's own rule. */
-.scene-in:has(.ph) { border-bottom: 1px solid var(--line); }
-.scene-in p, .scene-in ol { margin: 0; }
-.scene-in i, .scene-in b { font-style: normal; font-weight: 400; }
-
-/* A phone, standing on the picture's bottom line with its lower half out of frame. */
-.ph {
-  align-self: flex-end; width: 17em; height: 19.5em; padding: 2.5em 1em 0; position: relative;
-  border: 1.5px solid var(--paper-2); border-bottom: 0; border-radius: 2.2em 2.2em 0 0;
-  display: flex; flex-direction: column; gap: .55em;
-}
-.ph-ear { position: absolute; top: .9em; left: 50%; translate: -50% 0; width: 4.2em; height: .9em; border-radius: 1em; background: var(--paper-2); }
-.ph-time { font: 300 4.2em/1 var(--serif); letter-spacing: -.03em; text-align: center; padding: .05em 0 .12em; font-variant-numeric: lining-nums; }
-.ph-note { display: grid; grid-template-columns: 1fr auto; gap: 0 1em; padding: .6em .85em; border: 1px solid var(--rule); border-radius: .9em; background: rgb(246 238 219 / .07); }
-.ph-note b { font-weight: 600; }
-.ph-note span { grid-column: 1; color: var(--paper-2); }
-.ph-note i { grid-row: 1; grid-column: 2; color: var(--paper-2); font-size: .9em; }
-.ph.lit { background: var(--paper); color: var(--green); border-color: var(--paper); }
-.ph.lit .ph-ear { background: var(--rule-ink); }
-.ph-who { text-align: center; font-weight: 600; padding-bottom: .5em; border-bottom: 1px solid var(--rule-ink); }
-.ph-meta { font-size: .85em; color: var(--ink-2); text-align: center; }
-.ph-meta.right { text-align: right; margin-top: -.25em; }
-.bub { max-width: 86%; padding: .6em .85em; border-radius: 1.1em; }
-.bub.out { align-self: flex-end; background: var(--yellow); border-bottom-right-radius: .3em; }
-.bub.in { align-self: flex-start; box-shadow: inset 0 0 0 1px var(--rule-ink); border-bottom-left-radius: .3em; }
-
-/* A sheet of paper: outlined when it is today's problem, lit when it is the fix. */
-.paper {
-  width: 17em; padding: 1.15em 1.25em 1.3em; border: 1.5px solid var(--paper-2); border-radius: .2em;
-  rotate: -2.5deg; position: relative;
-}
-.paper.lit { background: var(--paper); color: var(--green); border-color: var(--paper); rotate: 1.5deg; box-shadow: 0 1.2em 2.4em -1em rgb(4 26 20 / .7); }
-.paper-h { font: 400 1.7em/1.1 var(--serif); letter-spacing: -.015em; padding-bottom: .5em; }
-.line { display: flex; justify-content: space-between; gap: 1.2em; padding: .5em 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums lining-nums; }
-.line span:last-child { white-space: nowrap; }
-.lit .line { border-top-color: var(--rule-ink); }
-.line.total { font-weight: 600; border-top-color: currentColor; }
-.line.paid { font-weight: 600; background: var(--yellow); margin: 0 -.6em; padding: .5em .6em; border-top: 0; border-radius: .25em; }
-.tag { display: inline-block; margin-top: .9em; padding: .32em .75em; background: var(--yellow); border-radius: 1em; font-size: .9em; font-weight: 600; }
-.stamp {
-  position: absolute; right: -2.2em; top: -1.1em; padding: .25em .7em; rotate: 9deg;
-  border: 2px solid var(--paper); border-radius: .3em; background: var(--green);
-  font: 600 1.25em/1.2 var(--sans); letter-spacing: .01em;
-}
-/* Tuesday's notes: three sheets, the top one covered in handwriting, and the kitchen clock. */
-.pile { position: relative; width: 17em; height: 13.5em; margin-right: 3em; }
-.pile .paper { position: absolute; inset: 0; width: auto; background: var(--green); }
-.pile .paper:nth-child(1) { rotate: 5deg; translate: .9em .5em; }
-.pile .paper:nth-child(2) { rotate: -6deg; translate: -.6em .3em; }
-.pile .paper:nth-child(3) { rotate: -1.5deg; }
-.pile i { display: block; height: 1px; margin-top: 1.25em; background: var(--paper-2); border-radius: 1px; }
-.pile i:nth-of-type(1) { width: 92%; } .pile i:nth-of-type(2) { width: 70%; } .pile i:nth-of-type(3) { width: 84%; }
-.pile i:nth-of-type(4) { width: 48%; } .pile i:nth-of-type(5) { width: 76%; }
-.clock { position: absolute; right: .4em; top: 1.2em; display: grid; justify-items: center; gap: .45em; }
-.clock-face { position: relative; width: 5em; height: 5em; border-radius: 50%; border: 1.5px solid var(--paper); background: var(--green); }
-.clock-face::before, .clock-face::after { content: ''; position: absolute; left: 50%; bottom: 50%; width: 1.5px; margin-left: -.75px; background: var(--paper); transform-origin: 50% 100%; border-radius: 1px; }
-.clock-face::before { height: 1.3em; rotate: 305deg; }
-.clock-face::after { height: 1.95em; rotate: 60deg; background: var(--yellow); }
-.clock b { font-weight: 600; background: var(--green); padding: 0 .3em; }
-/* Loose questions with nowhere to land. */
-.asks { position: relative; width: 19em; height: 14em; }
-.asks span { position: absolute; padding: .45em 1em; border: 1.5px solid var(--paper-2); border-radius: 2em; font: 400 1.35em/1.2 var(--serif); white-space: nowrap; }
-.asks span:nth-child(1) { left: 0; top: .4em; rotate: -7deg; }
-.asks span:nth-child(2) { right: 0; top: 2.3em; rotate: 5deg; }
-.asks span:nth-child(3) { left: .6em; top: 4.9em; rotate: 3deg; }
-.asks span:nth-child(4) { right: .2em; bottom: .2em; rotate: -5deg; }
-.plan { counter-reset: n; }
-.plan li { counter-increment: n; display: grid; grid-template-columns: 1.4em 1fr; padding: .5em 0; border-top: 1px solid var(--rule-ink); }
-.plan li::before { content: counter(n); font-weight: 600; }
-
 /* What it costs: the figure says how much, the small line under it says how often. */
 .figure span { display: block; margin-top: .9rem; font: 400 1.125rem/1.3 var(--sans); letter-spacing: 0; color: var(--fg-2); }
 .figure-range { font-size: clamp(2.75rem, min(.8rem + 5vw, 11vh), 5.25rem); white-space: nowrap; }
@@ -874,20 +781,13 @@ html:not(.js) [data-open].btn { display: none; }
 .vows dd { margin: 0; color: var(--fg-body); text-wrap: pretty; }
 .who + .faq { border-top: 1px solid var(--line); }
 
-@media (max-width: 1100px) {
-  .pain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pain-text { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
   .week-head, .pricing-head, .who-body.has-photo { grid-template-columns: 1fr; }
   .who-photo { max-width: 280px; }
   .promise .btn { width: 100%; }
 }
 @media (max-width: 560px) {
-  .pain { grid-template-columns: 1fr; }
   .vows div { grid-template-columns: 1fr; }
-  /* Stacked, a paper picture is only as tall as its paper. */
-  .scene-in:not(:has(.ph)) { height: auto; min-height: 15em; padding: 1.8em 0; }
 }
 
 /* ---- Prices (2026-12-10). The home page shows three figures side by side; the pricing page has the rows
@@ -951,11 +851,6 @@ html:not(.js) [data-open].btn { display: none; }
 .more-list p { margin-top: 10px; color: var(--fg-body); max-width: 44ch; text-wrap: pretty; }
 .more-list b { font-weight: 600; color: var(--fg); }
 @media (max-width: 900px) { .more-head, .more-list { grid-template-columns: 1fr; } }
-/* A day's driving that crosses itself, and the crew chat nobody answers. */
-.zig { position: relative; width: 19em; }
-.zig svg { display: block; width: 100%; height: auto; overflow: visible; }
-.zig path { stroke: var(--paper-2); stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 5 4; }
-.zig circle { fill: var(--green); stroke: var(--paper); stroke-width: 1.5; }
-.zig b { position: absolute; right: 0; top: 42%; padding: .25em .7em; rotate: -6deg; border: 2px solid var(--paper); border-radius: .3em; background: var(--green); font: 600 1.25em/1.2 var(--sans); }
-.ph:not(.lit) .ph-who { border-bottom-color: var(--rule); }
-.ph:not(.lit) .bub.in { box-shadow: inset 0 0 0 1px var(--paper-2); }
+.more-foot { margin-top: clamp(28px, 5vh, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
+.more-foot p { font: 400 clamp(1.375rem, 1.1rem + .9vw, 2rem)/1.2 var(--serif); letter-spacing: -.012em; max-width: 24em; text-wrap: balance; }
+@media (max-width: 640px) { .more-foot .btn { width: 100%; } }

@@ -265,97 +265,24 @@ const faqs = [
   ['What if I am not satisfied?', 'Tell me, and I refund what you paid in full.'],
   ['How do I pay?', 'By card, on Stripe\u2019s secure page. Once we have agreed the scope and price in writing, I email you an invoice or a pay link.'],
 ];
-// ---- Where the week goes: one row per pain, in the owner's words, with a picture of today and a picture of
-// it fixed (Jon Westrom's feedback, 2026-12-10: show the pain in pictures and a few words, then picture the
-// solution). The pictures are drawn in HTML and styled in styles.css (.pic); every name, number and amount in
-// them is invented, and the section says so.
-const phone = (cls, inner) => `<div class="ph ${cls}"><span class="ph-ear"></span>${inner}</div>`;
-const pains = [
-  { say: 'The phone rings while you are on a job.', fix: 'A text goes back within a minute, so the caller does not try the next name on the list.',
-    nowAlt: 'A phone showing three missed calls and a voicemail.', thenAlt: 'A phone showing a text sent automatically one minute after a missed call, and the customer replying.',
-    now: phone('', `<p class="ph-time">2:31</p>
-              <p class="ph-note"><b>Missed call</b><span>(817) 555-0142</span><i>2:14 PM</i></p>
-              <p class="ph-note"><b>Missed call</b><span>(817) 555-0142</span><i>2:19 PM</i></p>
-              <p class="ph-note"><b>Missed call</b><span>(682) 555-0177</span><i>2:31 PM</i></p>`),
-    then: phone('lit', `<p class="ph-who">(817) 555-0142</p>
-              <p class="ph-meta">Missed call, 2:14 PM</p>
-              <p class="bub out">Sorry I missed you, I am on a job. What do you need?</p>
-              <p class="ph-meta right">Sent for you, 2:15 PM</p>
-              <p class="bub in">Water heater is leaking. Can you come today?</p>`) },
-  { say: 'Estimates get written at the kitchen table at night.', fix: 'Your job notes become a finished estimate. You check it and send it before you leave the driveway.',
-    nowAlt: 'A pile of handwritten job notes under a clock that reads ten past ten at night.', thenAlt: 'A finished estimate with three lines and a total, drafted from the job notes.',
-    now: `<div class="pile"><div class="paper"></div><div class="paper"></div><div class="paper"><p class="paper-h">Job notes, Tuesday</p><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="clock"><span class="clock-face"></span><b>10:10 PM</b></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Estimate</p>
-              <p class="line"><span>Replace 40 gallon water heater</span><span>$1,450</span></p>
-              <p class="line"><span>New shutoff valve</span><span>$85</span></p>
-              <p class="line"><span>Haul away old unit</span><span>$75</span></p>
-              <p class="line total"><span>Total</span><span>$1,610</span></p>
-              <p class="tag">Drafted from your job notes</p></div>` },
-  { say: 'You did the work. Now you are chasing the money.', fix: 'Polite reminders go out on their own until the invoice is paid. You never have to make the awkward call.',
-    nowAlt: 'An invoice stamped 47 days late.', thenAlt: 'The same invoice with two reminders sent automatically and marked paid on day 12.',
-    now: `<div class="paper"><p class="paper-h">Invoice 1042</p>
-              <p class="line"><span>Due</span><span>October 3</span></p>
-              <p class="line total"><span>Amount</span><span>$1,850</span></p>
-              <p class="stamp">47 days late</p></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Invoice 1042</p>
-              <p class="line"><span>Day 3</span><span>Reminder sent</span></p>
-              <p class="line"><span>Day 10</span><span>Reminder sent</span></p>
-              <p class="line paid"><span>Day 12</span><span>Paid, $1,850</span></p></div>` },
-  { say: 'Half the morning goes to working out who drives where.', fix: 'A route planner puts the day&rsquo;s stops in the best order, so nobody zigzags across town.',
-    nowAlt: 'Five stops joined by a line that crosses itself, marked 71 miles.', thenAlt: 'The same five stops listed in driving order, marked 44 miles.',
-    now: `<div class="zig"><svg viewBox="0 0 190 130" fill="none"><path d="M18 22 L168 104 L44 110 L150 20 L92 66"/><circle cx="18" cy="22" r="5"/><circle cx="168" cy="104" r="5"/><circle cx="44" cy="110" r="5"/><circle cx="150" cy="20" r="5"/><circle cx="92" cy="66" r="5"/></svg><b>71 miles</b></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Tuesday&rsquo;s route</p>
-              <ol class="plan"><li>Oak Street</li><li>Camp Bowie</li><li>Hulen</li><li>Bryant Irvin</li><li>Benbrook</li></ol>
-              <p class="tag">44 miles, in the best order</p></div>` },
-  { say: 'Nobody knows where a job stands without calling around.', fix: 'A dashboard shows every job, who has it and what it is waiting on. Everyone looks at the same screen.',
-    nowAlt: 'A phone full of messages asking whether jobs are done, who has the keys and whether a part came in.', thenAlt: 'A board listing three jobs, each with its status: done, on site, waiting on a part.',
-    now: phone('', `<p class="ph-who">Crew chat</p>
-              <p class="bub in">Is the Miller job done?</p>
-              <p class="bub in">Who has the keys to Oak Street?</p>
-              <p class="bub in">Did the part come in?</p>
-              <p class="bub in">Anyone??</p>`),
-    then: `<div class="paper lit"><p class="paper-h">Today&rsquo;s jobs</p>
-              <p class="line"><span>Miller, water heater</span><span>Done</span></p>
-              <p class="line"><span>Oak Street, repipe</span><span>On site</span></p>
-              <p class="line"><span>Chen, disposal</span><span>Waiting on part</span></p>
-              <p class="tag">One board, on every phone</p></div>` },
-  { say: 'Everyone says to use AI. Nobody says where to start.', fix: 'One hour with me, free, and you leave with a short written plan: what to fix first, and what it costs.',
-    nowAlt: 'Four loose questions: Which AI? Is it safe? What does it cost? Who sets it up?', thenAlt: 'A one-page plan listing three things to fix in order, with a fixed price in writing.',
-    now: `<div class="asks"><span>Which AI?</span><span>Is it safe?</span><span>What does it cost?</span><span>Who sets it up?</span></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Your plan</p>
-              <ol class="plan"><li>Text back every missed call</li><li>Draft estimates from job notes</li><li>Send invoice reminders</li></ol>
-              <p class="tag">Fixed price, in writing</p></div>` },
-];
-const painRows = pains.map((p) => `      <article class="pain">
-        <div class="pain-text">
-          <h3>${p.say}</h3>
-          <p>${p.fix}</p>
-        </div>
-        <figure class="pic">
-          <figcaption>Today</figcaption>
-          <div class="scene" role="img" aria-label="${p.nowAlt}"><div class="scene-in" aria-hidden="true">
-              ${p.now}
-          </div></div>
-        </figure>
-        <figure class="pic pic-then">
-          <figcaption>With it set up</figcaption>
-          <div class="scene" role="img" aria-label="${p.thenAlt}"><div class="scene-in" aria-hidden="true">
-              ${p.then}
-          </div></div>
-        </figure>
-      </article>`).join('\n');
-// ---- More of the week: further pains in words only, on the pale green band (John, 2026-12-11: more pain points,
-// and name the things I build: dashboards, route planners, quotes, invoicing, websites, pictures, videos, ads).
+// ---- The week I can give back: one pale green band of pains in the owner's words, each naming what I build
+// (John, 2026-12-11: he preferred this to the rows of pictures that Jon Westrom's feedback had led to, and
+// asked for the things by name: dashboards, route planners, quotes, invoicing, websites, pictures, videos, ads).
 const more = [
+  ['The phone rings while you are on a job.', 'Missed-call text back', 'A text goes out within a minute, so the caller does not try the next name on the list.'],
   ['New enquiries go cold before anyone calls back.', 'Lead follow-up', 'Every enquiry gets an answer in minutes and a nudge until it books.'],
+  ['Estimates get written at the kitchen table at night.', 'Quote makers', 'Your job notes become a priced quote you can send from the driveway.'],
+  ['You did the work. Now you are chasing the money.', 'Invoicing', 'The invoice goes out the day the job is done, and polite reminders follow until it is paid.'],
+  ['Half the morning goes to working out who drives where.', 'Route planners', 'The day&rsquo;s stops in the best order, so nobody zigzags across town.'],
+  ['Nobody knows where a job stands without calling around.', 'Dashboards', 'Every job, who has it and what it is waiting on, on one screen.'],
   ['Customers forget their appointments.', 'Reminders', 'A text the day before, and an easy way to move the time.'],
-  ['Happy customers never get round to a review.', 'Review requests', 'They are asked the day the job closes, with the link in hand.'],
   ['The same five questions, answered all day.', 'An assistant', 'It answers from your own prices and hours, and hands the rest to you.'],
+  ['Happy customers never get round to a review.', 'Review requests', 'They are asked the day the job closes, with the link in hand.'],
   ['Your website looks ten years old on a phone.', 'Websites', 'Fast, clear about what you do, with one tap to call.'],
   ['Your photos do not do the work justice.', 'Product shots', 'Clean, studio-style pictures made from a phone photo.'],
   ['You know you should post videos. Who has the time?', 'Brand and promo videos', 'Short videos for your site and social pages, without a film crew.'],
   ['You pay for ads and cannot tell which ones work.', 'Ads', 'Written, designed and tested against each other, so the money follows the winner.'],
+  ['Everyone says to use AI. Nobody says where to start.', 'A written plan', 'One free hour with me, and you leave knowing what to fix first and what it costs.'],
 ];
 const moreRows = more.map(([say, what, fix]) => `      <li><h3>${say}</h3><p><b>${what}.</b> ${fix}</p></li>`).join('\n');
 // ---- What it costs. The home page carries three figures and a link; the pricing page carries the detail.
@@ -376,28 +303,18 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small busine
     <a class="quiet hero-under" href="pricing/">See what it costs</a>
   </section>
 
-  <section class="week" id="week" aria-labelledby="week-h">
-    <div class="week-head">
-      <h2 class="h2" id="week-h">Where the week goes</h2>
-      <p>Six things I hear from nearly every owner, and what each looks like once it is fixed. An example week: the names and numbers are made up.</p>
-    </div>
-    <div class="week-rows">
-${painRows}
-    </div>
-    <div class="statement">
-      <p>Recognize one of these? That is where we would start.</p>
-      <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
-    </div>
-  </section>
-
   <section class="more" id="more" aria-labelledby="more-h">
     <div class="more-head">
-      <h2 class="h2" id="more-h">More of the week I can give back</h2>
-      <p>Eight more I hear often, and what I build for each. If yours is not here, ask: most of my work starts as one owner&rsquo;s complaint.</p>
+      <h2 class="h2" id="more-h">The week I can give back</h2>
+      <p>What I hear from owners most, and what I build for each. If yours is not here, ask: most of my work starts as one owner&rsquo;s complaint.</p>
     </div>
     <ul class="more-list">
 ${moreRows}
     </ul>
+    <div class="more-foot">
+      <p>I only take a handful of these calls each week, so book yours now.</p>
+      <a class="btn btn-green" href="#contact" ${bookAsk}>${BOOK}</a>
+    </div>
   </section>
 
   <section class="svc" id="services" aria-labelledby="svc-h">
