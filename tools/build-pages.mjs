@@ -318,7 +318,7 @@ ${moreRows}
     <div class="svc-stage">
       <div class="svc-track">
         <div class="svc-intro">
-          <h2 class="h2" id="svc-h">Three kinds of work, each priced on its own.</h2>
+          <h2 class="h2" id="svc-h">Two kinds of work, each priced on its own.</h2>
           <p>Start with the one that would save you the most time. Each is a separate piece, quoted before I begin, so you see it working before you add the next.</p>
         </div>
 
@@ -360,28 +360,11 @@ ${moreRows}
             </dl>
           </div>
         </article>
-
-        <article class="svc-panel" id="marketing" aria-labelledby="marketing-h">
-          <h3 class="svc-name" id="marketing-h">Marketing</h3>
-          <div class="svc-body">
-            <div class="svc-text">
-              <p>Getting found, and looking as good as your work is. Made with AI, so it takes days and costs far less than an agency.</p>
-              <a class="btn btn-yellow" href="#contact" data-ask="marketing">Ask about marketing</a>
-            </div>
-            <dl class="ex-jobs">
-              <div><dt>Websites</dt><dd>Fast on a phone, with one tap to call you.</dd></div>
-              <div><dt>Product shots</dt><dd>Studio-style pictures of what you sell, from a phone photo.</dd></div>
-              <div><dt>Videos</dt><dd>Brand and promo videos for your site and social pages.</dd></div>
-              <div><dt>Ads</dt><dd>Several versions run side by side; the budget goes to the one that works.</dd></div>
-            </dl>
-          </div>
-        </article>
       </div>
 
       <nav class="svc-index" aria-label="Services">
         <a href="#ai-setup" aria-current="true">AI setup</a>
         <a href="#custom-jobs">Custom jobs</a>
-        <a href="#marketing">Marketing</a>
       </nav>
       <div class="svc-progress" aria-hidden="true"><span></span></div>
     </div>

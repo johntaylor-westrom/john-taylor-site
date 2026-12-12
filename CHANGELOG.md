@@ -8,8 +8,8 @@ John asked for more ways for a visitor to see how AI helps, and for the page not
   a table of eight rows read across (what the owner says, what I build, what changes), picked by John from three
   mock-ups. It ends with a "Book a free consultation" button and a line saying only a handful of calls are taken
   each week.
-- The services strip has a third panel, Marketing (websites, product shots, videos, ads). Custom jobs now lists
-  dashboards, route planners, quotes and invoices, and automations.
+- The services strip keeps its two panels. Custom jobs now lists dashboards, route planners, quotes and invoices,
+  and automations.
 - "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.
 
 ## 2026-12-11: A centred top section with the logo in a label

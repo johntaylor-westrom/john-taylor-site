@@ -75,9 +75,9 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   ends with "I only take a handful of these calls each week, so book yours now." and a "Book a free consultation"
   button; John may give a real number of calls to put there.
 - **Name the things I build** (John, 2026-12-11): dashboards, route planners, quotes, invoicing, websites, product
-  shots, brand and promo videos, ads. The services strip has three panels: AI setup, Custom jobs and Marketing. A
-  fourth panel means changing the `3 *` in `--travel` in `styles.css`. The Terms still list the services without
-  marketing; their wording is John's, so ask him before adding it.
+  shots, promo videos, ads; the table carries them. The services strip stays at two panels, AI setup and Custom
+  jobs: a third, Marketing, was built and John had it taken off the same day. The Terms still list the services
+  without marketing; their wording is John's, so ask him before adding it.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
 - Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the

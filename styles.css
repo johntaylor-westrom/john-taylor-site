@@ -37,7 +37,7 @@
   --panel: 62vw;
   --stage-top: 18vh;
   --end: 4vw;
-  --travel: calc(var(--intro) + 3 * var(--panel) + var(--end) - 100vw);
+  --travel: calc(var(--intro) + 2 * var(--panel) + var(--end) - 100vw);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
