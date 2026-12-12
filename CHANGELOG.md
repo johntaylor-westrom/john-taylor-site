@@ -10,6 +10,8 @@ John asked for more ways for a visitor to see how AI helps, and for the page not
   each week.
 - The services strip keeps its two panels. Custom jobs now lists dashboards, route planners, quotes and invoices,
   and automations.
+- Team language: "You deal with me", About and a new question, "Is it only you?", say that specialists from
+  John's team step in when a job needs more hands, and that he stays the one point of contact.
 - "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.
 
 ## 2026-12-11: A centred top section with the logo in a label

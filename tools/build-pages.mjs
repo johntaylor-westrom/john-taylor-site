@@ -258,6 +258,7 @@ const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the AI setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
   ['What happens after the 30 days?', `Everything I set up keeps working. If you would like me to stay on, a monthly plan runs from ${usd(planLow)} to ${usd(planTop)} a month. There is no contract to get out of.`],
+  ['Is it only you?', 'You deal with me from the first call to the finished job. When a job needs a skill or more hands than I have, I bring in a specialist from my team, people I choose and brief myself, and I check their work before you see it. The price we agreed does not change.'],
   ['What if AI would not actually help my business?', 'Then I will say so in the free consultation, and we stop there. Not every problem is an AI problem.'],
   ['Is the consultation really free?', 'Yes. One hour, by phone or video, with nothing to sign and no card asked for. You keep the list of what I would fix whether or not you hire me.'],
   ['What does it cost?', `The first hour is free. The AI setup is a one-time ${span(PRICES.setup)}, depending on how simple or complex yours is. If you want me to stay on, a monthly plan is ${planList} a month. After the consultation I write down the exact price, and you see it before anything starts or anything is charged.`],
@@ -419,6 +420,7 @@ ${moreRows}
       <div class="who-text">
         <p class="about-lede">I&rsquo;m John Taylor. Tailor AI Consulting is my own business, here in Dallas&ndash;Fort Worth. When you write, I answer. When something needs fixing, I fix it.</p>
         <p>Most businesses run on relationships, yet a good part of every week goes to retyping, copying, chasing and reminding. I use AI to take that work back, so you and your people have more time for customers.</p>
+        <p>When a job needs more hands, my team steps in: specialists I choose and brief myself. You still deal with me, and I answer for the work.</p>
         <dl class="vows">
           <div><dt>A plain answer</dt><dd>If AI will not help your business, I say so in the free hour and we stop there.</dd></div>
           <div><dt>A written price</dt><dd>You see what I will do and what it costs before anything starts.</dd></div>
@@ -463,6 +465,7 @@ write('about/index.html', page({ path: 'about/', title: 'About | Tailor AI Consu
         <p>Most businesses run on relationships: with customers, with staff, with the people at home. Yet a good part of every week goes to work that has nothing to do with any of them. Retyping, copying, chasing, reminding.</p>
         <p>My aim is to free people from the repetitive and the unnecessary, so they have more time and attention for meaningful relationships, at work and outside it.</p>
         <p>AI does the repeating. People get to spend more time with people.</p>
+        <p>I do not do every job alone. When the work calls for it, I bring in specialists from my team. I choose them, I brief them, and I stay the person you talk to.</p>
       </div>
     </div>
   </section>

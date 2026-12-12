@@ -78,6 +78,10 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   shots, promo videos, ads; the table carries them. The services strip stays at two panels, AI setup and Custom
   jobs: a third, Marketing, was built and John had it taken off the same day. The Terms still list the services
   without marketing; their wording is John's, so ask him before adding it.
+- **Team language** (John, 2026-12-11): he expects to pay other people out of the business to help build, as
+  contractors, never W-2 employees. The site says so without claiming a staff: "my team" means specialists he
+  chooses and briefs, he stays the one point of contact and answers for the work ("You deal with me", About, and
+  the question "Is it only you?"). Do not write "we", "our staff" or "employees", and do not count or name people.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
 - Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the
